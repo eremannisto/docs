@@ -1,55 +1,45 @@
-# Mintlify Starter Kit
+# Männistö packages documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+The documentation site for the Astro packages of Ere Männistö, built with [Mintlify](https://mintlify.com). The site is served at https://docs.mannisto.io.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+| Package | npm | Source |
+|---|---|---|
+| astro-i18n | [@mannisto/astro-i18n](https://www.npmjs.com/package/@mannisto/astro-i18n) | [eremannisto/astro-i18n](https://github.com/eremannisto/astro-i18n) |
+| astro-masonry | [@mannisto/astro-masonry](https://www.npmjs.com/package/@mannisto/astro-masonry) | [eremannisto/astro-masonry](https://github.com/eremannisto/astro-masonry) |
+| astro-metadata | [@mannisto/astro-metadata](https://www.npmjs.com/package/@mannisto/astro-metadata) | [eremannisto/astro-metadata](https://github.com/eremannisto/astro-metadata) |
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+## Structure
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+- `docs.json`: the configuration and the navigation, with one product for each package.
+- `index.mdx`: the home page.
+- `astro-i18n/`, `astro-masonry/`, `astro-metadata/`: the pages of each package.
+- `images/`: the images of each package.
+- `AGENTS.md`: the instructions for AI agents, with the writing rules.
 
-## AI-assisted writing
+## Preview the site
 
-Set up your AI coding tool to work with Mintlify:
+Run this command in the root of the repository, where `docs.json` is:
 
 ```bash
-npx skills add https://mintlify.com/docs
+npx mint@latest dev
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+Open http://localhost:3000. To use another port, add `--port 3333`.
 
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
+## Check the site
 
-## Development
+Check the configuration and the pages:
 
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
+```bash
+npx mint@latest validate
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Check the links between the pages:
 
+```bash
+npx mint@latest broken-links
 ```
-mint dev
-```
 
-View your local preview at `http://localhost:3000`.
+## License
 
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+MIT

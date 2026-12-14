@@ -1,37 +1,61 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
-> - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
-> - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
->
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Agent instructions
 
-# Documentation project instructions
+This repository is the Mintlify documentation site for the Astro packages of Ere Männistö. The site is served at https://docs.mannisto.io.
 
-## About this project
+Run `mint instructions` (or `npx mint@latest instructions`) before a Mintlify task. It prints the current guidance for the CLI.
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
-- Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+## The site
 
-## Terminology
+- `docs.json` holds the configuration. `navigation.products` has one product for each package.
+- `index.mdx` is the home page. It links to the three packages.
+- Each package has its own folder: `astro-i18n/`, `astro-masonry/` and `astro-metadata/`.
+- The images are in `images/<package>/`. The logo is in `logo/`, and the favicon is `favicon.png`.
 
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
+## The sources
 
-## Style preferences
+The content comes from the package repositories. Read them, but do not edit them from this repository.
 
-{/* Add any project-specific style rules below */}
+| Package | Repository | Local folder |
+|---|---|---|
+| `@mannisto/astro-i18n` | https://github.com/eremannisto/astro-i18n | `../astro-i18n` |
+| `@mannisto/astro-masonry` | https://github.com/eremannisto/astro-masonry | `../astro-masonry` |
+| `@mannisto/astro-metadata` | https://github.com/eremannisto/astro-metadata | `../astro-metadata` |
 
-- Use active voice and second person ("you")
-- Keep sentences concise — one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
+- The `README.md` and `CONTRIBUTING.md` of each package are the main sources.
+- Check prop names, defaults, options and import paths against the `src/` folder of the package.
+- Copy new images from the `docs/` folder of the package into `images/<package>/`.
+- Do not invent features. If a fact is not in the sources, do not write it.
 
-## Content boundaries
+## Writing rules
 
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
+Write in ASD-STE100 Simplified Technical English:
+
+- Use only approved simple words with their approved meaning. Use one word for one meaning.
+- Technical names and technical verbs are allowed, for example render, locale and middleware.
+- Procedural sentences: max 20 words. Descriptive sentences: max 25 words.
+- Write one instruction per sentence. Use the imperative for instructions.
+- Use the active voice.
+- Do not use -ing verb forms, except in technical names.
+- Use simple tenses only: present, simple past and simple future.
+- Use articles (a, an, the) where possible.
+- Max 6 sentences per paragraph. Start with the most important information.
+- Write warnings before the related instruction.
+- Use full words, not abbreviations.
+- Never use the middle dot as a divider between items. Use a comma, or separate the items with layout.
+- Do not put an email address on the site.
+
+## Pages
+
+- Give each page a `title` and a `description` in the frontmatter. Do not put an H1 in the body.
+- Add each new page to `navigation` in `docs.json`.
+- Use root-relative links without an extension, for example `/astro-i18n/installation`.
+- Give each code block a language, and a title where it helps, for example the file name.
+- Use `<ResponseField>` or tables for props and options.
+
+## Check the site
+
+```bash
+npx mint@latest validate
+npx mint@latest broken-links
+npx mint@latest dev
+```

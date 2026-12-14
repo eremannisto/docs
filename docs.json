@@ -2,72 +2,213 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Mintlify Starter Kit",
+  "name": "Männistö packages",
+  "description": "Documentation for the Astro packages of Ere Männistö: astro-i18n, astro-masonry and astro-metadata.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#18181B",
+    "light": "#E4E4E7",
+    "dark": "#3F3F46"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#09090B"
     }
   },
+  "favicon": "/favicon.png",
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.svg",
+    "href": "/"
+  },
+  "navigation": {
+    "products": [
+      {
+        "product": "astro-i18n",
+        "description": "Locale routing, detection and translations",
+        "icon": "languages",
+        "anchors": [
+          {
+            "anchor": "Documentation",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": ["astro-i18n/overview", "astro-i18n/installation"]
+              },
+              {
+                "group": "Setup",
+                "pages": [
+                  "astro-i18n/setup/locale-pages",
+                  "astro-i18n/setup/not-found-page",
+                  "astro-i18n/setup/translations",
+                  "astro-i18n/setup/layout"
+                ]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "astro-i18n/guides/language-switcher",
+                  "astro-i18n/guides/sitemap",
+                  "astro-i18n/guides/good-to-know"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "astro-i18n/reference/configuration",
+                  "astro-i18n/reference/locale",
+                  "astro-i18n/reference/components"
+                ]
+              },
+              {
+                "group": "More",
+                "pages": ["astro-i18n/migrate-from-v2", "astro-i18n/contributing"]
+              }
+            ]
+          },
+          {
+            "anchor": "GitHub",
+            "icon": "/images/icons/github.svg",
+            "href": "https://github.com/eremannisto/astro-i18n"
+          },
+          {
+            "anchor": "npm",
+            "icon": "package",
+            "href": "https://www.npmjs.com/package/@mannisto/astro-i18n"
+          }
+        ]
+      },
+      {
+        "product": "astro-masonry",
+        "description": "A masonry grid for Astro",
+        "icon": "layout-dashboard",
+        "anchors": [
+          {
+            "anchor": "Documentation",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": ["astro-masonry/overview", "astro-masonry/installation"]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "astro-masonry/guides/columns",
+                  "astro-masonry/guides/sequential-order",
+                  "astro-masonry/guides/dynamic-items",
+                  "astro-masonry/guides/layout-updates",
+                  "astro-masonry/guides/keyboard-navigation",
+                  "astro-masonry/guides/accessibility"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": ["astro-masonry/reference/props"]
+              },
+              {
+                "group": "More",
+                "pages": ["astro-masonry/contributing"]
+              }
+            ]
+          },
+          {
+            "anchor": "GitHub",
+            "icon": "/images/icons/github.svg",
+            "href": "https://github.com/eremannisto/astro-masonry"
+          },
+          {
+            "anchor": "npm",
+            "icon": "package",
+            "href": "https://www.npmjs.com/package/@mannisto/astro-masonry"
+          }
+        ]
+      },
+      {
+        "product": "astro-metadata",
+        "description": "Page tags, social cards, favicons and checks",
+        "icon": "tags",
+        "anchors": [
+          {
+            "anchor": "Documentation",
+            "icon": "book-open",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": ["astro-metadata/overview", "astro-metadata/installation"]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "astro-metadata/guides/metadata-component",
+                  "astro-metadata/guides/multiple-languages",
+                  "astro-metadata/guides/favicons",
+                  "astro-metadata/guides/web-app-manifest",
+                  "astro-metadata/guides/ai-crawlers",
+                  "astro-metadata/guides/structured-data",
+                  "astro-metadata/guides/good-to-know"
+                ]
+              },
+              {
+                "group": "Checks",
+                "pages": [
+                  "astro-metadata/checks/dev-toolbar-app",
+                  "astro-metadata/checks/rules",
+                  "astro-metadata/checks/custom-rules"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "astro-metadata/reference/configuration",
+                  "astro-metadata/reference/metadata-props",
+                  "astro-metadata/reference/components",
+                  "astro-metadata/reference/site"
+                ]
+              },
+              {
+                "group": "More",
+                "pages": ["astro-metadata/migrate-from-v1", "astro-metadata/contributing"]
+              }
+            ]
+          },
+          {
+            "anchor": "GitHub",
+            "icon": "/images/icons/github.svg",
+            "href": "https://github.com/eremannisto/astro-metadata"
+          },
+          {
+            "anchor": "npm",
+            "icon": "package",
+            "href": "https://www.npmjs.com/package/@mannisto/astro-metadata"
+          }
+        ]
+      }
+    ]
+  },
+  "icons": {
+    "library": "lucide"
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:support@mintlify.com"
+        "type": "github",
+        "href": "https://github.com/eremannisto"
       }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
+    ]
   },
   "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+  },
+  "seo": {
+    "metatags": {
+      "og:site_name": "Männistö packages"
+    }
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/eremannisto"
     }
   }
 }

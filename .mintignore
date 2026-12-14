@@ -1,6 +1,10 @@
-# Mintlify automatically ignores these files and directories:
+# Mintlify ignores these files and folders by default:
 # .git, .github, .claude, .agents, .idea, node_modules,
 # README.md, LICENSE.md, CHANGELOG.md, CONTRIBUTING.md
+
+# Repository files
+AGENTS.md
+LICENSE
 
 # Draft content
 drafts/
