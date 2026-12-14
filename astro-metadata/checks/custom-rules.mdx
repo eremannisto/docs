@@ -1,0 +1,70 @@
+---
+title: "Custom rules"
+description: "Add your own check rules with rules.custom."
+---
+
+Add your own rules in `rules.custom`. A rule has an `id`, a `level`, a `message` and a `check` function. The function returns `true` when the page has the problem:
+
+```typescript astro.config.ts
+metadata({
+  rules: {
+    custom: [
+      {
+        id: "title-brand",
+        level: "warning",
+        message: "The title must contain the brand name.",
+        check(head) {
+          return !head.titles[0]?.includes("Acme Studio")
+        },
+      },
+    ],
+  },
+})
+```
+
+The rules run in the dev toolbar app and in the build.
+
+## Rule fields
+
+<ResponseField name="id" type="string" required>
+  The id of the rule.
+</ResponseField>
+
+<ResponseField name="level" type={'"error" | "warning" | "info"'} required>
+  The level of the problem.
+</ResponseField>
+
+<ResponseField name="message" type="string | (head) => string" required>
+  The message of the problem. Use a function for a message with values of the page. Text between backticks shows as code in the dev toolbar app.
+</ResponseField>
+
+<ResponseField name="check" type="(head) => boolean" required>
+  Returns `true` when the page has the problem.
+</ResponseField>
+
+<ResponseField name="field" type="string">
+  The tag of the problem, for example `"og:title"`. A click on the problem in the dev toolbar app opens its row.
+</ResponseField>
+
+<ResponseField name="indexed" type="boolean">
+  `true` skips the rule on a noindex page.
+</ResponseField>
+
+The `MetadataRule` type gives your editor completion:
+
+```typescript
+import type { MetadataRule } from "@mannisto/astro-metadata"
+```
+
+## The head
+
+The `head` has the metadata of the page:
+
+| Value | Description |
+|---|---|
+| `titles` | The texts of all title tags. |
+| `meta` | The first `content` of each meta tag, by its `name` or `property`, for example `head.meta["og:image"]`. |
+| `metaCount` | The number of meta tags with each name. |
+| `links` | The attributes of all link tags, for example `{ rel: "canonical", href: "…" }`. |
+| `schemas` | The texts of the JSON-LD scripts. |
+| `lang`, `charset` | The `lang` attribute of the html tag, and the charset. |

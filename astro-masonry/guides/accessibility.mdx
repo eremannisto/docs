@@ -1,0 +1,22 @@
+---
+title: "Accessibility"
+description: "Give the grid a name and a role for screen readers."
+---
+
+Screen readers read the items column by column, in the same order as the screen shows them. Give the grid a name with `aria-label`, and a `role` such as `feed`:
+
+```astro
+<Masonry
+  columns={3}
+  aria-label="Photo gallery"
+  role="feed"
+>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+Keyboard users can move between the items with the arrow keys. See [Keyboard navigation](/astro-masonry/guides/keyboard-navigation).

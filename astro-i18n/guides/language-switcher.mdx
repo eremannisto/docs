@@ -1,0 +1,35 @@
+---
+title: "Language switcher"
+description: "Make a language switcher with Locale.get() and Locale.switch()."
+---
+
+The package has no switcher component, because each site has its own design. Make one with `Locale.get()` and `Locale.switch()`:
+
+```astro src/components/LanguageSwitcher.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+---
+
+{
+  Locale.get().map((locale) => {
+    return (
+      <button data-locale={locale.code}>
+        {locale.phrase ?? locale.endonym ?? locale.code}
+      </button>
+    )
+  })
+}
+
+<script>
+  import { Locale } from "@mannisto/astro-i18n/runtime"
+
+  for (const button of document.querySelectorAll("button[data-locale]")) {
+    button.addEventListener("click", () => {
+      const code = button.getAttribute("data-locale")
+      if (code) Locale.switch(code)
+    })
+  }
+</script>
+```
+
+`Locale.switch()` stores the locale in a cookie, and opens the current page in that locale. It works only in the browser.

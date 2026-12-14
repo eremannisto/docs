@@ -1,0 +1,126 @@
+---
+title: "Configuration"
+description: "All options of the metadata() integration."
+---
+
+Give the options to `metadata()` in the Astro config. The props of `<Metadata>` override the site values.
+
+```typescript astro.config.ts
+import metadata from "@mannisto/astro-metadata"
+import { defineConfig } from "astro/config"
+
+export default defineConfig({
+  site: "https://example.com",
+  integrations: [
+    metadata({
+      siteName: "Acme Studio",
+      titleTemplate: "%s | Acme Studio",
+      description: "Tools for small teams.",
+    }),
+  ],
+})
+```
+
+The `Localized` text values can be one string, or an object with one string for each locale. See [Multiple languages](/astro-metadata/guides/multiple-languages).
+
+## Site values
+
+<ResponseField name="siteName" type="Localized">
+  The name of the site: the title of a page without a title, and `og:site_name`.
+</ResponseField>
+
+<ResponseField name="titleTemplate" type="Localized">
+  The title template, for example `"%s | My Site"`. `%s` is the page title.
+</ResponseField>
+
+<ResponseField name="description" type="Localized">
+  The description of a page without a description.
+</ResponseField>
+
+<ResponseField name="image" type="object">
+  The social image of a page without an image: `url`, `alt`, `width` and `height`. The `url` and the `alt` can have a value for each locale. Use an image of 1200 × 630 px.
+</ResponseField>
+
+<ResponseField name="twitter" type="object">
+  The Twitter (X) values of the site.
+
+  <Expandable title="properties">
+    <ResponseField name="site" type="string">
+      The Twitter (X) handle of the site, for example `"@mysite"`.
+    </ResponseField>
+    <ResponseField name="card" type={'"summary" | "summary_large_image"'} default={'"summary_large_image"'}>
+      The card type for pages with an image.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="themeColor" type="string | { light: string, dark: string }">
+  The color of the browser interface. Give one color, or `{ light, dark }`.
+</ResponseField>
+
+<ResponseField name="feeds" type="Feed[]">
+  The RSS, Atom or JSON feeds of the site.
+
+  <Expandable title="properties">
+    <ResponseField name="href" type="string" required>
+      The path of the feed, for example `"/rss.xml"`.
+    </ResponseField>
+    <ResponseField name="title" type="Localized">
+      The title of the feed.
+    </ResponseField>
+    <ResponseField name="type" type={'"rss" | "atom" | "json"'} default={'"rss"'}>
+      The format of the feed.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="robots" type="object">
+  The robots values for all pages.
+
+  <Expandable title="properties">
+    <ResponseField name="index" type="boolean" default="true">
+      `false` keeps all pages out of search results, for example on a staging site.
+    </ResponseField>
+    <ResponseField name="follow" type="boolean" default="true">
+      `false` tells search engines not to follow the links.
+    </ResponseField>
+    <ResponseField name="extra" type="string">
+      Other directives of the robots meta tag, for example `"max-image-preview:large"`. They do not go into `robots.txt`.
+    </ResponseField>
+    <ResponseField name="ai" type="{ search?: boolean, training?: boolean }">
+      Generates `robots.txt` for the AI crawlers. See [AI crawlers](/astro-metadata/guides/ai-crawlers).
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="schema" type="{ publisher?: SchemaPublisher } | false">
+  The structured data of the site. `publisher` is the organization or the person behind the site. `false` turns it off. See [Structured data](/astro-metadata/guides/structured-data).
+</ResponseField>
+
+## Build features
+
+<ResponseField name="favicon" type="FaviconOptions">
+  Generates the favicons from one image. See [Favicons](/astro-metadata/guides/favicons).
+</ResponseField>
+
+<ResponseField name="manifest" type="ManifestConfig | string">
+  Generates the web app manifest, or links your own. See [Web app manifest](/astro-metadata/guides/web-app-manifest).
+</ResponseField>
+
+## Checks
+
+<ResponseField name="debug" type="boolean | { client?: boolean, build?: boolean }" default="true">
+  The dev toolbar app (`client`) and the build log (`build`). `false` turns off both. See [Rules](/astro-metadata/checks/rules).
+</ResponseField>
+
+<ResponseField name="rules" type="{ ignore?: string[], custom?: MetadataRule[] }">
+  `ignore`: the ids of the check rules to turn off. `custom`: your own rules. See [Rules](/astro-metadata/checks/rules) and [Custom rules](/astro-metadata/checks/custom-rules).
+</ResponseField>
+
+<ResponseField name="pages" type="{ ignore?: string[] }">
+  `ignore`: the pages without checks, as path patterns, for example `["/404", "/drafts/**"]`. See [Rules](/astro-metadata/checks/rules#ignore-pages).
+</ResponseField>
+
+## Types
+
+The package exports the `MetadataOptions`, `MetadataConfig`, `FaviconOptions`, `FaviconFile`, `MetadataRule` and `HeadData` types. Import the other types from `@mannisto/astro-metadata/runtime`.

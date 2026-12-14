@@ -1,0 +1,63 @@
+---
+title: "Installation"
+description: "Install astro-metadata and set the site values in the integration."
+icon: "download"
+---
+
+The integration needs Astro 6.4.6 or later, or Astro 7.
+
+<Steps>
+  <Step title="Install the package">
+    ```bash Terminal
+    npm install @mannisto/astro-metadata
+    ```
+  </Step>
+  <Step title="Add the integration">
+    Add `metadata()` to the integrations in the Astro config, and give the site values.
+
+    ```typescript astro.config.ts
+    import metadata from "@mannisto/astro-metadata"
+    import { defineConfig } from "astro/config"
+
+    export default defineConfig({
+      site: "https://example.com",
+      integrations: [
+        metadata({
+          siteName: "Acme Studio",
+          titleTemplate: "%s | Acme Studio",
+          description: "Tools for small teams.",
+          image: {
+            url: "/og.jpg",
+            alt: "Acme Studio",
+            width: 1200,
+            height: 630,
+          },
+          twitter: {
+            site: "@acmestudio",
+          },
+          themeColor: "#111111",
+          feeds: [
+            {
+              href: "/rss.xml",
+              title: "News",
+            },
+          ],
+          favicon: {
+            source: "./src/assets/logo.svg",
+          },
+          manifest: {
+            name: "Acme Studio",
+          },
+        }),
+      ],
+    })
+    ```
+
+    Set `site` in the Astro config. The canonical URL and the social images must be absolute URLs, and the package uses `site` to make them.
+
+    All options are in [Configuration](/astro-metadata/reference/configuration).
+  </Step>
+  <Step title="Add the Metadata component">
+    Put `<Metadata>` into the `<head>` of your layout. See [Metadata component](/astro-metadata/guides/metadata-component).
+  </Step>
+</Steps>

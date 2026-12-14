@@ -1,0 +1,50 @@
+---
+title: "Migrate from v2"
+description: "The four breaking changes of version 3, and how to update your site."
+icon: "circle-arrow-up"
+---
+
+Version 3 has four breaking changes.
+
+## Keep the v2 URLs
+
+The default locale has no URL prefix by default: `/about` in place of `/en/about`. To keep the v2 URLs, set `prefixDefaultLocale` to `true`.
+
+```diff astro.config.ts
+i18n({
+  locales: [...],
++ prefixDefaultLocale: true,
+})
+```
+
+## Remove the response() call from the 404 page
+
+The middleware now does the redirects. The 404 page does not need `response()` or `prerender = false`.
+
+```diff src/pages/404.astro
+---
+- export const prerender = false
+-
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+- const { code, response } = Locale.use(Astro)
+- const redirect = response()
+- if (redirect) return redirect
++ const { code } = Locale.use(Astro)
+---
+```
+
+## Remove the ignore option
+
+The middleware now skips all pages outside the `[locale]` folder, for example API routes. Remove `ignore` from your config. If the config still has the option, the integration shows a warning.
+
+```diff astro.config.ts
+i18n({
+  locales: [...],
+- ignore: ["/api"],
+})
+```
+
+## Update Astro
+
+The integration needs Astro 6.4.6 or later, or Astro 7.

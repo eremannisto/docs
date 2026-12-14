@@ -1,0 +1,32 @@
+---
+title: "Layout"
+description: "Add LocaleCookie and LocaleHreflang to the layout of the locale pages."
+---
+
+Add `<LocaleCookie>` and `<LocaleHreflang>` to the layout of the locale pages:
+
+- `<LocaleCookie>` stores the current locale. With `prefixDefaultLocale: true`, the next visit to `/` goes to the same locale.
+- `<LocaleHreflang>` adds the links to the other locales for search engines.
+
+```astro src/layouts/Layout.astro
+---
+import { LocaleCookie, LocaleHreflang } from "@mannisto/astro-i18n/components"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code } = Locale.use(Astro)
+---
+
+<html lang={code}>
+  <head>
+    <LocaleCookie locale={code} />
+    <LocaleHreflang url={Astro.url} site={Astro.site ?? Astro.url.origin} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+Now you can build the site. Use `Locale.url()` for all links between pages. Read [Good to know](/astro-i18n/guides/good-to-know) for more information.
+
+The props of the components are in [Components](/astro-i18n/reference/components).

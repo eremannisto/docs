@@ -1,0 +1,70 @@
+---
+title: "Locale"
+description: "The Locale namespace: the current locale, the locale codes, URLs and hreflang links."
+---
+
+Import `Locale` from the runtime:
+
+```typescript
+import { Locale } from "@mannisto/astro-i18n/runtime"
+```
+
+## Locale.use()
+
+`Locale.use(Astro)` returns the current locale of the page: `{ code, name, endonym, phrase, direction, t }`. You can destructure all values.
+
+```astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code, direction, t } = Locale.use(Astro)
+---
+
+<html lang={code} dir={direction}>
+  <h1>{t("nav.home")}</h1>
+</html>
+```
+
+<ResponseField name="code" type="string">
+  The locale code, for example `"fi"`.
+</ResponseField>
+
+<ResponseField name="name" type="string | undefined">
+  The `name` of the locale.
+</ResponseField>
+
+<ResponseField name="endonym" type="string | undefined">
+  The `endonym` of the locale.
+</ResponseField>
+
+<ResponseField name="phrase" type="string | undefined">
+  The `phrase` of the locale.
+</ResponseField>
+
+<ResponseField name="direction" type={'"ltr" | "rtl"'}>
+  The direction of the text. The default is `"ltr"`.
+</ResponseField>
+
+<ResponseField name="t" type="(key: string, values?: TranslationValues) => string">
+  Returns the translated text of a key. See [Translations](/astro-i18n/setup/translations).
+</ResponseField>
+
+## Methods
+
+| Method | Returns | Description |
+|---|---|---|
+| `Locale.supported` | `string[]` | All locale codes |
+| `Locale.defaultLocale` | `string` | The default locale code |
+| `Locale.get()` | `LocaleConfig[]` | All locale configs |
+| `Locale.get("fi")` | `LocaleConfig` | The config of one locale |
+| `Locale.fromURL(url)` | `string` | The locale code of a URL |
+| `Locale.url("fi", "/about")` | `string` | The URL path of a page in a locale |
+| `Locale.switch("fi")` | `void` | Stores the locale and opens the page in that locale (browser only) |
+| `Locale.hreflang(url, site)` | `{ href, hreflang }[]` | The hreflang links for all locales and `x-default` |
+
+## Details
+
+- **`Locale.get("fi")`** gives an error when the locale is not in the config.
+- **`Locale.fromURL(url)`** returns the default locale when the URL has no locale prefix.
+- **`Locale.url(locale, path)`** removes the locale prefix of `path`, and adds the prefix of `locale`. The result has the Astro `base`, and follows the `trailingSlash` option. The default `path` is `/`.
+- **`Locale.switch(locale, path)`** opens `path` in the locale. Without `path`, it opens the current page.

@@ -1,0 +1,65 @@
+---
+title: "Locale pages"
+description: "Put the pages that have a version in each locale into a [locale] folder."
+---
+
+Put all pages that have a version in each locale into a `[locale]` folder. The `prefixDefaultLocale` option decides their URLs.
+
+<Tree>
+  <Tree.Folder name="src" defaultOpen>
+    <Tree.Folder name="pages" defaultOpen>
+      <Tree.Folder name="[locale]" defaultOpen>
+        <Tree.File name="index.astro" />
+        <Tree.File name="about.astro" />
+      </Tree.Folder>
+      <Tree.File name="404.astro" />
+    </Tree.Folder>
+  </Tree.Folder>
+</Tree>
+
+```astro src/pages/[locale]/index.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+// Static and hybrid sites only. Server pages do not need this.
+export const getStaticPaths = () => {
+  return Locale.supported.map((code) => {
+    return {
+      params: {
+        locale: code,
+      },
+    }
+  })
+}
+
+const { code, t } = Locale.use(Astro)
+---
+
+<html lang={code}>
+  <body>
+    <h1>{t("nav.home")}</h1>
+  </body>
+</html>
+```
+
+`getStaticPaths` is necessary only for static and hybrid sites. Server pages do not need it.
+
+## Pages without a locale
+
+A page outside the `[locale]` folder, for example `src/pages/privacy.astro`, keeps its URL and has no locale. The middleware of the integration does not change these pages, for example API routes.
+
+## URLs
+
+With `prefixDefaultLocale: false`, the default locale has no prefix:
+
+| Page | English (default) | Finnish |
+|---|---|---|
+| `[locale]/about.astro` | `/about` | `/fi/about` |
+
+With `prefixDefaultLocale: true`, all locales have a prefix:
+
+| Page | English (default) | Finnish |
+|---|---|---|
+| `[locale]/about.astro` | `/en/about` | `/fi/about` |
+
+Use [`Locale.url()`](/astro-i18n/reference/locale) to make the links between pages. It follows the `trailingSlash` option of Astro.

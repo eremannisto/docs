@@ -1,0 +1,74 @@
+---
+title: "Metadata component"
+description: "Add Metadata to the head of your layout, and give it the values of each page."
+---
+
+Put `<Metadata>` into the `<head>` of your layout, and give it the values of the page:
+
+```astro src/layouts/Layout.astro
+---
+import { Metadata, type MetadataProps } from "@mannisto/astro-metadata/components"
+
+type Props = MetadataProps
+---
+
+<html lang="en">
+  <head>
+    <Metadata {...Astro.props} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+```astro src/pages/about.astro
+---
+import Layout from "../layouts/Layout.astro"
+---
+
+<Layout title="About" description="The story of Acme Studio.">
+  <h1>About</h1>
+</Layout>
+```
+
+## The result
+
+The page values override the site values. For example, `title="About"` gives:
+
+```html Output
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | Acme Studio</title>
+<meta name="description" content="The story of Acme Studio.">
+<link rel="canonical" href="https://example.com/about/">
+<meta property="og:title" content="About">
+<meta property="og:description" content="The story of Acme Studio.">
+<meta property="og:url" content="https://example.com/about/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Acme Studio">
+<meta property="og:image" content="https://example.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@acmestudio">
+...
+```
+
+`<Metadata>` renders a tag only when the tag has a value. For example, the robots tag is necessary only with `index` or `follow` set to `false`.
+
+All props are in [Metadata props](/astro-metadata/reference/metadata-props).
+
+## Single components
+
+`<Metadata>` renders all tags. To render only some of them, use the single components. They take the same props as `<Metadata>`, and they use the same site values:
+
+```astro
+---
+import { Canonical, OpenGraph, Title } from "@mannisto/astro-metadata/components"
+---
+
+<Title title="About" />
+<Canonical />
+<OpenGraph title="About" />
+```
+
+The list of the single components is in [Components](/astro-metadata/reference/components).

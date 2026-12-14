@@ -1,0 +1,62 @@
+---
+title: "Installation"
+description: "Install astro-i18n and add the integration to the Astro config."
+icon: "download"
+---
+
+The integration needs Astro 6.4.6 or later, or Astro 7.
+
+<Steps>
+  <Step title="Install the package">
+    ```bash Terminal
+    npm install @mannisto/astro-i18n
+    ```
+  </Step>
+  <Step title="Add the integration">
+    Add `i18n()` to the integrations in the Astro config. Give the locales of the site, the default locale and the folder of the translation files.
+
+    ```typescript astro.config.ts
+    import i18n from "@mannisto/astro-i18n"
+    import { defineConfig } from "astro/config"
+
+    export default defineConfig({
+      integrations: [
+        i18n({
+          locales: [
+            {
+              code: "en",
+              name: "English",
+              endonym: "English",
+              phrase: "In English",
+            },
+            {
+              code: "fi",
+              name: "Finnish",
+              endonym: "Suomi",
+              phrase: "Suomeksi",
+            },
+          ],
+          defaultLocale: "en",
+          prefixDefaultLocale: false,
+          translations: "./src/translations",
+        }),
+      ],
+    })
+    ```
+
+    All options are in [Configuration](/astro-i18n/reference/configuration).
+  </Step>
+</Steps>
+
+<Warning>
+  Do not use the native i18n of Astro together with this integration. If the Astro config has an `i18n` key, the integration shows a warning. Remove the key.
+</Warning>
+
+## Next steps
+
+Do the setup in this sequence:
+
+1. [Add the locale pages](/astro-i18n/setup/locale-pages).
+2. [Add the 404 page](/astro-i18n/setup/not-found-page).
+3. [Add the translations](/astro-i18n/setup/translations).
+4. [Add the layout](/astro-i18n/setup/layout).

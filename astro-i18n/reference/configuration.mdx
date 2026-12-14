@@ -1,0 +1,72 @@
+---
+title: "Configuration"
+description: "The options of the i18n() integration and the fields of each locale."
+---
+
+Give the options to `i18n()` in the Astro config.
+
+```typescript astro.config.ts
+import i18n from "@mannisto/astro-i18n"
+
+i18n({
+  locales: [
+    { code: "en", name: "English" },
+    { code: "fi", name: "Finnish" },
+  ],
+  defaultLocale: "en",
+  prefixDefaultLocale: false,
+  translations: "./src/translations",
+})
+```
+
+## Options
+
+<ResponseField name="locales" type="LocaleConfig[]" required>
+  The languages of the site. See [Locale fields](#locale-fields).
+</ResponseField>
+
+<ResponseField name="defaultLocale" type="string" default="The first locale">
+  The default language. The code must be in `locales`.
+</ResponseField>
+
+<ResponseField name="prefixDefaultLocale" type="boolean" default="false">
+  Whether the URLs of the default language use a language prefix, for example `/en/about`. The other languages always use one.
+</ResponseField>
+
+<ResponseField name="translations" type="string">
+  The folder with the translation files, relative to the project root, for example `"./src/translations"`. Without this option, translations are off. See [Translations](/astro-i18n/setup/translations).
+</ResponseField>
+
+## Locale fields
+
+Each locale has these fields:
+
+<ResponseField name="code" type="string" required>
+  The locale code, for example `"en"`. Use only letters, numbers and hyphens. Each code must be unique.
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  The name of the language, for example `"English"`.
+</ResponseField>
+
+<ResponseField name="endonym" type="string">
+  The name of the language in that language, for example `"Suomi"`.
+</ResponseField>
+
+<ResponseField name="phrase" type="string">
+  A short label for a language switcher, for example `"In English"`.
+</ResponseField>
+
+<ResponseField name="direction" type={'"ltr" | "rtl"'} default={'"ltr"'}>
+  The direction of the text.
+</ResponseField>
+
+## Types
+
+Import the types from the package:
+
+```typescript
+import type { I18nConfig, LocaleConfig } from "@mannisto/astro-i18n"
+```
+
+The package exports these types: `I18nConfig`, `LocaleCode`, `LocaleConfig`, `LocaleDirection`, `LocaleInstance` and `TranslationValues`.

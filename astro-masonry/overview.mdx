@@ -1,0 +1,36 @@
+---
+title: "Overview"
+description: "A masonry grid for Astro."
+icon: "house"
+---
+
+<Frame>
+  <img src="/images/astro-masonry/banner.png" alt="The banner of astro-masonry" />
+</Frame>
+
+`@mannisto/astro-masonry` is a masonry grid for Astro. It puts each item into the shortest column, and changes the number of columns with the screen width. Keyboard users can move between the items with the arrow keys.
+
+## Features
+
+- **Balanced columns.** Each item goes into the shortest column, so the columns stay about the same height.
+- **Responsive columns.** Set the number of columns for each screen width, or set a minimum column width.
+- **Sequential order.** Put the items in order, from left to right, when the order is important.
+- **Dynamic items.** Add items, remove items and change their order after the page loads.
+- **Keyboard navigation.** The arrow keys move between the items.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Installation" icon="download" href="/astro-masonry/installation">
+    Install the package and add your first grid.
+  </Card>
+  <Card title="Columns" icon="columns-3" href="/astro-masonry/guides/columns">
+    Set fixed, responsive or automatic columns.
+  </Card>
+  <Card title="Dynamic items" icon="refresh-cw" href="/astro-masonry/guides/dynamic-items">
+    Add items, remove items and change their order after the page loads.
+  </Card>
+  <Card title="Props" icon="code" href="/astro-masonry/reference/props">
+    Read about all props of the component.
+  </Card>
+</Columns>

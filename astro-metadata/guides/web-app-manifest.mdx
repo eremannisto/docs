@@ -1,0 +1,77 @@
+---
+title: "Web app manifest"
+description: "Generate the web app manifest with the favicons, or link your own manifest."
+---
+
+Give the manifest as an object, and the integration serves it at `/manifest.webmanifest` with the generated icons:
+
+```typescript astro.config.ts
+metadata({
+  manifest: {
+    name: "Acme Studio",
+    shortName: "Acme",
+    backgroundColor: "#ffffff",
+  },
+})
+```
+
+## Options
+
+<ResponseField name="name" type="string" required>
+  The name of the app.
+</ResponseField>
+
+<ResponseField name="shortName" type="string">
+  The name on the home screen.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  The description of the app.
+</ResponseField>
+
+<ResponseField name="startUrl" type="string" default={'"/"'}>
+  The page that the installed app opens.
+</ResponseField>
+
+<ResponseField name="display" type={'"standalone" | "fullscreen" | "minimal-ui" | "browser"'} default={'"standalone"'}>
+  How the installed app opens.
+</ResponseField>
+
+<ResponseField name="themeColor" type="string" default="themeColor">
+  The color of the app interface. The default is the `themeColor` of the config.
+</ResponseField>
+
+<ResponseField name="backgroundColor" type="string">
+  The color of the start screen.
+</ResponseField>
+
+<ResponseField name="extra" type="Record<string, unknown>">
+  Other manifest fields, copied into the file unchanged.
+</ResponseField>
+
+## Translated manifests
+
+With translated texts, each locale gets its own manifest: the first locale at `/manifest.webmanifest`, the others at `/fi/manifest.webmanifest` and so on.
+
+## Your own manifest
+
+To use your own manifest, give its path. The integration then only renders the link tag:
+
+```typescript astro.config.ts
+metadata({
+  manifest: "/site.webmanifest",
+})
+```
+
+Your own manifest endpoint can use the generated icons with `Site.icons()`:
+
+```typescript src/pages/site.webmanifest.ts
+import { Site } from "@mannisto/astro-metadata/runtime"
+
+export const GET = () => {
+  return Response.json({
+    name: Site.name(),
+    icons: Site.icons(),
+  })
+}
+```

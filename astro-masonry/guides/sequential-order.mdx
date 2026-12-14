@@ -1,0 +1,20 @@
+---
+title: "Sequential order"
+description: "Put the items in order, from left to right and then down."
+---
+
+The items go in order, from left to right and then down. Use it when the order of the items is important.
+
+```astro
+<Masonry columns={3} sequential>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+<Frame caption="The items stay in their order, from left to right and then down.">
+  <img src="/images/astro-masonry/sequential.png" alt="Sequential distribution" />
+</Frame>

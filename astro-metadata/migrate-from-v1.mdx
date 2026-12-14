@@ -1,0 +1,62 @@
+---
+title: "Migrate from v1"
+description: "Version 2 is a new API. Update your site with these changes."
+icon: "circle-arrow-up"
+---
+
+Version 2 is a new API. These are the main changes.
+
+## Move the site values into the integration
+
+```diff
+- <Head title="About" titleTemplate="%s | My Site" description="..." />
++ metadata({
++   titleTemplate: "%s | My Site",
++   description: "...",
++ })
+```
+
+## Use Metadata inside your own head
+
+`<Head>` rendered the `<head>` element. `<Metadata>` renders only the tags.
+
+```diff
+- import { Head } from "@mannisto/astro-metadata"
++ import { Metadata } from "@mannisto/astro-metadata/components"
+
+- <Head title="About" />
++ <head>
++   <Metadata title="About" />
++ </head>
+```
+
+## Use the new props of the single components
+
+The single components take the props of `<Metadata>`, and `<Metadata>` renders all of them. There is no `Keywords` component, because search engines do not use the tag.
+
+```diff
+- <LanguageAlternates alternates={links} />
++ <LanguageAlternates hreflang={links} />
+```
+
+## Replace the Metadata store
+
+v2 has no `Metadata.set()` and `Metadata.resolve()`. Give the values as props to your layout.
+
+## Replace the robots object and the false props
+
+```diff
+- <Head robots={{ index: false }} twitter={false} />
++ <Metadata index={false} />
+```
+
+## Generate the favicons
+
+```diff
+- <Head favicon={{ icons: [{ path: "/favicon.ico" }] }} />
++ metadata({
++   favicon: {
++     source: "./src/assets/logo.svg",
++   },
++ })
+```

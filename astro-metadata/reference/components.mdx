@@ -1,0 +1,34 @@
+---
+title: "Components"
+description: "The Metadata component and the single components for some of the tags."
+---
+
+`<Metadata>` renders all tags. To render only some of them, use the single components. They take the same props as `<Metadata>`, and they use the same site values.
+
+```astro
+---
+import { Canonical, OpenGraph, Title } from "@mannisto/astro-metadata/components"
+---
+
+<Title title="About" />
+<Canonical />
+<OpenGraph title="About" />
+```
+
+| Component | Tags |
+|---|---|
+| `<Metadata>` | All tags |
+| `<Title>` | `title` |
+| `<Description>` | `description` |
+| `<Canonical>` | The canonical link |
+| `<Robots>` | `robots` |
+| `<ThemeColor>` | `theme-color` |
+| `<OpenGraph>` | `og:*` and `article:*` |
+| `<Twitter>` | `twitter:*` |
+| `<Favicon>` | The favicon links |
+| `<Manifest>` | The manifest link |
+| `<Feeds>` | The feed links |
+| `<LanguageAlternates>` | The hreflang links |
+| `<Schema>` | The structured data |
+
+The props are in [Metadata props](/astro-metadata/reference/metadata-props).

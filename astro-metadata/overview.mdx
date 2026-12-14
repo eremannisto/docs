@@ -1,0 +1,39 @@
+---
+title: "Overview"
+description: "Page metadata for Astro: tags, social cards, favicons, the web app manifest, structured data and checks."
+icon: "house"
+---
+
+<Frame>
+  <img src="/images/astro-metadata/banner.png" alt="The banner of astro-metadata" />
+</Frame>
+
+`@mannisto/astro-metadata` gives the page metadata for Astro: the title, the description, the canonical URL, social cards, favicons, the web app manifest and structured data. Set the site values one time, and give each page only its own values. In dev, an app in the Astro dev toolbar checks each page.
+
+## Features
+
+- **One component.** `<Metadata>` renders all tags of a page in the `<head>`.
+- **Site values.** Set the site name, the title template, the description and the social image one time in the integration.
+- **Multiple languages.** Give a text for each locale. The hreflang links and the `og:locale` tags come from the i18n setup.
+- **Favicons.** Generate all favicons from one image.
+- **Web app manifest.** Generate the manifest with the favicons.
+- **AI crawlers.** Generate `robots.txt` for the AI crawlers.
+- **Structured data.** Each page gets JSON-LD for the site, articles and breadcrumbs.
+- **Checks.** The dev toolbar app and the build find problems in the metadata.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Installation" icon="download" href="/astro-metadata/installation">
+    Install the package and set the site values.
+  </Card>
+  <Card title="Metadata component" icon="code" href="/astro-metadata/guides/metadata-component">
+    Add `<Metadata>` to your layout.
+  </Card>
+  <Card title="Dev toolbar app" icon="wrench" href="/astro-metadata/checks/dev-toolbar-app">
+    Check the metadata of each page in dev.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/astro-metadata/reference/configuration">
+    Read about all options of the integration.
+  </Card>
+</Columns>

@@ -1,0 +1,27 @@
+---
+title: "Keyboard navigation"
+description: "Move between the items of the grid with the arrow keys."
+---
+
+When the focus is in the grid, the arrow keys move between the items:
+
+| Key | Moves to |
+|---|---|
+| `ArrowUp` | Previous item in the same column |
+| `ArrowDown` | Next item in the same column |
+| `ArrowLeft` | Item in the previous column at the same vertical position |
+| `ArrowRight` | Item in the next column at the same vertical position |
+
+<Frame>
+  <img src="/images/astro-masonry/keyboard.gif" alt="Keyboard navigation" />
+</Frame>
+
+## Which element gets the focus
+
+When an item can get focus itself, for example with `tabindex="0"`, the item gets the focus. An item with `tabindex="-1"` also gets the focus: then only the arrow keys reach it, and the Tab key skips it. Otherwise its first link, button or field gets the focus.
+
+After a layout, the focused element in the grid keeps the focus.
+
+## Arrow keys in the items
+
+The grid does not use the arrow keys when focus is in a form field, such as an `input` or a `textarea`. An item can also use the arrow keys itself. When its handler calls `event.preventDefault()`, the grid does not move the focus.

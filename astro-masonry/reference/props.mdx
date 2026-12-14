@@ -1,0 +1,50 @@
+---
+title: "Props"
+description: "All props of the Masonry component."
+---
+
+Import the component and its types from `@mannisto/astro-masonry/components`:
+
+```typescript
+import { Masonry, type MasonryProps } from "@mannisto/astro-masonry/components"
+```
+
+<ResponseField name="columns" type="number" default="1">
+  The number of columns. With `autoColumns`, the maximum number of columns. With `autoColumns` and without `columns` or `breakpoints`, the grid renders 12 columns at most.
+</ResponseField>
+
+<ResponseField name="gap" type="number | string" default={'"1rem"'}>
+  The space between the items. A number is in `px`.
+</ResponseField>
+
+<ResponseField name="breakpoints" type="Record<number, number>">
+  The number of columns from a screen width, for example `{ 640: 2, 1024: 3 }`. With `autoColumns`, the maximum number of columns from a screen width.
+</ResponseField>
+
+<ResponseField name="autoColumns" type="number | string">
+  The minimum width of a column. The grid shows as many columns as fit. A number is in `px`.
+</ResponseField>
+
+<ResponseField name="sequential" type="boolean" default="false">
+  Puts the items in order, from left to right, in place of the shortest column.
+</ResponseField>
+
+<ResponseField name="aria-label" type="string">
+  The `aria-label` of the grid.
+</ResponseField>
+
+<ResponseField name="role" type="string">
+  The `role` of the grid.
+</ResponseField>
+
+<ResponseField name="class" type="string">
+  The classes of the grid.
+</ResponseField>
+
+## Types
+
+The components export the `MasonryProps` and `Breakpoints` types.
+
+## Events
+
+Send a `masonry:refresh` event to the grid to place the items again. See [Dynamic items](/astro-masonry/guides/dynamic-items).

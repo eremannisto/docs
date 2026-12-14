@@ -1,0 +1,32 @@
+---
+title: "Site"
+description: "The Site namespace: the values that you set in the integration."
+---
+
+`Site` returns the values that you set in the integration, for example for a footer, a feed or your own manifest:
+
+```typescript
+import { Site } from "@mannisto/astro-metadata/runtime"
+
+Site.description({ locale: "fi" })
+```
+
+| Method | Returns |
+|---|---|
+| `Site.name()` | `siteName` |
+| `Site.template()` | `titleTemplate` |
+| `Site.description()` | `description` |
+| `Site.image()` | `image`, with an absolute URL |
+| `Site.twitter()` | `twitter`, with the default card |
+| `Site.themeColor()` | `themeColor` |
+| `Site.icons()` | The generated favicons, for the `icons` of a web app manifest |
+
+`Site.name()`, `Site.template()`, `Site.description()` and `Site.image()` take `{ locale }`. A translated text returns the text of `locale`, or the first text without `locale`. An option that is not set returns `undefined`.
+
+## Types
+
+Import the types from `@mannisto/astro-metadata/runtime`:
+
+```typescript
+import type { MetadataImage } from "@mannisto/astro-metadata/runtime"
+```

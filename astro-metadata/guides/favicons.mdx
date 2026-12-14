@@ -1,0 +1,94 @@
+---
+title: "Favicons"
+description: "Generate all favicons from one square source image."
+---
+
+Give one square source image. An SVG gives the best result. Use a PNG, WebP or JPEG of at least 512 × 512 px, or the large icons become blurred.
+
+```typescript astro.config.ts
+metadata({
+  favicon: {
+    source: "./src/assets/logo.svg",
+    background: "#ffffff",
+  },
+})
+```
+
+The integration generates these files, and `<Metadata>` renders their tags in the recommended order:
+
+| File | Use |
+|---|---|
+| `/favicon.ico` | 16 and 32 px, for old browsers and tools |
+| `/favicon.svg` | Modern browsers. Only for an SVG source. |
+| `/favicon-16.png`, `/favicon-32.png` | Browser tabs |
+| `/apple-touch-icon.png` | 180 px, for the iOS home screen |
+| `/favicon-192.png`, `/favicon-512.png` | The web app manifest |
+
+iOS shows transparent pixels as black, so the Apple icon shows the logo on the `background` color (white by default).
+
+## Other files
+
+To generate other files, give a `files` list. It replaces the default files:
+
+```typescript astro.config.ts
+favicon: {
+  source: "./src/assets/logo.svg",
+  files: [
+    {
+      path: "/favicon.ico",
+      sizes: [16, 32, 48],
+    },
+    {
+      path: "/favicon.svg",
+    },
+    {
+      path: "/apple-touch-icon.png",
+      size: 180,
+    },
+    {
+      path: "/favicon-96.png",
+      size: 96,
+    },
+    {
+      path: "/favicon-512.png",
+      size: 512,
+    },
+  ],
+}
+```
+
+The file extension decides the format: `.ico`, `.png` or `.svg`. The name and the size decide where the file goes:
+
+- `.ico` and `.svg` files, and `.png` files smaller than 192 px, get an icon link tag.
+- `apple-touch-icon.png` gets the Apple link tag.
+- `.png` files of 192 px or larger go into the web app manifest.
+
+Keep the names `favicon.ico` and `apple-touch-icon.png`. Browsers and iOS ask for these URLs directly.
+
+## Options
+
+<ResponseField name="source" type="string" required>
+  The path of the source image, relative to the project root, for example `"./src/assets/logo.svg"`.
+</ResponseField>
+
+<ResponseField name="background" type="string" default={'"#ffffff"'}>
+  The background color of the Apple icon.
+</ResponseField>
+
+<ResponseField name="files" type="FaviconFile[]">
+  The files to generate. This list replaces the default files.
+</ResponseField>
+
+Each item of `files` has these fields:
+
+<ResponseField name="path" type="string" required>
+  The URL of the file, for example `"/favicon-96.png"`. It must end in `.ico`, `.png` or `.svg`.
+</ResponseField>
+
+<ResponseField name="size" type="number">
+  The size in px. A PNG file needs it.
+</ResponseField>
+
+<ResponseField name="sizes" type="number[]" default="[16, 32]">
+  The sizes of the images in an ICO file.
+</ResponseField>

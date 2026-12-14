@@ -1,0 +1,80 @@
+---
+title: "Metadata props"
+description: "All props of the Metadata component."
+---
+
+Give the props of the page to `<Metadata>`. The props override the site values of the integration.
+
+```astro
+---
+import { Metadata } from "@mannisto/astro-metadata/components"
+---
+
+<Metadata title="About" description="The story of Acme Studio." />
+```
+
+<ResponseField name="title" type="string" default="siteName">
+  The page title. The title template adds the site name.
+</ResponseField>
+
+<ResponseField name="description" type="string" default="description">
+  The page description. The default is the `description` of the config.
+</ResponseField>
+
+<ResponseField name="image" type="MetadataImage" default="image">
+  The social image: `url`, `alt`, `width` and `height`. The default is the `image` of the config.
+</ResponseField>
+
+<ResponseField name="type" type="string" default={'"website"'}>
+  The Open Graph type, for example `"article"`. `"article"` also adds the `Article` structured data.
+</ResponseField>
+
+<ResponseField name="author" type="string | { name, url, twitter }">
+  The author of an article: a name, or `{ name, url, twitter }`. `twitter` gives `twitter:creator`.
+</ResponseField>
+
+<ResponseField name="published" type="Date | string">
+  The publication date of an article.
+</ResponseField>
+
+<ResponseField name="modified" type="Date | string">
+  The date of the last change of an article.
+</ResponseField>
+
+<ResponseField name="canonical" type="string" default="The current page">
+  The canonical path or URL. With `@mannisto/astro-i18n`, the default is the public URL of the page.
+</ResponseField>
+
+<ResponseField name="index" type="boolean" default="true">
+  `false` keeps the page out of search results.
+</ResponseField>
+
+<ResponseField name="follow" type="boolean" default="true">
+  `false` tells search engines not to follow the links.
+</ResponseField>
+
+<ResponseField name="hreflang" type="{ hreflang, href }[]" default="From the i18n setup">
+  The hreflang links: the page in each locale, and `x-default`. `[]` turns them off. See [Multiple languages](/astro-metadata/guides/multiple-languages).
+</ResponseField>
+
+<ResponseField name="breadcrumbs" type="{ name, url }[]">
+  The path from the home page to the page. See [Structured data](/astro-metadata/guides/structured-data).
+</ResponseField>
+
+<ResponseField name="schema" type="SchemaData | SchemaData[]">
+  Structured data items of your own, for example a `Product`. See [Structured data](/astro-metadata/guides/structured-data).
+</ResponseField>
+
+<ResponseField name="locale" type="string" default="The locale of the page">
+  The locale of the translated site values. See [Multiple languages](/astro-metadata/guides/multiple-languages).
+</ResponseField>
+
+`<Metadata>` renders a tag only when the tag has a value.
+
+## Types
+
+Import the `MetadataProps` and `HreflangLink` types from the components:
+
+```typescript
+import type { MetadataProps } from "@mannisto/astro-metadata/components"
+```

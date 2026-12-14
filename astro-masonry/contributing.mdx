@@ -1,0 +1,50 @@
+---
+title: "Contributing"
+description: "Set up the repository, run the tests and publish a version."
+icon: "git-pull-request"
+---
+
+Report bugs and ideas in the [GitHub issues](https://github.com/eremannisto/astro-masonry/issues). The source code is in the [GitHub repository](https://github.com/eremannisto/astro-masonry).
+
+## Setup
+
+```bash Terminal
+pnpm install                 # Install dependencies
+pnpm exec playwright install # Install Playwright browsers
+```
+
+## Development
+
+```bash Terminal
+pnpm run build  # Build the package
+pnpm run format # Format the code
+pnpm run lint   # Check the format, the lint rules and the types
+pnpm run check  # Fix the format and the lint problems that have a safe fix
+```
+
+## Tests
+
+```bash Terminal
+pnpm test # Run e2e tests
+```
+
+## Publish a version
+
+```bash Terminal
+# Switch to main and make sure it is up to date
+git checkout main
+git fetch origin
+git pull origin main
+
+# Run all tests
+pnpm test
+
+# Bump the version number, then create and push a version tag
+git tag v1.x.x
+git push origin v1.x.x
+
+# Publish to npm
+pnpm publish --access public
+```
+
+The `prepublishOnly` script runs `pnpm build` before it publishes.

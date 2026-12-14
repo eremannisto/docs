@@ -1,0 +1,65 @@
+---
+title: "Contributing"
+description: "Set up the repository, run the tests and publish a version."
+icon: "git-pull-request"
+---
+
+Report bugs and ideas in the [GitHub issues](https://github.com/eremannisto/astro-i18n/issues). The source code is in the [GitHub repository](https://github.com/eremannisto/astro-i18n).
+
+## Setup
+
+```bash Terminal
+pnpm install                 # Install dependencies
+pnpm exec playwright install # Install playwright browsers
+```
+
+## Development
+
+```bash Terminal
+pnpm build  # Build the package
+pnpm format # Format the code
+pnpm lint   # Check the format, the lint rules and the types
+pnpm check  # Fix the format and the lint problems that have a safe fix
+```
+
+## Tests
+
+```bash Terminal
+pnpm test:unit # Run unit tests
+pnpm test:e2e  # Run e2e tests
+pnpm test      # Run all tests
+```
+
+The e2e tests use the fixtures in `tests/e2e/fixtures`:
+
+| Folder | Content |
+|---|---|
+| `static/`, `server/`, `hybrid/` | One site for each rendering mode, with a `prefixed` and an `unprefixed` version |
+| `base/` | Sites with the Astro `base` option set to `/docs` |
+| `translations/` | The translation files that all sites use |
+| `validation/` | One site for each startup error or warning |
+
+Each site runs two times: with `astro dev` and with a production build. `pnpm test:e2e` builds the sites first. To run Playwright directly, run `pnpm build` and `pnpm test:fixtures` first.
+
+`unprefixed.test.ts`, `prefixed.test.ts` and the two `base-*.test.ts` files test the sites. `validation.test.ts` tests the validation sites.
+
+## Publish a version
+
+```bash Terminal
+# Switch to main and make sure it is up to date
+git checkout main
+git fetch origin
+git pull origin main
+
+# Run all tests
+pnpm test
+
+# Bump the version number, then create and push a version tag
+git tag vX.Y.Z
+git push origin vX.Y.Z
+
+# Publish to npm
+pnpm publish --access public
+```
+
+The `prepublishOnly` script runs `pnpm build` before it publishes.

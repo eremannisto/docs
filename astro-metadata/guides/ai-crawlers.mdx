@@ -1,0 +1,54 @@
+---
+title: "AI crawlers"
+description: "Generate robots.txt, and tell the AI crawlers what they can do on the site."
+---
+
+The `robots.ai` option generates `robots.txt`. It tells the AI crawlers what they can do on the site:
+
+```typescript astro.config.ts
+metadata({
+  robots: {
+    ai: {
+      search: true,
+      training: false,
+    },
+  },
+})
+```
+
+## Options
+
+<ResponseField name="search" type="boolean" default="true">
+  `false` blocks the crawlers of AI search, for example `OAI-SearchBot` and `Claude-SearchBot`. It also blocks the crawlers that load a page for a user, for example `ChatGPT-User`. The site then does not show in their answers.
+</ResponseField>
+
+<ResponseField name="training" type="boolean" default="true">
+  `false` blocks the crawlers of AI training, for example `GPTBot`, `ClaudeBot` and `Google-Extended`.
+</ResponseField>
+
+With `training: false`, the file also blocks all other AI crawlers of the [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list. The list has more than 200 crawlers, and the package gets the new names each month. The file never blocks `Applebot` and `facebookexternalhit`, because Apple search and the Facebook link previews use them.
+
+## The sitemap
+
+With [`@astrojs/sitemap`](https://docs.astro.build/en/guides/integrations-guide/sitemap/), the file also links the sitemap:
+
+```text robots.txt
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+...
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml
+```
+
+## Good to know
+
+- **Google.** Google AI Overviews and Google Search use the same crawler, `Googlebot`. You can not block AI Overviews and keep Google Search. `Google-Extended` controls only Gemini and Vertex AI.
+- **A request, not a block.** Some crawlers do not obey `robots.txt`.
+- **`index: false`.** It changes only the robots meta tag, and not `robots.txt`. A crawler that `robots.txt` blocks can not see the `noindex` tag, so the page can still show in search results.
+- **Your own `robots.txt`.** A `public/robots.txt` or a `src/pages/robots.txt.ts` endpoint replaces the generated file. The integration shows a warning.
+- **A `base`.** Crawlers read `robots.txt` only at the root of the domain. With a `base`, the integration shows a warning.

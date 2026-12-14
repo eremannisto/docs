@@ -1,0 +1,39 @@
+---
+title: "Dev toolbar app"
+description: "Check the metadata of the current page in the Astro dev toolbar."
+---
+
+Run `astro dev`, and open the Metadata app in the dev toolbar. The app checks the current page, and shows its tags and its link previews. Click a problem to open the row of its tag.
+
+<Columns cols={3}>
+  <Frame caption="Overview, no problems">
+    <img src="/images/astro-metadata/screenshots/01.png" alt="The Overview tab with no problems" />
+  </Frame>
+  <Frame caption="Overview, with problems">
+    <img src="/images/astro-metadata/screenshots/02.png" alt="The Overview tab with an error, two warnings and two notes" />
+  </Frame>
+  <Frame caption="Social">
+    <img src="/images/astro-metadata/screenshots/03.png" alt="The Social section with the Open Graph tags" />
+  </Frame>
+  <Frame caption="Structured data">
+    <img src="/images/astro-metadata/screenshots/04.png" alt="The Structured data section with the JSON-LD of the page" />
+  </Frame>
+  <Frame caption="Previews">
+    <img src="/images/astro-metadata/screenshots/05.png" alt="The Previews tab with the Google and Twitter (X) previews" />
+  </Frame>
+  <Frame caption="Raw">
+    <img src="/images/astro-metadata/screenshots/06.png" alt="The Raw tab with the tags of the head" />
+  </Frame>
+</Columns>
+
+The rules of the checks are in [Rules](/astro-metadata/checks/rules).
+
+## Turn off the app
+
+```typescript astro.config.ts
+metadata({
+  debug: {
+    client: false,
+  },
+})
+```

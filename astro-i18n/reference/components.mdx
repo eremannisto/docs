@@ -1,0 +1,46 @@
+---
+title: "Components"
+description: "The props of LocaleCookie, LocaleHreflang and LocaleRedirect."
+---
+
+Import the components from `@mannisto/astro-i18n/components`:
+
+```typescript
+import { LocaleCookie, LocaleHreflang, LocaleRedirect } from "@mannisto/astro-i18n/components"
+```
+
+| Component | Props |
+|---|---|
+| `<LocaleCookie>` | `locale`, `age` (seconds, default 1 year) |
+| `<LocaleHreflang>` | `url`, `site` |
+| `<LocaleRedirect>` | — |
+
+## LocaleCookie
+
+Stores the current locale in the `locale` cookie. With `prefixDefaultLocale: true`, the next visit to `/` goes to the same locale. Add it to the layout of the locale pages.
+
+<ResponseField name="locale" type="string" required>
+  The locale code to store.
+</ResponseField>
+
+<ResponseField name="age" type="number" default="31536000">
+  The lifetime of the cookie in seconds. The default is 1 year.
+</ResponseField>
+
+## LocaleHreflang
+
+Adds the `<link rel="alternate">` tags to the other locales, for search engines. It also adds the `x-default` link.
+
+<ResponseField name="url" type="URL" required>
+  The URL of the current page, for example `Astro.url`.
+</ResponseField>
+
+<ResponseField name="site" type="URL | string" required>
+  The origin of the site, for example `Astro.site ?? Astro.url.origin`.
+</ResponseField>
+
+## LocaleRedirect
+
+Sends the visitor from a URL without a locale to the same page in a locale. Add it to the `<head>` of the 404 page. It has no props.
+
+It is necessary only for static sites with `prefixDefaultLocale: true`. In all other setups, the component does nothing. See [404 page](/astro-i18n/setup/not-found-page).

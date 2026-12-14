@@ -1,0 +1,41 @@
+---
+title: "Dynamic items"
+description: "Add items, remove items and change their order with the masonry:refresh event."
+---
+
+To add items after the page loads, append them to any `[data-masonry-column]` element. Then send a `masonry:refresh` event to the grid, and the grid places them again:
+
+```js
+const root = document.querySelector("[data-masonry]")
+const column = root.querySelector("[data-masonry-column]")
+
+const card = document.createElement("div")
+column.appendChild(card)
+
+root.dispatchEvent(new CustomEvent("masonry:refresh"))
+```
+
+When the width of the grid changes, the grid places all items again, also the new ones.
+
+## Remove an item
+
+Remove the item from the page, and then send `masonry:refresh`:
+
+```js
+card.remove()
+root.dispatchEvent(new CustomEvent("masonry:refresh"))
+```
+
+## Change the order
+
+Send all items in the new order in `detail.items`. The grid removes the items that are not in the list, and adds the items that are new:
+
+```js
+root.dispatchEvent(
+  new CustomEvent("masonry:refresh", {
+    detail: {
+      items: [third, first, second],
+    },
+  })
+)
+```

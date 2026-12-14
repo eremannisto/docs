@@ -1,0 +1,34 @@
+---
+title: "404 page"
+description: "Add the 404 page that the integration sends all URLs without a page to."
+---
+
+Add `src/pages/404.astro`. The site needs it: the integration sends all URLs without a page to it. For example:
+
+- `/de/about`, when `de` is not a locale of the site
+- `/en/about`, when `prefixDefaultLocale` is `false`
+
+Without the page, visitors see the default error page of the host.
+
+```astro src/pages/404.astro
+---
+import { LocaleRedirect } from "@mannisto/astro-i18n/components"
+---
+
+<html>
+  <head>
+    <LocaleRedirect />
+  </head>
+  <body>
+    <h1>404</h1>
+  </body>
+</html>
+```
+
+All locales use this one page.
+
+## The LocaleRedirect component
+
+`<LocaleRedirect>` is necessary only for static sites with `prefixDefaultLocale: true`. A static host has no server, so the redirect from `/about` to `/en/about` occurs in the browser, on this page. In all other setups, the component does nothing.
+
+The redirect uses the locale in the cookie of the visitor, or the default locale.

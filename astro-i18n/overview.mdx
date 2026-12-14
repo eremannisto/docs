@@ -1,0 +1,37 @@
+---
+title: "Overview"
+description: "Locale routing, locale detection and translations for Astro."
+icon: "house"
+---
+
+<Frame>
+  <img src="/images/astro-i18n/banner.png" alt="The banner of astro-i18n" />
+</Frame>
+
+`@mannisto/astro-i18n` adds locale routing, locale detection and translations to Astro. It is an alternative to the native i18n of Astro, for static, hybrid and server sites.
+
+## Features
+
+- **Locale routing.** Put the pages into a `[locale]` folder, and each locale gets its own URLs.
+- **The default locale without a prefix.** The `prefixDefaultLocale` option decides if the default locale has a prefix, for example `/about` or `/en/about`.
+- **Locale detection.** With `prefixDefaultLocale: true`, a visit to `/` goes to the locale that the visitor used last, or to the default locale.
+- **Translations.** Give one JSON file for each locale, and get the text with `t("key")`.
+- **Search engines.** `<LocaleHreflang>` adds the links to the other locales.
+- **The same URLs in dev and in the build.** Static, hybrid and server mode give the same URLs.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Installation" icon="download" href="/astro-i18n/installation">
+    Install the package and add the integration.
+  </Card>
+  <Card title="Locale pages" icon="folder-tree" href="/astro-i18n/setup/locale-pages">
+    Put the pages into the `[locale]` folder.
+  </Card>
+  <Card title="Translations" icon="languages" href="/astro-i18n/setup/translations">
+    Add one JSON file for each locale.
+  </Card>
+  <Card title="Locale API" icon="code" href="/astro-i18n/reference/locale">
+    Read about `Locale.use()`, `Locale.url()` and the other methods.
+  </Card>
+</Columns>

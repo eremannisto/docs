@@ -1,0 +1,92 @@
+---
+title: "Structured data"
+description: "The JSON-LD of the site, articles, breadcrumbs and your own items."
+---
+
+`<Metadata>` renders the structured data (JSON-LD) of each page. You only give the values of the page.
+
+## The site
+
+Each page gets the `WebSite` and its publisher: by default, an organization with the site name. Give the logo and the profiles in the config:
+
+```typescript astro.config.ts
+metadata({
+  siteName: "Acme Studio",
+  schema: {
+    publisher: {
+      logo: "/logo.png",
+      sameAs: ["https://github.com/acme-studio"],
+    },
+  },
+})
+```
+
+For a personal site, use `publisher: { type: "Person" }`. Set `schema: false` to turn off the site data.
+
+## An article
+
+Set `type="article"`. The article uses the title, the description and the image of the page:
+
+```astro
+<Metadata
+  title="Hello"
+  type="article"
+  published={post.date}
+  author={{
+    name: "Acme Writer",
+    url: "/about",
+    twitter: "@acmewriter",
+  }}
+/>
+```
+
+## Breadcrumbs
+
+Give the path from the home page to the page:
+
+```astro
+<Metadata
+  breadcrumbs={[
+    {
+      name: "Home",
+      url: "/",
+    },
+    {
+      name: "Blog",
+      url: "/blog",
+    },
+  ]}
+/>
+```
+
+## Your own items
+
+Give other types, for example a `Product` or an `Event`, in `schema`. The types come from [`schema-dts`](https://github.com/google/schema-dts), so your editor completes the schema.org fields:
+
+```astro
+<Metadata
+  schema={{
+    "@type": "Event",
+    name: "Opening night",
+    startDate: "2026-11-01",
+  }}
+/>
+```
+
+## Publisher options
+
+<ResponseField name="type" type={'"Organization" | "Person"'} default={'"Organization"'}>
+  The type of the publisher.
+</ResponseField>
+
+<ResponseField name="name" type="string" default="siteName">
+  The name of the publisher. The default is the `siteName` of the config.
+</ResponseField>
+
+<ResponseField name="logo" type="string">
+  The path or URL of the logo of an organization, for example `"/logo.png"`.
+</ResponseField>
+
+<ResponseField name="sameAs" type="string[]">
+  The profiles on other sites, for example the GitHub or LinkedIn page.
+</ResponseField>

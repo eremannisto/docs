@@ -1,0 +1,47 @@
+---
+title: "Translations"
+description: "Add one JSON file for each locale, and get the text of the current locale with t()."
+---
+
+Add one JSON file for each locale to the `translations` folder, for example `src/translations/en.json` and `src/translations/fi.json`. Use flat keys.
+
+```json src/translations/en.json
+{
+  "nav.home": "Home",
+  "nav.about": "About",
+  "greeting": "Hello {{user}}"
+}
+```
+
+Each locale must have a file. If a file is not there or has JSON that is not valid, the integration stops with an error. In dev, a change to a file reloads the page.
+
+## Get the text
+
+`t` from `Locale.use(Astro)` returns the text of the current locale. Give the values of the `{{name}}` placeholders in the second argument.
+
+```astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t } = Locale.use(Astro)
+---
+
+<!-- Hello World -->
+<h1>{t("greeting", { user: "World" })}</h1>
+```
+
+## Errors
+
+- **A key that is not in the file:** `t` returns the key name and logs an error. At startup, the integration also shows a warning for each key that a locale does not have.
+- **A placeholder without a value:** the placeholder stays in the text, and `t` logs an error.
+- **No translations:** without the `translations` option, `t` gives an error.
+
+## Frameworks
+
+`t` works only on the server. For React, Vue and other frameworks, give the translated text as a prop.
+
+## HTML
+
+<Warning>
+  `t` does not escape the values. Astro escapes text in templates, but not with `set:html`. Do not use `set:html` with values from visitors.
+</Warning>

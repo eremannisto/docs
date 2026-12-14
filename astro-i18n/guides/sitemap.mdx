@@ -1,0 +1,25 @@
+---
+title: "Sitemap"
+description: "Remove the prefix of the default locale from the URLs of @astrojs/sitemap."
+---
+
+With `prefixDefaultLocale: false`, `@astrojs/sitemap` lists the pages of the default locale with their prefix, for example `/en/about`. These URLs give a 404. Remove the prefix with the `serialize` option.
+
+For example, with `en` as the default locale:
+
+```typescript astro.config.ts
+sitemap({
+  serialize(item) {
+    item.url = item.url.replace("/en/", "/")
+    item.links = item.links?.map((link) => {
+      return {
+        ...link,
+        url: link.url.replace("/en/", "/"),
+      }
+    })
+    return item
+  },
+})
+```
+
+`item.links` has the language versions of a page when you use the `i18n` option of the sitemap.

@@ -1,0 +1,92 @@
+---
+title: "Columns"
+description: "Set fixed columns, columns for each screen width, or columns from a minimum width."
+---
+
+The grid gets its number of columns from `columns`, `breakpoints` and `autoColumns`. Use the examples on this page as a start.
+
+## Fixed columns
+
+```astro
+<Masonry columns={3}>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+<Frame caption="Each item goes into the shortest column, so the columns stay about the same height.">
+  <img src="/images/astro-masonry/balanced.png" alt="Balanced distribution" />
+</Frame>
+
+## Responsive columns
+
+`columns` sets the number of columns on small screens. `breakpoints` changes it from a screen width in `px`.
+
+```astro
+<Masonry
+  columns={1}
+  breakpoints={{ 640: 2, 1024: 3 }}
+>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+## Columns from a minimum width
+
+The grid shows as many columns as fit at the minimum width. When the width of the grid changes, the number of columns changes too.
+
+```astro
+<Masonry autoColumns={280}>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+<Note>
+  Without `columns` or `breakpoints`, the grid renders 12 columns at most.
+</Note>
+
+## Columns from a minimum width, with a maximum
+
+With `autoColumns`, `columns` sets the maximum number of columns.
+
+```astro
+<Masonry
+  autoColumns={280}
+  columns={4}
+>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```
+
+## Columns from a minimum width, with a maximum for each screen width
+
+With `autoColumns`, `breakpoints` changes the maximum from a screen width.
+
+```astro
+<Masonry
+  autoColumns={280}
+  columns={1}
+  breakpoints={{ 640: 2, 1024: 4 }}
+>
+  {
+    items.map((item) => {
+      return <div>{item}</div>
+    })
+  }
+</Masonry>
+```

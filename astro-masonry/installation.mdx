@@ -1,0 +1,37 @@
+---
+title: "Installation"
+description: "Install astro-masonry and add a grid to a page."
+icon: "download"
+---
+
+<Steps>
+  <Step title="Install the package">
+    ```bash Terminal
+    npm install @mannisto/astro-masonry
+    ```
+  </Step>
+  <Step title="Add a grid">
+    Import `Masonry` from the components, and put the items into it.
+
+    ```astro src/pages/index.astro
+    ---
+    import { Masonry } from "@mannisto/astro-masonry/components"
+    ---
+
+    <Masonry autoColumns={280} columns={3}>
+      {
+        items.map((item) => {
+          return <div>{item}</div>
+        })
+      }
+    </Masonry>
+    ```
+
+    `autoColumns` sets the minimum width of a column, and the grid shows as many columns as fit. `columns` sets the maximum, here 3.
+  </Step>
+</Steps>
+
+## Next steps
+
+- Read about the column options in [Columns](/astro-masonry/guides/columns).
+- Read about all props in [Props](/astro-masonry/reference/props).
