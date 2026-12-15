@@ -12,9 +12,13 @@ icon: "house"
 
 - **Locale routing.** Put the pages into a `[locale]` folder, and each locale gets its own URLs.
 - **The default locale without a prefix.** The `prefixDefaultLocale` option decides if the default locale has a prefix, for example `/about` or `/en/about`.
-- **Locale detection.** With `prefixDefaultLocale: true`, a visit to `/` goes to the locale that the visitor used last, or to the default locale.
-- **Translations.** Give one JSON file for each locale, and get the text with `t("key")`.
-- **Search engines.** `<LocaleHreflang>` adds the links to the other locales.
+- **Locale detection.** With `prefixDefaultLocale: true`, a visit to `/` goes to the locale that the visitor used last, or to the default locale. Optional header detection also reads the languages of the browser.
+- **Translations.** Give one JSON file for each locale, and get the text with `t("key")`. Plural forms use the rules of `Intl.PluralRules`.
+- **Numbers and dates.** `format.number()` and `format.date()` format values in the language of the locale.
+- **Typed keys.** The editor completes the translation keys. With `strictTypes: true`, an unknown key is a type error.
+- **Search engines.** `<LocaleHreflang>` adds the links to the other locales, also for a page in some locales only. `Sitemap.serialize` corrects the URLs of `@astrojs/sitemap`.
+- **Small browser code.** `@mannisto/astro-i18n/client` gives browser scripts only the browser members of `Locale`.
+- **Safe for caches.** Each locale redirect has `Cache-Control` and `Vary` headers, so a CDN does not give one visitor the redirect of another visitor.
 - **The same URLs in dev and in the build.** Static, hybrid and server mode give the same URLs.
 
 ## Next steps
@@ -23,13 +27,13 @@ icon: "house"
   <Card title="Installation" icon="download" href="/astro-i18n/installation">
     Install the package and add the integration.
   </Card>
-  <Card title="Locale pages" icon="folder-tree" href="/astro-i18n/setup/locale-pages">
+  <Card title="Add pages for each language" icon="folder-tree" href="/astro-i18n/setup/add-pages">
     Put the pages into the `[locale]` folder.
   </Card>
-  <Card title="Translations" icon="languages" href="/astro-i18n/setup/translations">
+  <Card title="Translate the text" icon="languages" href="/astro-i18n/setup/translate-text">
     Add one JSON file for each locale.
   </Card>
-  <Card title="Locale API" icon="code" href="/astro-i18n/reference/locale">
+  <Card title="Locale" icon="code" href="/astro-i18n/reference/locale">
     Read about `Locale.use()`, `Locale.url()` and the other methods.
   </Card>
 </Columns>

@@ -1,0 +1,50 @@
+---
+title: "How routing works"
+description: "The URLs of each language, the prefixes, the root page, links, trailing slashes and the 404 page."
+---
+
+The integration gives each page in the `[locale]` folder one URL for each locale. The `prefixDefaultLocale` option decides if the default locale has a prefix.
+
+## URLs
+
+With `prefixDefaultLocale: false`, the default locale has no prefix:
+
+| Page | English (default) | Finnish |
+|---|---|---|
+| `[locale]/about.astro` | `/about` | `/fi/about` |
+
+With `prefixDefaultLocale: true`, all locales have a prefix:
+
+| Page | English (default) | Finnish |
+|---|---|---|
+| `[locale]/about.astro` | `/en/about` | `/fi/about` |
+
+## The default language without a prefix
+
+With `prefixDefaultLocale: false`, `/en/about` gives a 404.
+
+## The root page with a prefix
+
+With `prefixDefaultLocale: true`, `/` sends the visitor to the language that they used last, or to the default language. With header detection, it can also use the languages of the browser. See [Detect the language](/astro-i18n/guides/detect-language). To show your own page at `/`, for example a language selector, add `src/pages/index.astro`.
+
+<Warning>
+  Do not add `src/pages/index.astro` with `prefixDefaultLocale: false`. The page has the same URL as the home page of the default locale, and the integration stops with an error.
+</Warning>
+
+## Links
+
+Use [`Locale.url()`](/astro-i18n/reference/locale) to make links. With `prefixDefaultLocale: false`, `Astro.url` still contains the prefix of the default locale.
+
+## Trailing slash
+
+`Locale.url()` and the hreflang links follow the `trailingSlash` option of Astro.
+
+## Dev and build
+
+Dev and the build give the same URLs, in static, hybrid and server mode.
+
+For the redirects and search engines, see [SEO and redirects](/astro-i18n/concepts/seo-and-redirects).
+
+## The on-demand 404 page
+
+With an adapter and `prefixDefaultLocale: false`, keep `src/pages/404.astro` prerendered. Astro does not allow a rewrite from an on-demand page to a static page. So in `astro dev`, an on-demand 404 page shows the 404 page for some pages of the default locale, for example `/info/contact`. The build is not affected.

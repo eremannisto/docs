@@ -1,0 +1,36 @@
+---
+title: "Caches and CDNs"
+description: "The cache headers of the locale redirects, and what they mean for a CDN or a static host."
+---
+
+The target of a locale redirect depends on the visitor. A shared cache must not give the redirect of one visitor to another visitor. For this reason, each locale redirect of the server has cache headers. The headers were added in 3.1.
+
+## The headers of a redirect
+
+The middleware and the root route `/` add these headers to each locale redirect:
+
+| Header | Value |
+|---|---|
+| `Cache-Control` | `private, no-store` |
+| `Vary` | `Cookie` for the method `"cookie"`, and `Accept-Language` for the method `"header"`. For example, `["cookie", "header"]` gives `Cookie, Accept-Language`. |
+
+- `Cache-Control: private, no-store` tells all caches not to keep the response. A browser and a CDN must ask the server again for each visit.
+- `Vary` names the request headers that change the target. It follows the [`detection`](/astro-i18n/reference/configuration) option, in the same order.
+
+Only the redirects get these headers. The locale pages do not depend on the cookie or the language of the browser, so a cache can keep them.
+
+## Use a CDN
+
+A CDN that obeys `Cache-Control` does not keep the redirects. You do not need to change the configuration of the CDN.
+
+<Warning>
+  Do not add a cache rule that ignores the cache headers of the server for the paths without a prefix, for example `/`. Then the CDN can give one locale to all visitors.
+</Warning>
+
+Some CDNs do not use the `Vary` header for HTML, for example Cloudflare. These CDNs still obey `Cache-Control: private, no-store`, so they do not keep the redirect.
+
+## Static sites
+
+A static site has no server and sends no redirects. The root page `index.html` and the 404 page are the same file for all visitors. A script in the browser reads the cookie and `navigator.languages`, and opens the locale page. So a CDN can keep these files, and each visitor still gets the correct locale.
+
+With `prefixDefaultLocale: false`, there are no locale redirects. A path without a prefix shows the default locale.

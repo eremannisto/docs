@@ -3,10 +3,11 @@ title: "Props"
 description: "All props of the Masonry component."
 ---
 
-Import the component and its types from `@mannisto/astro-masonry/components`:
+Import the component from `@mannisto/astro-masonry/components`, and the types from `@mannisto/astro-masonry`:
 
 ```typescript
-import { Masonry, type MasonryProps } from "@mannisto/astro-masonry/components"
+import { Masonry } from "@mannisto/astro-masonry/components"
+import type { Breakpoints, MasonryProps } from "@mannisto/astro-masonry"
 ```
 
 <ResponseField name="columns" type="number" default="1">
@@ -43,8 +44,8 @@ import { Masonry, type MasonryProps } from "@mannisto/astro-masonry/components"
 
 ## Types
 
-The components export the `MasonryProps` and `Breakpoints` types.
+The package exports the `MasonryProps` and `Breakpoints` types from `@mannisto/astro-masonry`.
 
 ## Events
 
-Send a `masonry:refresh` event to the grid to place the items again. See [Dynamic items](/astro-masonry/guides/dynamic-items).
+Send a `masonry:refresh` event to the grid to place the items again. See [Add and remove items](/astro-masonry/guides/dynamic-items).

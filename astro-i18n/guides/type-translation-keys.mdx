@@ -1,0 +1,97 @@
+---
+title: "Type the translation keys"
+description: "Let the type checker find unknown translation keys and locale codes with the strictTypes option."
+---
+
+The integration generates types from the config and the translation file of the default locale. This feature was added in 3.1. You do not need to do a setup step: the default Astro `tsconfig.json` includes the types.
+
+`astro sync`, `astro dev` and `astro build` write the types to `.astro/integrations/_mannisto_astro-i18n/types.d.ts`.
+
+## Use the default types
+
+With the default `strictTypes: false`, the types are the same as in 3.0 for the type checker:
+
+- `t(key)` accepts all strings, for example a template string. The editor shows the known keys of the default locale.
+- `LocaleCode` is `string`.
+- The update to 3.1 gives no new `astro check` errors.
+
+## Turn on strict types
+
+Set the [`strictTypes`](/astro-i18n/reference/configuration) option:
+
+```typescript astro.config.ts
+i18n({
+  locales: [{ code: "en" }, { code: "fi" }],
+  translations: "./src/translations",
+  strictTypes: true,
+})
+```
+
+Then `astro check` finds unknown keys:
+
+```astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t } = Locale.use(Astro)
+---
+
+<h1>{t("nav.home")}</h1>
+<!-- A type error: "nav.homer" is not a key of en.json -->
+<h1>{t("nav.homer")}</h1>
+```
+
+With `strictTypes: true`:
+
+- `t(key)` accepts only the known keys. The known keys are the keys of the default locale file, and the name of each plural group. For example, `items.one` and `items.other` give the key `items`.
+- `LocaleCode` is a union of the locale codes, for example `"en" | "fi"`. `Locale.supported`, `Locale.defaultLocale`, `Locale.fromURL()` and the `code` of `Locale.use()` use this type.
+- The arguments of `Locale.url()`, `Locale.switch()`, `Locale.get()` and `Locale.hreflang()` stay `string`. Then a code from `getAttribute()` still works.
+
+Without the `translations` option, a key is a `string`.
+
+<Note>
+  Version 4 will make `strictTypes: true` the default. Turn it on now to prepare.
+</Note>
+
+## Fix the new type errors
+
+<Warning>
+  With `strictTypes: true`, some code that worked before gets type errors in `astro check`. `astro build` does not check types.
+</Warning>
+
+A key of the type `string` is not a known key, for example ``t(`nav.${name}`)``. Give the key the type `TranslationKey`:
+
+```astro
+---
+import type { TranslationKey } from "@mannisto/astro-i18n"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code, t } = Locale.use(Astro)
+
+const links: { path: string; label: TranslationKey }[] = [
+  { path: "/", label: "nav.home" },
+  { path: "/about", label: "nav.about" },
+]
+---
+
+{links.map((link) => <a href={Locale.url(code, link.path)}>{t(link.label)}</a>)}
+```
+
+`Locale.supported.includes(code)` with a `code` of the type `string` also gives an error. Check the code before you use it:
+
+```typescript
+import type { LocaleCode } from "@mannisto/astro-i18n"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+function isLocaleCode(code: string): code is LocaleCode {
+  return Locale.supported.some((supported) => supported === code)
+}
+```
+
+## Update the types
+
+The types change when you run `astro sync`, or when you restart `astro dev`. In `astro dev`, a change of a translation file reloads the text, but not the types.
+
+```bash Terminal
+npx astro sync
+```

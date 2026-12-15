@@ -21,7 +21,7 @@ export default defineConfig({
 })
 ```
 
-The `Localized` text values can be one string, or an object with one string for each locale. See [Multiple languages](/astro-metadata/guides/multiple-languages).
+The `Localized` text values can be one string, or an object with one string for each locale. See [Add metadata for each language](/astro-metadata/guides/multiple-languages).
 
 ## Site values
 
@@ -88,23 +88,23 @@ The `Localized` text values can be one string, or an object with one string for 
       Other directives of the robots meta tag, for example `"max-image-preview:large"`. They do not go into `robots.txt`.
     </ResponseField>
     <ResponseField name="ai" type="{ search?: boolean, training?: boolean }">
-      Generates `robots.txt` for the AI crawlers. See [AI crawlers](/astro-metadata/guides/ai-crawlers).
+      Generates `robots.txt` for the AI crawlers. See [Control the AI crawlers](/astro-metadata/guides/ai-crawlers).
     </ResponseField>
   </Expandable>
 </ResponseField>
 
 <ResponseField name="schema" type="{ publisher?: SchemaPublisher } | false">
-  The structured data of the site. `publisher` is the organization or the person behind the site. `false` turns it off. See [Structured data](/astro-metadata/guides/structured-data).
+  The structured data of the site. `publisher` is the organization or the person behind the site. `false` turns it off. See [Add structured data](/astro-metadata/guides/structured-data).
 </ResponseField>
 
 ## Build features
 
 <ResponseField name="favicon" type="FaviconOptions">
-  Generates the favicons from one image. See [Favicons](/astro-metadata/guides/favicons).
+  Generates the favicons from one image. See [Generate the favicons](/astro-metadata/guides/favicons).
 </ResponseField>
 
 <ResponseField name="manifest" type="ManifestConfig | string">
-  Generates the web app manifest, or links your own. See [Web app manifest](/astro-metadata/guides/web-app-manifest).
+  Generates the web app manifest, or links your own. See [Add a web app manifest](/astro-metadata/guides/web-app-manifest).
 </ResponseField>
 
 ## Checks
@@ -114,7 +114,7 @@ The `Localized` text values can be one string, or an object with one string for 
 </ResponseField>
 
 <ResponseField name="rules" type="{ ignore?: string[], custom?: MetadataRule[] }">
-  `ignore`: the ids of the check rules to turn off. `custom`: your own rules. See [Rules](/astro-metadata/checks/rules) and [Custom rules](/astro-metadata/checks/custom-rules).
+  `ignore`: the ids of the check rules to turn off. `custom`: your own rules. See [Rules](/astro-metadata/checks/rules) and [Add your own rules](/astro-metadata/checks/custom-rules).
 </ResponseField>
 
 <ResponseField name="pages" type="{ ignore?: string[] }">

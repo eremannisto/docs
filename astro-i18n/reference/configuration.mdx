@@ -1,6 +1,6 @@
 ---
 title: "Configuration"
-description: "The options of the i18n() integration and the fields of each locale."
+description: "The options of the i18n() integration, the fields of each locale, the sitemap helper and the types."
 ---
 
 Give the options to `i18n()` in the Astro config.
@@ -10,19 +10,24 @@ import i18n from "@mannisto/astro-i18n"
 
 i18n({
   locales: [
-    { code: "en", name: "English" },
+    { code: "en", name: "English", hreflang: "en-GB" },
     { code: "fi", name: "Finnish" },
   ],
   defaultLocale: "en",
-  prefixDefaultLocale: false,
+  prefixDefaultLocale: true,
   translations: "./src/translations",
+  detection: ["cookie", "header"],
+  cookieName: "locale",
+  strictTypes: true,
 })
 ```
 
-## Options
+## `i18n()`
+
+The options of the integration:
 
 <ResponseField name="locales" type="LocaleConfig[]" required>
-  The languages of the site. See [Locale fields](#locale-fields).
+  The languages of the site. See [`LocaleConfig`](#localeconfig).
 </ResponseField>
 
 <ResponseField name="defaultLocale" type="string" default="The first locale">
@@ -34,15 +39,36 @@ i18n({
 </ResponseField>
 
 <ResponseField name="translations" type="string">
-  The folder with the translation files, relative to the project root, for example `"./src/translations"`. Without this option, translations are off. See [Translations](/astro-i18n/setup/translations).
+  The folder with the translation files, relative to the project root, for example `"./src/translations"`. Without this option, translations are off. See [Translate the text](/astro-i18n/setup/translate-text).
 </ResponseField>
 
-## Locale fields
+<ResponseField name="detection" type={'("cookie" | "header")[]'} default={'["cookie"]'}>
+  Added in 3.1. The sources of the locale for a visitor on a path without a locale prefix, in order. The first source with a known locale wins. Without a match, the visitor gets the default locale.
 
-Each locale has these fields:
+  - `"cookie"` reads the locale cookie.
+  - `"header"` reads the languages of the browser: the `Accept-Language` header on the server, and `navigator.languages` on a static site.
+
+  The option works only with `prefixDefaultLocale: true`. Each method can be in the list one time. See [Detect the language](/astro-i18n/guides/detect-language).
+</ResponseField>
+
+<ResponseField name="cookieName" type="string" default={'"locale"'}>
+  Added in 3.1. The name of the cookie that stores the locale of the visitor. The middleware, the root route, the static root page, `LocaleCookie`, `LocaleRedirect` and `Locale.switch()` use this name. Use only letters, numbers, hyphens and underscores.
+
+  <Warning>
+    If you change the name on a live site, the integration does not read the old cookie. Visitors lose their stored locale one time.
+  </Warning>
+</ResponseField>
+
+<ResponseField name="strictTypes" type="boolean" default="false">
+  Added in 3.1. When `true`, `t()` accepts only the known translation keys, and `LocaleCode` is a union of the locale codes. When `false`, both accept all strings. Version 4 will make `true` the default. See [Type the translation keys](/astro-i18n/guides/type-translation-keys).
+</ResponseField>
+
+## `LocaleConfig`
+
+Each locale in `locales` has these fields:
 
 <ResponseField name="code" type="string" required>
-  The locale code, for example `"en"`. Use only letters, numbers and hyphens. Each code must be unique.
+  The locale code, for example `"en"`. The URL prefix of the locale is this code. Use a valid BCP 47 language tag, for example `"en"`, `"fi"`, `"en-US"` or `"zh-Hant-TW"`. To use a code that is not a valid tag in the URLs, add a valid `hreflang`. Use only letters, numbers and hyphens. Each code must be unique.
 </ResponseField>
 
 <ResponseField name="name" type="string">
@@ -61,12 +87,53 @@ Each locale has these fields:
   The direction of the text.
 </ResponseField>
 
+<ResponseField name="hreflang" type="string" default="The code">
+  Added in 3.1. The language tag of the locale, for example `"en-GB"` for the code `"en"`. It must be a valid BCP 47 language tag. The URL prefix stays the `code`.
+
+  The integration uses this tag in the hreflang links, the `lang` attribute of the static root page, the plural forms and the formatters. `Locale.use(Astro)` returns it as `hreflang`.
+</ResponseField>
+
+## `Sitemap.serialize`
+
+Added in 3.1. A `serialize` function for `@astrojs/sitemap`. Import `Sitemap` from the main entry:
+
+```typescript astro.config.ts
+import sitemap from "@astrojs/sitemap"
+import i18n, { Sitemap } from "@mannisto/astro-i18n"
+import { defineConfig } from "astro/config"
+
+export default defineConfig({
+  site: "https://example.com",
+  integrations: [
+    i18n({ locales: [{ code: "en" }, { code: "fi" }] }),
+    sitemap({ serialize: Sitemap.serialize }),
+  ],
+})
+```
+
+With `prefixDefaultLocale: false`, the function changes the URLs of the default locale from `/en/about/` to `/about/`. It also changes the URLs in `links`. It uses the same logic as `Locale.url()`, so it keeps the Astro `base` and follows `trailingSlash`. The other URLs and fields stay the same. With `prefixDefaultLocale: true`, all URLs stay the same.
+
+The function needs the `i18n()` integration in the same Astro config. Without it, the function gives an error. See [Add a sitemap](/astro-i18n/guides/sitemap).
+
 ## Types
 
 Import the types from the package:
 
 ```typescript
-import type { I18nConfig, LocaleConfig } from "@mannisto/astro-i18n"
+import type { I18nConfig, LocaleConfig, TranslationKey } from "@mannisto/astro-i18n"
 ```
 
-The package exports these types: `I18nConfig`, `LocaleCode`, `LocaleConfig`, `LocaleDirection`, `LocaleInstance` and `TranslationValues`.
+The package exports these types:
+
+| Type | Description |
+|---|---|
+| `I18nConfig` | The options of `i18n()` |
+| `LocaleConfig` | The fields of one locale |
+| `LocaleCode` | A locale code. With `strictTypes: true`, a union of the codes, for example `"en" \| "fi"`. Else `string`. |
+| `TranslationKey` | Added in 3.1. A key of the default locale translations. With `strictTypes: true`, only the known keys. |
+| `LocaleDirection` | `"ltr" \| "rtl"` |
+| `LocaleInstance` | The return value of `Locale.use()` |
+| `LocaleFormat` | Added in 3.1. The `format` member of `Locale.use()` |
+| `TranslationValues` | The values of the placeholders in `t()` |
+| `DetectionMethod` | Added in 3.1. `"cookie" \| "header"` |
+| `SitemapItem` | Added in 3.1. The part of a sitemap item that `Sitemap.serialize` changes |

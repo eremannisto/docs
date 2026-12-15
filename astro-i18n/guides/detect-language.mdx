@@ -1,0 +1,72 @@
+---
+title: "Detect the language"
+description: "Send a new visitor to the locale that matches the languages of the browser."
+---
+
+By default, a visit to a path without a locale prefix goes to the locale in the cookie, or to the default locale. Add header detection to also read the languages of the browser. This feature was added in 3.1.
+
+<Warning>
+  Detection works only with `prefixDefaultLocale: true`. With `prefixDefaultLocale: false`, a path without a prefix shows the default locale. The integration then shows a warning for the `detection` option.
+</Warning>
+
+## Turn on header detection
+
+Set the [`detection`](/astro-i18n/reference/configuration) option:
+
+```typescript astro.config.ts
+i18n({
+  locales: [{ code: "en" }, { code: "fi" }],
+  prefixDefaultLocale: true,
+  detection: ["cookie", "header"],
+})
+```
+
+The methods run in the order of the list. The first method with a known locale wins. Without a match, the visitor gets the default locale.
+
+- `"cookie"` reads the locale cookie. This is the default, the same as in 3.0.
+- `"header"` reads the languages of the browser.
+
+Put `"cookie"` first. Then the last choice of the visitor wins over the languages of the browser.
+
+<Note>
+  `<LocaleCookie>` in the layout stores the locale of each page that the visitor opens. With `"cookie"` first, the next visit uses that locale, and not the languages of the browser.
+</Note>
+
+## How the languages match the locales
+
+On a server, the integration reads the `Accept-Language` header, from the highest quality value to the lowest. On a static site, the browser reads `navigator.languages`. The server and the browser use the same rules.
+
+The integration compares each language with the language tag of each locale. The tag is the [`hreflang`](/astro-i18n/reference/configuration) of the locale, or its code. For example, the locale `{ code: "uk", hreflang: "en-GB" }` matches a browser with `en-GB`, and the visitor goes to `/uk/`.
+
+For each language of the browser, in order, the integration tries these rules:
+
+1. The same tag, for example `fi` and `fi`. Upper case and lower case are the same.
+2. A shorter form of the language, for example `fi-FI` matches `fi`, and `zh-Hant-TW` matches `zh-Hant`.
+3. The same primary language, for example `en-US` matches `en-GB`.
+
+The first language with a match wins. The integration ignores `*` and the languages with the quality value `0`.
+
+## The cookie on the first visit
+
+On a server site, the root route `/` stores the locale in the cookie:
+
+- With `["cookie"]`, the route stores the locale, also the default locale. This is the same as in 3.0.
+- With header detection, the route stores only a locale from the cookie or a detected locale. It does not store the default locale.
+
+Then a visitor without a match gets a new detection on the next visit, for example after a change of the browser languages. A choice with `Locale.switch()` or `<LocaleCookie>` always stores the locale.
+
+## The static root page
+
+A static site with `prefixDefaultLocale: true` and no root page of its own gets `index.html` at the root. A script on this page reads the cookie and `navigator.languages`, in the order of the `detection` option. Then it opens the home page of the locale. The script does not store a cookie.
+
+`<LocaleRedirect>` on the 404 page uses the same script for the other paths without a prefix. See [Add a 404 page](/astro-i18n/setup/add-404-page).
+
+Without JavaScript, the page shows a link to each locale.
+
+## Caches and the `Vary` header
+
+The target of a server redirect depends on the visitor. Each redirect has the `Cache-Control: private, no-store` header. With `["cookie", "header"]`, it also has `Vary: Cookie, Accept-Language`. See [Caches and CDNs](/astro-i18n/concepts/caching-and-cdns).
+
+## Search engines
+
+Crawlers usually send no `Accept-Language` header and no cookie. Then a crawler gets the default locale. Give each locale its own hreflang links, so that search engines find all locales. See [SEO and redirects](/astro-i18n/concepts/seo-and-redirects).

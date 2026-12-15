@@ -1,5 +1,5 @@
 ---
-title: "Favicons"
+title: "Generate the favicons"
 description: "Generate all favicons from one square source image."
 ---
 
@@ -25,6 +25,12 @@ The integration generates these files, and `<Metadata>` renders their tags in th
 | `/favicon-192.png`, `/favicon-512.png` | The web app manifest |
 
 iOS shows transparent pixels as black, so the Apple icon shows the logo on the `background` color (white by default).
+
+A file in `public/` with the same path as a generated favicon replaces the generated file. The integration shows a warning.
+
+<Note>
+  The favicons use the `sharp` package that Astro installs. If you install Astro without its optional dependencies, install `sharp` yourself.
+</Note>
 
 ## Other files
 

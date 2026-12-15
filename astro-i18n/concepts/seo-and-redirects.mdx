@@ -1,0 +1,63 @@
+---
+title: "SEO and redirects"
+description: "How the locale redirects, the hreflang links and x-default work for search engines."
+---
+
+Each locale has its own URLs, and the hreflang links connect the versions of a page. Search engines find all locales through these links, not through the redirects.
+
+## Redirects without a prefix
+
+With `prefixDefaultLocale: true`, a path without a locale prefix is a redirect, for example `/about` to `/en/about`. On a server site, the middleware and the root route send a `302` redirect. On a static site, a script on the root page or on the 404 page opens the locale page.
+
+The redirect is a `302` on purpose. The target depends on the visitor: the cookie, and with header detection the languages of the browser. A `301` is permanent, so browsers and search engines can keep the target of one visitor.
+
+With `prefixDefaultLocale: false`, there are no locale redirects. A path without a prefix shows the default locale, and `/en/about` gives a 404.
+
+## Crawlers
+
+Crawlers usually send no cookie and no `Accept-Language` header. So a redirect sends a crawler to the default locale. Do not let search engines find the other locales only through the redirects. Add the hreflang links to each locale page. See [Add the cookie and hreflang links](/astro-i18n/setup/cookie-and-hreflang).
+
+## Hreflang links
+
+`<LocaleHreflang>` and `Locale.hreflang()` add one `<link rel="alternate">` for each locale of the page, and an `x-default` link. The links are absolute, so they need the origin of the site.
+
+The `hreflang` value is the [`hreflang`](/astro-i18n/reference/configuration) field of the locale, or the code. For example, `{ code: "en", hreflang: "en-GB" }` gives `hreflang="en-GB"` with the URL prefix `/en/`.
+
+## Pages in some locales only
+
+A page that exists only in some locales must not link to a 404 page. Give the locales of the page in the `locales` prop. This feature was added in 3.1.
+
+```astro
+<LocaleHreflang url={Astro.url} site={Astro.site} locales={["fi"]} />
+```
+
+Only the given locales get a link, in the order of the config. Without the default locale in the list, there is no `x-default` link. An unknown code gives an error.
+
+## `x-default`
+
+The `x-default` link tells search engines which page to show when no locale matches the visitor. It goes to the page in the default locale.
+
+There is one exception, added in 3.1. The `x-default` link of the home page goes to the root page `/` when all of these are true:
+
+- `prefixDefaultLocale` is `true`.
+- The integration owns the root, so the site has no root page of its own.
+- `detection` includes `"header"`.
+
+Then the root page opens the language of the visitor. Google recommends `x-default` for such a page ([Google Search Central, 2023](https://developers.google.com/search/blog/2023/05/x-default)). The link has the Astro `base`.
+
+The other pages always link `x-default` to the default locale, because a path without a prefix is a redirect or a 404 page. Sites without header detection get the same links as in 3.0.
+
+## The static root page
+
+A static site with `prefixDefaultLocale: true` and no root page of its own gets `index.html` at the root. The page has:
+
+- `<html lang>` with the `hreflang` of the default locale, or its code,
+- a `<title>` with the names of the locales, for example `English, Suomi`,
+- a `<noscript>` list with a link to each locale,
+- hreflang links to each locale and `x-default`.
+
+The page has the hreflang links only when the Astro `site` option is set, because hreflang links must be absolute.
+
+## Sitemap
+
+With `prefixDefaultLocale: false`, `@astrojs/sitemap` lists the pages of the default locale with their prefix. These URLs give a 404. Use `Sitemap.serialize` to correct them. See [Add a sitemap](/astro-i18n/guides/sitemap).

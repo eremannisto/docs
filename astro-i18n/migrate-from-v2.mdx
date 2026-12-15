@@ -17,7 +17,7 @@ i18n({
 })
 ```
 
-## Remove the response() call from the 404 page
+## Remove the `response()` call from the 404 page
 
 The middleware now does the redirects. The 404 page does not need `response()` or `prerender = false`.
 
@@ -34,7 +34,7 @@ import { Locale } from "@mannisto/astro-i18n/runtime"
 ---
 ```
 
-## Remove the ignore option
+## Remove the `ignore` option
 
 The middleware now skips all pages outside the `[locale]` folder, for example API routes. Remove `ignore` from your config. If the config still has the option, the integration shows a warning.
 

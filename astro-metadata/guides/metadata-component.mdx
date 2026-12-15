@@ -1,5 +1,5 @@
 ---
-title: "Metadata component"
+title: "Add metadata to a page"
 description: "Add Metadata to the head of your layout, and give it the values of each page."
 ---
 
@@ -53,9 +53,15 @@ The page values override the site values. For example, `title="About"` gives:
 ...
 ```
 
+The canonical URL and the `hreflang` links follow the `trailingSlash` option of Astro. With `"ignore"`, `build.format` decides.
+
 `<Metadata>` renders a tag only when the tag has a value. For example, the robots tag is necessary only with `index` or `follow` set to `false`.
 
 All props are in [Metadata props](/astro-metadata/reference/metadata-props).
+
+## Use values from a CMS
+
+Give CMS values to `<Metadata>` as props. The integration reads its site values one time at startup, and a change restarts the dev server.
 
 ## Single components
 

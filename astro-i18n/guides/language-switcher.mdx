@@ -1,5 +1,5 @@
 ---
-title: "Language switcher"
+title: "Add a language switcher"
 description: "Make a language switcher with Locale.get() and Locale.switch()."
 ---
 
@@ -21,7 +21,7 @@ import { Locale } from "@mannisto/astro-i18n/runtime"
 }
 
 <script>
-  import { Locale } from "@mannisto/astro-i18n/runtime"
+  import { Locale } from "@mannisto/astro-i18n/client"
 
   for (const button of document.querySelectorAll("button[data-locale]")) {
     button.addEventListener("click", () => {
@@ -33,3 +33,19 @@ import { Locale } from "@mannisto/astro-i18n/runtime"
 ```
 
 `Locale.switch()` stores the locale in a cookie, and opens the current page in that locale. It works only in the browser.
+
+## Use the client entry in the script
+
+Import `Locale` from `@mannisto/astro-i18n/client` in the `<script>`. The client entry has only the browser members of `Locale`, so the browser gets less code. It was added in 3.1.
+
+In a test site, the switcher script has these sizes, minified and with gzip:
+
+| Import | Minified | gzip |
+|---|---|---|
+| `@mannisto/astro-i18n/runtime` in 3.0 | 2801 bytes | 1345 bytes |
+| `@mannisto/astro-i18n/runtime` in 3.1 | 4055 bytes | 1744 bytes |
+| `@mannisto/astro-i18n/client` in 3.1 | 1991 bytes | 985 bytes |
+
+In 3.1, the runtime also has the plural forms and the hreflang logic. It still works in a script, but it is larger.
+
+Keep the runtime in the frontmatter. Only the runtime has `Locale.use()` and `Locale.hreflang()`. See [`Locale`](/astro-i18n/reference/locale).
