@@ -1,0 +1,51 @@
+---
+title: "Add pages for each language"
+description: "Put the pages that have a version in each language into a [locale] folder."
+---
+
+Put all pages that have a version in each language into a `[locale]` folder. The `prefixDefaultLocale` option decides their URLs. See [How routing works](/astro-i18n/concepts/routing#urls).
+
+<Tree>
+  <Tree.Folder name="src" defaultOpen>
+    <Tree.Folder name="pages" defaultOpen>
+      <Tree.Folder name="[locale]" defaultOpen>
+        <Tree.File name="index.astro" />
+        <Tree.File name="about.astro" />
+      </Tree.Folder>
+      <Tree.File name="404.astro" />
+    </Tree.Folder>
+  </Tree.Folder>
+</Tree>
+
+```astro src/pages/[locale]/index.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+// Static and hybrid sites only. Server pages do not need this.
+export const getStaticPaths = () => {
+  return Locale.supported.map((code) => {
+    return {
+      params: {
+        locale: code,
+      },
+    }
+  })
+}
+
+const { code, t } = Locale.use(Astro)
+---
+
+<html lang={code}>
+  <body>
+    <h1>{t("nav.home")}</h1>
+  </body>
+</html>
+```
+
+`getStaticPaths` is necessary only for static and hybrid sites. Server pages do not need it.
+
+Use [`Locale.url()`](/astro-i18n/reference/locale) to make the links between pages.
+
+## Add a page without a language
+
+Put the page outside the `[locale]` folder, for example `src/pages/privacy.astro`. The page keeps its URL and has no locale. The middleware of the integration does not change these pages, for example API routes.

@@ -1,0 +1,57 @@
+---
+title: "Add the cookie and hreflang links"
+sidebarTitle: "Add the cookie and hreflang"
+description: "Add LocaleCookie and LocaleHreflang to the layout of the pages for each language."
+---
+
+Add `<LocaleCookie>` and `<LocaleHreflang>` to the layout of the locale pages:
+
+- `<LocaleCookie>` stores the current locale. With `prefixDefaultLocale: true`, the next visit to `/` goes to the same locale.
+- `<LocaleHreflang>` adds the links to the other locales for search engines.
+
+```astro src/layouts/Layout.astro
+---
+import { LocaleCookie, LocaleHreflang } from "@mannisto/astro-i18n/components"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code, hreflang } = Locale.use(Astro)
+---
+
+<html lang={hreflang}>
+  <head>
+    <LocaleCookie locale={code} />
+    <LocaleHreflang url={Astro.url} site={Astro.site ?? Astro.url.origin} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+`hreflang` is the [`hreflang`](/astro-i18n/reference/configuration) field of the locale, or the code. Use it in the `lang` attribute.
+
+Now you can build the site. Use `Locale.url()` for all links between pages. Read [How routing works](/astro-i18n/concepts/routing) for more information.
+
+The props of the components are in [Components](/astro-i18n/reference/components).
+
+## Link only the locales of a page
+
+<Warning>
+  A hreflang link to a page that does not exist goes to a 404 page. Do not link the locales that do not have the page.
+</Warning>
+
+For a page that exists only in some locales, give the locales of the page in the `locales` prop. This prop was added in 3.1.
+
+```astro
+<LocaleHreflang url={Astro.url} site={Astro.site ?? Astro.url.origin} locales={["fi"]} />
+```
+
+Only the given locales get a link. Without the default locale in the list, there is no `x-default` link. Give the prop from the page to the layout, for example as a layout prop. See [SEO and redirects](/astro-i18n/concepts/seo-and-redirects).
+
+## Change the name of the cookie
+
+<Warning>
+  If you change the name on a live site, the integration does not read the old cookie. Visitors lose their stored locale one time.
+</Warning>
+
+The default name of the cookie is `locale`. To change it, set the [`cookieName`](/astro-i18n/reference/configuration) option. All parts of the integration use this name.

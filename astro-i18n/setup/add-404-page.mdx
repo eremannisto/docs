@@ -1,5 +1,5 @@
 ---
-title: "404 page"
+title: "Add a 404 page"
 description: "Add the 404 page that the integration sends all URLs without a page to."
 ---
 
@@ -25,10 +25,14 @@ import { LocaleRedirect } from "@mannisto/astro-i18n/components"
 </html>
 ```
 
-All locales use this one page.
+All languages use this one page.
 
-## The LocaleRedirect component
+<Note>
+  With an adapter and `prefixDefaultLocale: false`, keep the 404 page prerendered. See [The on-demand 404 page](/astro-i18n/concepts/routing#the-on-demand-404-page).
+</Note>
+
+## Redirect on a static site
 
 `<LocaleRedirect>` is necessary only for static sites with `prefixDefaultLocale: true`. A static host has no server, so the redirect from `/about` to `/en/about` occurs in the browser, on this page. In all other setups, the component does nothing.
 
-The redirect uses the locale in the cookie of the visitor, or the default locale.
+The redirect follows the [`detection`](/astro-i18n/reference/configuration) option. By default, it uses the locale in the cookie of the visitor, or the default locale. With header detection, it also reads `navigator.languages`. See [Detect the language](/astro-i18n/guides/detect-language).

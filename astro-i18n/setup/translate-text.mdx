@@ -1,0 +1,84 @@
+---
+title: "Translate the text"
+description: "Add one JSON file for each language, and get the text of the current language with t()."
+---
+
+Add one JSON file for each locale to the `translations` folder, for example `src/translations/en.json` and `src/translations/fi.json`. Use flat keys.
+
+```json src/translations/en.json
+{
+  "nav.home": "Home",
+  "nav.about": "About",
+  "greeting": "Hello {{user}}"
+}
+```
+
+Each locale must have a file. Each value must be a string: `"nav.home"` is one key, and a nested object or a number gives an error. If a file is not there or has JSON that is not valid, the integration stops with an error. In dev, a change to a file reloads the page. An added or removed file also reloads the page.
+
+## Get the text
+
+`t` from `Locale.use(Astro)` returns the text of the current locale. Give the values of the `{{name}}` placeholders in the second argument.
+
+```astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t } = Locale.use(Astro)
+---
+
+<!-- Hello World -->
+<h1>{t("greeting", { user: "World" })}</h1>
+```
+
+The editor shows the known keys. To get type errors for unknown keys, see [Type the translation keys](/astro-i18n/guides/type-translation-keys).
+
+## Add plural forms
+
+Added in 3.1. Give one key for each plural form, with the form after a dot. The forms are the categories of `Intl.PluralRules`: `zero`, `one`, `two`, `few`, `many` and `other`.
+
+```json src/translations/en.json
+{
+  "items.one": "{{count}} item",
+  "items.other": "{{count}} items"
+}
+```
+
+Call `t` with the name of the group, and give the number in `count`:
+
+```astro
+<!-- 3 items -->
+<p>{t("items", { count: 3 })}</p>
+```
+
+- A group is a plural only when it has an `other` form. A key such as `steps.one` without `steps.other` is a normal key, and the build shows no warning for it.
+- `count` must be a number. `{{count}}` in the text gets the value.
+- A key with the same name as the group, for example `items`, wins over the plural forms.
+- The language of the rules is the [`hreflang`](/astro-i18n/reference/configuration) of the locale, or the code.
+
+The build checks each plural of the default locale that has two or more forms, in each file, also in the file of the default locale. A key with only an `other` form, for example `"category.other": "Other"`, can be a normal key, so the build does not check it as a plural. The build shows one warning for each plural that has a problem:
+
+| Problem | Build warning | Result on the page |
+|---|---|---|
+| The file has no `items.other` | Yes | `t` shows the key name and logs an error |
+| The file has no form that its language uses, for example `items.few` in `pl.json` | Yes, with the names of the missing forms | `t` uses `items.other` for those numbers |
+| The file has no form that its language does not use, for example `items.one` in `ja.json` | No | Correct text |
+| `count` is missing or is not a number | No, the call is in your code | `t` shows the key name and logs an error |
+
+To format the number in the text, see [Format numbers and dates](/astro-i18n/guides/format-numbers-and-dates).
+
+## Fix translation errors
+
+- **A key that is not in the file:** `t` returns the key name and logs an error. At startup, the integration also shows a warning for each key that a locale does not have. Add the key to the file.
+- **A placeholder without a value:** the placeholder stays in the text, and `t` logs an error. Give the value in the second argument.
+- **A value that is not a string:** the integration stops with an error that gives the file and the key. Use flat keys with string values.
+- **No translations:** without the `translations` option, `t` gives an error. Add the [`translations`](/astro-i18n/reference/configuration) option.
+
+## Give the text to framework components
+
+`t` works only on the server. For React, Vue and other frameworks, give the translated text as a prop.
+
+## Use HTML in the text
+
+<Warning>
+  `t` does not escape the values. Astro escapes text in templates, but not with `set:html`. Do not use `set:html` with values from visitors.
+</Warning>

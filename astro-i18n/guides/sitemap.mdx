@@ -1,25 +1,29 @@
 ---
-title: "Sitemap"
-description: "Remove the prefix of the default locale from the URLs of @astrojs/sitemap."
+title: "Add a sitemap"
+description: "Remove the prefix of the default locale from the URLs of @astrojs/sitemap with Sitemap.serialize."
 ---
 
-With `prefixDefaultLocale: false`, `@astrojs/sitemap` lists the pages of the default locale with their prefix, for example `/en/about`. These URLs give a 404. Remove the prefix with the `serialize` option.
-
-For example, with `en` as the default locale:
+With `prefixDefaultLocale: false`, `@astrojs/sitemap` lists the pages of the default locale with their prefix, for example `/en/about/`. These URLs give a 404. Give `Sitemap.serialize` to the `serialize` option of the sitemap. It changes these URLs to `/about/`.
 
 ```typescript astro.config.ts
-sitemap({
-  serialize(item) {
-    item.url = item.url.replace("/en/", "/")
-    item.links = item.links?.map((link) => {
-      return {
-        ...link,
-        url: link.url.replace("/en/", "/"),
-      }
-    })
-    return item
-  },
+import sitemap from "@astrojs/sitemap"
+import i18n, { Sitemap } from "@mannisto/astro-i18n"
+import { defineConfig } from "astro/config"
+
+export default defineConfig({
+  site: "https://example.com",
+  integrations: [
+    i18n({ locales: [{ code: "en" }, { code: "fi" }] }),
+    sitemap({ serialize: Sitemap.serialize }),
+  ],
 })
 ```
 
-`item.links` has the language versions of a page when you use the `i18n` option of the sitemap.
+`Sitemap.serialize` was added in 3.1. It uses the same logic as `Locale.url()`, so it keeps the Astro `base` and follows `trailingSlash`.
+
+- It also changes the URLs in `links`. `links` has the language versions of a page when you use the `i18n` option of the sitemap.
+- The other URLs and the other fields of the item stay the same.
+- With `prefixDefaultLocale: true`, all URLs stay the same.
+
+The function needs the `i18n()` integration in the same Astro config. Without it, the function gives an error.
+

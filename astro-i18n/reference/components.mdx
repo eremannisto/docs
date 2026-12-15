@@ -12,12 +12,12 @@ import { LocaleCookie, LocaleHreflang, LocaleRedirect } from "@mannisto/astro-i1
 | Component | Props |
 |---|---|
 | `<LocaleCookie>` | `locale`, `age` (seconds, default 1 year) |
-| `<LocaleHreflang>` | `url`, `site` |
+| `<LocaleHreflang>` | `url`, `site`, `locales` |
 | `<LocaleRedirect>` | — |
 
-## LocaleCookie
+## `LocaleCookie`
 
-Stores the current locale in the `locale` cookie. With `prefixDefaultLocale: true`, the next visit to `/` goes to the same locale. Add it to the layout of the locale pages.
+Stores the current locale in the locale cookie. With `prefixDefaultLocale: true`, the next visit to `/` goes to the same locale. Add it to the layout of the locale pages. The [`cookieName`](/astro-i18n/reference/configuration) option sets the name of the cookie. The default name is `locale`.
 
 <ResponseField name="locale" type="string" required>
   The locale code to store.
@@ -27,9 +27,9 @@ Stores the current locale in the `locale` cookie. With `prefixDefaultLocale: tru
   The lifetime of the cookie in seconds. The default is 1 year.
 </ResponseField>
 
-## LocaleHreflang
+## `LocaleHreflang`
 
-Adds the `<link rel="alternate">` tags to the other locales, for search engines. It also adds the `x-default` link.
+Adds the `<link rel="alternate">` tags to the other locales, for search engines. It also adds the `x-default` link. See [SEO and redirects](/astro-i18n/concepts/seo-and-redirects).
 
 <ResponseField name="url" type="URL" required>
   The URL of the current page, for example `Astro.url`.
@@ -39,8 +39,14 @@ Adds the `<link rel="alternate">` tags to the other locales, for search engines.
   The origin of the site, for example `Astro.site ?? Astro.url.origin`.
 </ResponseField>
 
-## LocaleRedirect
+<ResponseField name="locales" type="string[]" default="All locales">
+  Added in 3.1. The locales that have the page. Only these locales get a link. Without the default locale in the list, there is no `x-default` link. An unknown code gives an error.
+</ResponseField>
+
+## `LocaleRedirect`
 
 Sends the visitor from a URL without a locale to the same page in a locale. Add it to the `<head>` of the 404 page. It has no props.
 
-It is necessary only for static sites with `prefixDefaultLocale: true`. In all other setups, the component does nothing. See [404 page](/astro-i18n/setup/not-found-page).
+The component uses the [`detection`](/astro-i18n/reference/configuration) option. It reads the locale cookie, and with header detection also `navigator.languages`. Without a match, it uses the default locale.
+
+It is necessary only for static sites with `prefixDefaultLocale: true`. In all other setups, the component does nothing. See [Add a 404 page](/astro-i18n/setup/add-404-page).

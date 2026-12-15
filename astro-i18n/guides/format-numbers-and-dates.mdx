@@ -1,0 +1,57 @@
+---
+title: "Format numbers and dates"
+description: "Format numbers and dates in the language of the current locale with format.number() and format.date()."
+---
+
+`Locale.use(Astro)` returns `format`, with two thin wrappers of `Intl`. They format a value in the language of the current locale. This feature was added in 3.1.
+
+```astro src/pages/[locale]/blog/[slug].astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { format } = Locale.use(Astro)
+---
+
+<!-- fi: 1 234,5 -->
+<p>{format.number(1234.5)}</p>
+<p>{format.date(post.date, { dateStyle: "long" })}</p>
+```
+
+The language is the [`hreflang`](/astro-i18n/reference/configuration) field of the locale, or the code.
+
+## Format a number
+
+`format.number(value, options)` uses `Intl.NumberFormat`. The value is a `number` or a `bigint`. Give the `Intl.NumberFormatOptions` in the second argument, for example a currency:
+
+```astro
+<p>{format.number(19.9, { style: "currency", currency: "EUR" })}</p>
+```
+
+## Format a date
+
+`format.date(value, options)` uses `Intl.DateTimeFormat`. The value is a `Date`, or a timestamp in milliseconds. Give the `Intl.DateTimeFormatOptions` in the second argument:
+
+```astro
+<p>{format.date(Date.now(), { dateStyle: "medium", timeStyle: "short" })}</p>
+```
+
+## Set the region of a language
+
+The code `en` gives the formats of the default region of the language. To use the formats of a region, set the `hreflang` field of the locale. The URL prefix stays the code.
+
+```typescript astro.config.ts
+locales: [
+  { code: "en", hreflang: "en-GB" },
+  { code: "fi" },
+]
+```
+
+The hreflang links and the plural forms also use this tag.
+
+## Give the text to framework components
+
+`format` works only in the frontmatter, because `Locale.use()` is not in the client entry. For React, Vue and other frameworks, give the formatted text as a prop.
+
+<Note>
+  For a text with a number, for example "3 items", use the plural forms of `t()`. See [Add plural forms](/astro-i18n/setup/translate-text#add-plural-forms).
+</Note>
