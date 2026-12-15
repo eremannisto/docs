@@ -6,20 +6,42 @@ icon: "house"
 
 <img src="/images/astro-i18n/banner.png" alt="The banner of astro-i18n" />
 
-`@mannisto/astro-i18n` adds locale routing, locale detection and translations to Astro. It is an alternative to the native i18n of Astro, for static, hybrid and server sites.
+`@mannisto/astro-i18n` adds locale routing, language detection and translations to Astro. It works on static, hybrid and server sites.
+
+```astro src/pages/[locale]/index.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t, format } = Locale.use(Astro)
+---
+
+<h1>{t("home.title")}</h1>
+<p>{t("items", { count: 3 })}</p>
+<p>{format.date(new Date(), { dateStyle: "long" })}</p>
+```
 
 ## Features
 
-- **Locale routing.** Put the pages into a `[locale]` folder, and each locale gets its own URLs.
-- **The default locale without a prefix.** The `prefixDefaultLocale` option decides if the default locale has a prefix, for example `/about` or `/en/about`.
-- **Locale detection.** With `prefixDefaultLocale: true`, a visit to `/` goes to the locale that the visitor used last, or to the default locale. Optional header detection also reads the languages of the browser.
-- **Translations.** Give one JSON file for each locale, and get the text with `t("key")`. Plural forms use the rules of `Intl.PluralRules`.
-- **Numbers and dates.** `format.number()` and `format.date()` format values in the language of the locale.
-- **Typed keys.** The editor completes the translation keys. With `strictTypes: true`, an unknown key is a type error.
-- **Search engines.** `<LocaleHreflang>` adds the links to the other locales, also for a page in some locales only. `Sitemap.serialize` corrects the URLs of `@astrojs/sitemap`.
-- **Small browser code.** `@mannisto/astro-i18n/client` gives browser scripts only the browser members of `Locale`.
-- **Safe for caches.** Each locale redirect has `Cache-Control` and `Vary` headers, so a CDN does not give one visitor the redirect of another visitor.
-- **The same URLs in dev and in the build.** Static, hybrid and server mode give the same URLs.
+<Columns cols={3}>
+  <Card title="Locale routing" icon="route" href="/astro-i18n/concepts/routing">
+    `/en/about` and `/fi/about`, or no prefix for the default locale.
+  </Card>
+  <Card title="Language detection" icon="globe" href="/astro-i18n/guides/detect-language">
+    Send each visitor to their language.
+  </Card>
+  <Card title="Translations" icon="languages" href="/astro-i18n/setup/translate-text">
+    One JSON file for each locale, with plural forms.
+  </Card>
+  <Card title="Numbers and dates" icon="calendar" href="/astro-i18n/guides/format-numbers-and-dates">
+    Formats for the language of each locale.
+  </Card>
+  <Card title="Typed keys" icon="braces" href="/astro-i18n/guides/type-translation-keys">
+    Autocomplete and type checks for each key.
+  </Card>
+  <Card title="SEO" icon="search" href="/astro-i18n/concepts/seo-and-redirects">
+    hreflang links and correct sitemap URLs.
+  </Card>
+</Columns>
 
 ## Next steps
 
