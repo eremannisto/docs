@@ -7,17 +7,12 @@ The integration gives each page in the `[locale]` folder one URL for each locale
 
 ## URLs
 
-With `prefixDefaultLocale: false`, the default locale has no prefix:
+The page `src/pages/[locale]/about.astro` gets these URLs:
 
-| Page | English (default) | Finnish |
+| `prefixDefaultLocale` | English (default) | Finnish |
 |---|---|---|
-| `[locale]/about.astro` | `/about` | `/fi/about` |
-
-With `prefixDefaultLocale: true`, all locales have a prefix:
-
-| Page | English (default) | Finnish |
-|---|---|---|
-| `[locale]/about.astro` | `/en/about` | `/fi/about` |
+| `false` | `/about` | `/fi/about` |
+| `true` | `/en/about` | `/fi/about` |
 
 ## The default language without a prefix
 
