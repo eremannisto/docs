@@ -1,15 +1,17 @@
 ---
-title: "Astro packages"
-description: "Documentation for three Astro packages: locale routing and translations, a masonry grid, and page metadata."
+title: "Documentation"
+description: "Documentation for the open source packages of Ere Männistö."
 mode: "custom"
 ---
 
 <div className="max-w-5xl mx-auto px-6 py-16">
-  <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Astro packages</h1>
+  <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Packages</h1>
 
-  <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">These packages add features to Astro sites. Each package is free and open source, with the MIT license. Select a package to read its documentation.</p>
+  <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">Free and open source packages, with the MIT license. Each package is on npm with the <code>@mannisto</code> scope. Select a package to read its documentation.</p>
 
-  <div className="mt-10">
+  <h2 className="mt-16 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Astro</h2>
+
+  <div className="mt-6">
     <Columns cols={3}>
       <Card title="astro-i18n" icon="languages" href="/astro-i18n/overview">
         Locale routing, locale detection and translations. An alternative to the native i18n of Astro, for static, hybrid and server sites.
@@ -20,38 +22,6 @@ mode: "custom"
       <Card title="astro-metadata" icon="tags" href="/astro-metadata/overview">
         The page metadata: titles, social cards, favicons, the web app manifest and structured data, with checks in the dev toolbar.
       </Card>
-    </Columns>
-  </div>
-
-  <h2 className="mt-16 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Install a package</h2>
-
-  <p className="mt-3 text-zinc-600 dark:text-zinc-400">Install a package with npm. All packages use the <code>@mannisto</code> scope.</p>
-
-  <div className="mt-4">
-    <CodeGroup>
-    ```bash astro-i18n
-    npm install @mannisto/astro-i18n
-    ```
-
-    ```bash astro-masonry
-    npm install @mannisto/astro-masonry
-    ```
-
-    ```bash astro-metadata
-    npm install @mannisto/astro-metadata
-    ```
-    </CodeGroup>
-  </div>
-
-  <h2 className="mt-16 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Source code</h2>
-
-  <p className="mt-3 text-zinc-600 dark:text-zinc-400">The source code of each package is on GitHub. Report bugs and ideas in the GitHub issues of the package.</p>
-
-  <div className="mt-6">
-    <Columns cols={3}>
-      <Card title="eremannisto/astro-i18n" icon="/images/icons/github.svg" href="https://github.com/eremannisto/astro-i18n" />
-      <Card title="eremannisto/astro-masonry" icon="/images/icons/github.svg" href="https://github.com/eremannisto/astro-masonry" />
-      <Card title="eremannisto/astro-metadata" icon="/images/icons/github.svg" href="https://github.com/eremannisto/astro-metadata" />
     </Columns>
   </div>
 </div>

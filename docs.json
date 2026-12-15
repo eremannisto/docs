@@ -2,8 +2,8 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "version": 2,
-  "name": "Männistö packages",
-  "description": "Documentation for the Astro packages of Ere Männistö: astro-i18n, astro-masonry and astro-metadata.",
+  "name": "Ere Männistö",
+  "description": "Documentation for the open source packages of Ere Männistö.",
   "colors": {
     "primary": "#18181B",
     "light": "#E4E4E7",
@@ -37,20 +37,31 @@
                 "pages": ["astro-i18n/overview", "astro-i18n/installation"]
               },
               {
-                "group": "Setup",
+                "group": "Set up",
                 "pages": [
-                  "astro-i18n/setup/locale-pages",
-                  "astro-i18n/setup/not-found-page",
-                  "astro-i18n/setup/translations",
-                  "astro-i18n/setup/layout"
+                  "astro-i18n/setup/add-pages",
+                  "astro-i18n/setup/add-404-page",
+                  "astro-i18n/setup/translate-text",
+                  "astro-i18n/setup/cookie-and-hreflang"
                 ]
               },
               {
                 "group": "Guides",
                 "pages": [
                   "astro-i18n/guides/language-switcher",
+                  "astro-i18n/guides/detect-language",
+                  "astro-i18n/guides/format-numbers-and-dates",
+                  "astro-i18n/guides/type-translation-keys",
                   "astro-i18n/guides/sitemap",
-                  "astro-i18n/guides/good-to-know"
+                  "astro-i18n/guides/middleware"
+                ]
+              },
+              {
+                "group": "Concepts",
+                "pages": [
+                  "astro-i18n/concepts/routing",
+                  "astro-i18n/concepts/seo-and-redirects",
+                  "astro-i18n/concepts/caching-and-cdns"
                 ]
               },
               {
@@ -146,8 +157,7 @@
                   "astro-metadata/guides/favicons",
                   "astro-metadata/guides/web-app-manifest",
                   "astro-metadata/guides/ai-crawlers",
-                  "astro-metadata/guides/structured-data",
-                  "astro-metadata/guides/good-to-know"
+                  "astro-metadata/guides/structured-data"
                 ]
               },
               {
@@ -187,6 +197,32 @@
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/astro-i18n/setup/locale-pages",
+      "destination": "/astro-i18n/setup/add-pages"
+    },
+    {
+      "source": "/astro-i18n/setup/not-found-page",
+      "destination": "/astro-i18n/setup/add-404-page"
+    },
+    {
+      "source": "/astro-i18n/setup/translations",
+      "destination": "/astro-i18n/setup/translate-text"
+    },
+    {
+      "source": "/astro-i18n/setup/layout",
+      "destination": "/astro-i18n/setup/cookie-and-hreflang"
+    },
+    {
+      "source": "/astro-i18n/guides/good-to-know",
+      "destination": "/astro-i18n/concepts/routing"
+    },
+    {
+      "source": "/astro-metadata/guides/good-to-know",
+      "destination": "/astro-metadata/guides/metadata-component"
+    }
+  ],
   "icons": {
     "library": "lucide"
   },
@@ -203,7 +239,7 @@
   },
   "seo": {
     "metatags": {
-      "og:site_name": "Männistö packages"
+      "og:site_name": "Ere Männistö"
     }
   },
   "footer": {
