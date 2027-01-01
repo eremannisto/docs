@@ -1,0 +1,75 @@
+---
+title: "Quick start"
+description: "A first setup shows how the grid works. This quick start puts the posts of a blog in a masonry grid, from the install to the first result."
+icon: "/images/icons/rocket-01.svg"
+---
+
+<Steps>
+  <Step title="Install the package">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install @mannisto/astro-masonry
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add @mannisto/astro-masonry
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add @mannisto/astro-masonry
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add @mannisto/astro-masonry
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Add the grid to the blog page">
+    Put the items in the `<Masonry>` component. Each direct child is one item:
+
+    ```astro src/pages/blog/index.astro
+    ---
+    import { getCollection } from "astro:content"
+    import { Masonry } from "@mannisto/astro-masonry/components"
+    import PostCard from "../../components/PostCard.astro"
+
+    const posts = await getCollection("blog")
+
+    posts.sort((first, second) => {
+      return second.data.date.getTime() - first.data.date.getTime()
+    })
+    ---
+
+    <Masonry autoColumns={280} columns={3}>
+      {
+        posts.slice(0, 6).map((post) => {
+          return <PostCard post={post} />
+        })
+      }
+    </Masonry>
+    ```
+
+    The grid shows the first 6 post cards in columns of 280 px or more, and 3 columns at most. Most sites need only these props:
+
+    | Option | What it does |
+    |---|---|
+    | `columns` | The number of columns. With `autoColumns`, the maximum number of columns. |
+    | `breakpoints` | The number of columns from a window width, for example `{ 640: 2, 1024: 3 }`. |
+    | `autoColumns` | The minimum width of a column, as a number in px or a CSS length. |
+    | `gap` | The space between the items, as a number in px or a CSS length. The default is `1rem`. |
+    | `sequential` | **Off** (the default): each item goes into the shortest column. **On**: the items keep their order from left to right. |
+
+    See all options in [Props](/astro-masonry/reference/props).
+  </Step>
+</Steps>
+
+The blog page now shows the 6 newest post cards. The number of columns follows the width of the grid, with the default gap of `1rem`:
+
+| Grid width | Columns |
+|---|---|
+| Less than 576 px | 1 |
+| 576 px to 871 px | 2 |
+| 872 px or more | 3 |
+
+See [Layout](/astro-masonry/layout) to change the columns.

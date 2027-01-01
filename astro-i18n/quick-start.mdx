@@ -1,0 +1,161 @@
+---
+title: "Quick start"
+description: "A first setup shows how the parts work together. This quick start makes a small Astro site in two languages, with its own URLs for each language."
+icon: "/images/icons/rocket-01.svg"
+---
+
+<Steps>
+  <Step title="Install the package">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install @mannisto/astro-i18n
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add @mannisto/astro-i18n
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add @mannisto/astro-i18n
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add @mannisto/astro-i18n
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Add the integration">
+    Add the languages of your site to `astro.config.ts`:
+
+    ```typescript astro.config.ts
+    import i18n from "@mannisto/astro-i18n"
+    import { defineConfig } from "astro/config"
+
+    export default defineConfig({
+      integrations: [
+        i18n({
+          locales: [
+            {
+              code: "en",
+              name: "English",
+              endonym: "English",
+            },
+            {
+              code: "fi",
+              name: "Finnish",
+              endonym: "Suomi",
+            },
+          ],
+          defaultLocale: "en",
+          prefixDefaultLocale: false,
+        }),
+      ],
+    })
+    ```
+
+    These are the options that most sites need:
+
+    | Option | What it does |
+    |---|---|
+    | `locales` | The languages of the site. `code` is the language code in the URL. `name` and `endonym` are names for a language switcher. |
+    | `defaultLocale` | The main language. The default is the first locale. |
+    | `prefixDefaultLocale` | **Off** (`false`, the default): English has no code in the URL, for example `/about`. **On** (`true`): English has the code, for example `/en/about`. |
+    | `translations` | The folder of the translation files. The default is `src/translations`. |
+
+    See all options in [Configuration](/astro-i18n/reference/configuration).
+  </Step>
+
+  <Step title="Add the translation files">
+    Add one JSON file for each language to `src/translations`. Use the same keys in each file:
+
+    <CodeGroup>
+    ```json en.json
+    {
+      "home.title": "Welcome to Acme Studio",
+      "home.intro": "We design websites for small companies."
+    }
+    ```
+
+    ```json fi.json
+    {
+      "home.title": "Tervetuloa Acme Studioon",
+      "home.intro": "Suunnittelemme verkkosivuja pienille yrityksille."
+    }
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Set the page language">
+    Set the `lang` attribute in your layout:
+
+    ```astro Layout.astro
+    ---
+    import { Locale } from "@mannisto/astro-i18n/runtime"
+
+    const { lang } = Locale.use(Astro)
+    ---
+
+    <html lang={lang}>
+      <body>
+        <slot />
+      </body>
+    </html>
+    ```
+  </Step>
+
+  <Step title="Move the pages into [locale]">
+    Put the pages in `src/pages/[locale]`. Each page in this folder gets one URL for each language:
+
+    <Frame>
+      <Tree>
+        <Tree.Folder name="src" defaultOpen>
+          <Tree.Folder name="layouts" defaultOpen>
+            <Tree.File name="Layout.astro" />
+          </Tree.Folder>
+          <Tree.Folder name="translations" defaultOpen>
+            <Tree.File name="en.json" />
+            <Tree.File name="fi.json" />
+          </Tree.Folder>
+          <Tree.Folder name="pages" defaultOpen>
+            <Tree.Folder name="[locale]" defaultOpen>
+              <Tree.File name="index.astro" />
+              <Tree.File name="about.astro" />
+            </Tree.Folder>
+          </Tree.Folder>
+        </Tree.Folder>
+      </Tree>
+    </Frame>
+
+    ```astro index.astro
+    ---
+    import { Locale } from "@mannisto/astro-i18n/runtime"
+    import Layout from "../../layouts/Layout.astro"
+
+    export const getStaticPaths = () => {
+      return Locale.supported.map((locale) => {
+        return {
+          params: { locale },
+        }
+      })
+    }
+
+    const { t } = Locale.use(Astro)
+    ---
+
+    <Layout>
+      <h1>{t("home.title")}</h1> <!-- Welcome to Acme Studio -->
+      <p>{t("home.intro")}</p>
+    </Layout>
+    ```
+
+    Add `about.astro` in the same way.
+  </Step>
+</Steps>
+
+The site now has these URLs. English has no language code, because [`prefixDefaultLocale`](/astro-i18n/routing#add-a-code-to-all-urls) is off.
+
+| Page | English | Finnish |
+|---|---|---|
+| `[locale]/index.astro` | `/` | `/fi` |
+| `[locale]/about.astro` | `/about` | `/fi/about` |

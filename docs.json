@@ -25,43 +25,27 @@
     "products": [
       {
         "product": "astro-i18n",
-        "description": "Locale routing, detection and translations",
-        "icon": "languages",
+        "icon": "/images/icons/packages/language-square-box.svg",
+        "description": "Routing and translations",
         "anchors": [
           {
             "anchor": "Documentation",
-            "icon": "book-open",
+            "icon": "/images/icons/book-02.svg",
             "groups": [
               {
                 "group": "Get started",
-                "pages": ["astro-i18n/overview", "astro-i18n/installation"]
-              },
-              {
-                "group": "Set up",
-                "pages": [
-                  "astro-i18n/setup/add-pages",
-                  "astro-i18n/setup/add-404-page",
-                  "astro-i18n/setup/translate-text",
-                  "astro-i18n/setup/cookie-and-hreflang"
-                ]
+                "pages": ["astro-i18n/overview", "astro-i18n/quick-start"]
               },
               {
                 "group": "Guides",
                 "pages": [
-                  "astro-i18n/guides/language-switcher",
-                  "astro-i18n/guides/detect-language",
-                  "astro-i18n/guides/format-numbers-and-dates",
-                  "astro-i18n/guides/type-translation-keys",
-                  "astro-i18n/guides/sitemap",
-                  "astro-i18n/guides/middleware"
-                ]
-              },
-              {
-                "group": "Concepts",
-                "pages": [
-                  "astro-i18n/concepts/routing",
-                  "astro-i18n/concepts/seo-and-redirects",
-                  "astro-i18n/concepts/caching-and-cdns"
+                  "astro-i18n/routing",
+                  "astro-i18n/translations",
+                  "astro-i18n/formatting",
+                  "astro-i18n/redirects",
+                  "astro-i18n/language-switcher",
+                  "astro-i18n/seo",
+                  "astro-i18n/hosting"
                 ]
               },
               {
@@ -73,8 +57,8 @@
                 ]
               },
               {
-                "group": "More",
-                "pages": ["astro-i18n/migrate-from-v2", "astro-i18n/contributing"]
+                "group": "Resources",
+                "pages": ["astro-i18n/migration", "astro-i18n/contributing"]
               }
             ]
           },
@@ -85,33 +69,30 @@
           },
           {
             "anchor": "npm",
-            "icon": "package",
+            "icon": "/images/icons/package.svg",
             "href": "https://www.npmjs.com/package/@mannisto/astro-i18n"
           }
         ]
       },
       {
         "product": "astro-masonry",
-        "description": "A masonry grid for Astro",
-        "icon": "layout-dashboard",
+        "icon": "/images/icons/packages/brick-wall-box.svg",
+        "description": "Masonry grid layout",
         "anchors": [
           {
             "anchor": "Documentation",
-            "icon": "book-open",
+            "icon": "/images/icons/book-02.svg",
             "groups": [
               {
                 "group": "Get started",
-                "pages": ["astro-masonry/overview", "astro-masonry/installation"]
+                "pages": ["astro-masonry/overview", "astro-masonry/quick-start"]
               },
               {
                 "group": "Guides",
                 "pages": [
-                  "astro-masonry/guides/columns",
-                  "astro-masonry/guides/sequential-order",
-                  "astro-masonry/guides/dynamic-items",
-                  "astro-masonry/guides/layout-updates",
-                  "astro-masonry/guides/keyboard-navigation",
-                  "astro-masonry/guides/accessibility"
+                  "astro-masonry/layout",
+                  "astro-masonry/updates",
+                  "astro-masonry/accessibility"
                 ]
               },
               {
@@ -119,8 +100,11 @@
                 "pages": ["astro-masonry/reference/props"]
               },
               {
-                "group": "More",
-                "pages": ["astro-masonry/contributing"]
+                "group": "Resources",
+                "pages": [
+                  "astro-masonry/migration",
+                  "astro-masonry/contributing"
+                ]
               }
             ]
           },
@@ -131,55 +115,53 @@
           },
           {
             "anchor": "npm",
-            "icon": "package",
+            "icon": "/images/icons/package.svg",
             "href": "https://www.npmjs.com/package/@mannisto/astro-masonry"
           }
         ]
       },
       {
         "product": "astro-metadata",
-        "description": "Page tags, social cards, favicons and checks",
-        "icon": "tags",
+        "icon": "/images/icons/packages/code-square-box.svg",
+        "description": "Meta tags and favicons",
         "anchors": [
           {
             "anchor": "Documentation",
-            "icon": "book-open",
+            "icon": "/images/icons/book-02.svg",
             "groups": [
               {
                 "group": "Get started",
-                "pages": ["astro-metadata/overview", "astro-metadata/installation"]
+                "pages": [
+                  "astro-metadata/overview",
+                  "astro-metadata/quick-start"
+                ]
               },
               {
                 "group": "Guides",
                 "pages": [
-                  "astro-metadata/guides/metadata-component",
-                  "astro-metadata/guides/multiple-languages",
-                  "astro-metadata/guides/favicons",
-                  "astro-metadata/guides/web-app-manifest",
-                  "astro-metadata/guides/ai-crawlers",
-                  "astro-metadata/guides/structured-data"
-                ]
-              },
-              {
-                "group": "Checks",
-                "pages": [
-                  "astro-metadata/checks/dev-toolbar-app",
-                  "astro-metadata/checks/rules",
-                  "astro-metadata/checks/custom-rules"
+                  "astro-metadata/metadata",
+                  "astro-metadata/structured-data",
+                  "astro-metadata/favicons",
+                  "astro-metadata/languages",
+                  "astro-metadata/ai-crawlers",
+                  "astro-metadata/checks"
                 ]
               },
               {
                 "group": "Reference",
                 "pages": [
                   "astro-metadata/reference/configuration",
-                  "astro-metadata/reference/metadata-props",
                   "astro-metadata/reference/components",
-                  "astro-metadata/reference/site"
+                  "astro-metadata/reference/site",
+                  "astro-metadata/reference/rules"
                 ]
               },
               {
-                "group": "More",
-                "pages": ["astro-metadata/migrate-from-v1", "astro-metadata/contributing"]
+                "group": "Resources",
+                "pages": [
+                  "astro-metadata/migration",
+                  "astro-metadata/contributing"
+                ]
               }
             ]
           },
@@ -190,7 +172,7 @@
           },
           {
             "anchor": "npm",
-            "icon": "package",
+            "icon": "/images/icons/package.svg",
             "href": "https://www.npmjs.com/package/@mannisto/astro-metadata"
           }
         ]
@@ -200,27 +182,403 @@
   "redirects": [
     {
       "source": "/astro-i18n/setup/locale-pages",
-      "destination": "/astro-i18n/setup/add-pages"
+      "destination": "/astro-i18n/routing"
     },
     {
       "source": "/astro-i18n/setup/not-found-page",
-      "destination": "/astro-i18n/setup/add-404-page"
+      "destination": "/astro-i18n/redirects"
     },
     {
       "source": "/astro-i18n/setup/translations",
-      "destination": "/astro-i18n/setup/translate-text"
+      "destination": "/astro-i18n/translations"
     },
     {
       "source": "/astro-i18n/setup/layout",
-      "destination": "/astro-i18n/setup/cookie-and-hreflang"
+      "destination": "/astro-i18n/seo"
     },
     {
       "source": "/astro-i18n/guides/good-to-know",
-      "destination": "/astro-i18n/concepts/routing"
+      "destination": "/astro-i18n/routing"
     },
     {
       "source": "/astro-metadata/guides/good-to-know",
-      "destination": "/astro-metadata/guides/metadata-component"
+      "destination": "/astro-metadata/metadata"
+    },
+    {
+      "source": "/astro-i18n",
+      "destination": "/astro-i18n/overview"
+    },
+    {
+      "source": "/astro-masonry",
+      "destination": "/astro-masonry/overview"
+    },
+    {
+      "source": "/astro-metadata",
+      "destination": "/astro-metadata/overview"
+    },
+    {
+      "source": "/astro-masonry/installation",
+      "destination": "/astro-masonry/quick-start"
+    },
+    {
+      "source": "/astro-masonry/guides/sequential-order",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/guides/keyboard-navigation",
+      "destination": "/astro-masonry/accessibility"
+    },
+    {
+      "source": "/astro-i18n/installation",
+      "destination": "/astro-i18n/quick-start"
+    },
+    {
+      "source": "/astro-i18n/setup/add-pages",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/setup/add-404-page",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/setup/translate-text",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/setup/cookie-and-hreflang",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/guides/detect-language",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/guides/format-numbers-and-dates",
+      "destination": "/astro-i18n/formatting"
+    },
+    {
+      "source": "/astro-i18n/guides/type-translation-keys",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-metadata/installation",
+      "destination": "/astro-metadata/quick-start"
+    },
+    {
+      "source": "/astro-metadata/guides/metadata-component",
+      "destination": "/astro-metadata/metadata"
+    },
+    {
+      "source": "/astro-metadata/guides/multiple-languages",
+      "destination": "/astro-metadata/languages"
+    },
+    {
+      "source": "/astro-metadata/checks/dev-toolbar-app",
+      "destination": "/astro-metadata/checks"
+    },
+    {
+      "source": "/astro-metadata/checks/rules",
+      "destination": "/astro-metadata/reference/rules"
+    },
+    {
+      "source": "/astro-metadata/reference/metadata-props",
+      "destination": "/astro-metadata/reference/components"
+    },
+    {
+      "source": "/astro-i18n/guides/pages",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/guides/404-page",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/guides/plural-forms",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/guides/cookie-and-hreflang",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/guides/sitemap",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/guides/middleware",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/concepts/routing",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/concepts/seo-and-redirects",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/guides/typed-keys",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-masonry/guides/order",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/guides/dynamic-items",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/guides/layout-updates",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/guides/keyboard",
+      "destination": "/astro-masonry/accessibility"
+    },
+    {
+      "source": "/astro-metadata/guides/custom-rules",
+      "destination": "/astro-metadata/checks"
+    },
+    {
+      "source": "/astro-i18n/guides/numbers-and-dates",
+      "destination": "/astro-i18n/formatting"
+    },
+    {
+      "source": "/astro-i18n/guides/routing",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/guides/translations",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/guides/formatting",
+      "destination": "/astro-i18n/formatting"
+    },
+    {
+      "source": "/astro-i18n/guides/language-switcher",
+      "destination": "/astro-i18n/language-switcher"
+    },
+    {
+      "source": "/astro-i18n/guides/language-detection",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/guides/seo",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/guides/typescript",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-masonry/guides/columns",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/guides/updates",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/guides/accessibility",
+      "destination": "/astro-masonry/accessibility"
+    },
+    {
+      "source": "/astro-metadata/guides/metadata",
+      "destination": "/astro-metadata/metadata"
+    },
+    {
+      "source": "/astro-metadata/guides/languages",
+      "destination": "/astro-metadata/languages"
+    },
+    {
+      "source": "/astro-metadata/guides/structured-data",
+      "destination": "/astro-metadata/structured-data"
+    },
+    {
+      "source": "/astro-metadata/guides/favicons",
+      "destination": "/astro-metadata/favicons"
+    },
+    {
+      "source": "/astro-metadata/guides/web-app-manifest",
+      "destination": "/astro-metadata/favicons"
+    },
+    {
+      "source": "/astro-metadata/guides/ai-crawlers",
+      "destination": "/astro-metadata/ai-crawlers"
+    },
+    {
+      "source": "/astro-metadata/guides/checks",
+      "destination": "/astro-metadata/checks"
+    },
+    {
+      "source": "/astro-i18n/concepts/modes",
+      "destination": "/astro-i18n/hosting"
+    },
+    {
+      "source": "/astro-i18n/concepts/caching-and-cdns",
+      "destination": "/astro-i18n/hosting"
+    },
+    {
+      "source": "/astro-i18n/seo/redirects",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/visitors/language-cookie",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/routing/urls",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/routing/links",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/routing/shared-pages",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/routing/middleware",
+      "destination": "/astro-i18n/routing"
+    },
+    {
+      "source": "/astro-i18n/translations/files",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/translations/placeholders",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/translations/plural-forms",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/translations/typescript",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/translations/react-and-vue",
+      "destination": "/astro-i18n/translations"
+    },
+    {
+      "source": "/astro-i18n/translations/formatting",
+      "destination": "/astro-i18n/formatting"
+    },
+    {
+      "source": "/astro-i18n/visitors/redirects",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/visitors/language-detection",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/routing/404-page",
+      "destination": "/astro-i18n/redirects"
+    },
+    {
+      "source": "/astro-i18n/visitors/language-switcher",
+      "destination": "/astro-i18n/language-switcher"
+    },
+    {
+      "source": "/astro-i18n/seo/hreflang",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/seo/sitemap",
+      "destination": "/astro-i18n/seo"
+    },
+    {
+      "source": "/astro-i18n/migrate-from-v3",
+      "destination": "/astro-i18n/migration"
+    },
+    {
+      "source": "/astro-i18n/migrate-from-v2",
+      "destination": "/astro-i18n/migration"
+    },
+    {
+      "source": "/astro-i18n/static-and-server-sites",
+      "destination": "/astro-i18n/hosting"
+    },
+    {
+      "source": "/astro-masonry/layout/columns",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/layout/gap",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/layout/order",
+      "destination": "/astro-masonry/layout"
+    },
+    {
+      "source": "/astro-masonry/updates/add-items",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/updates/remove-items",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/updates/sort-items",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/updates/refresh",
+      "destination": "/astro-masonry/updates"
+    },
+    {
+      "source": "/astro-masonry/accessibility/keyboard",
+      "destination": "/astro-masonry/accessibility"
+    },
+    {
+      "source": "/astro-masonry/accessibility/screen-readers",
+      "destination": "/astro-masonry/accessibility"
+    },
+    {
+      "source": "/astro-metadata/pages/metadata",
+      "destination": "/astro-metadata/metadata"
+    },
+    {
+      "source": "/astro-metadata/pages/blog-posts",
+      "destination": "/astro-metadata/metadata"
+    },
+    {
+      "source": "/astro-metadata/pages/languages",
+      "destination": "/astro-metadata/languages"
+    },
+    {
+      "source": "/astro-metadata/pages/structured-data",
+      "destination": "/astro-metadata/structured-data"
+    },
+    {
+      "source": "/astro-metadata/files/favicons",
+      "destination": "/astro-metadata/favicons"
+    },
+    {
+      "source": "/astro-metadata/files/web-app-manifest",
+      "destination": "/astro-metadata/favicons"
+    },
+    {
+      "source": "/astro-metadata/files/ai-crawlers",
+      "destination": "/astro-metadata/ai-crawlers"
+    },
+    {
+      "source": "/astro-metadata/checks/build-checks",
+      "destination": "/astro-metadata/checks"
+    },
+    {
+      "source": "/astro-metadata/checks/custom-rules",
+      "destination": "/astro-metadata/checks"
+    },
+    {
+      "source": "/astro-metadata/migrate-from-v1",
+      "destination": "/astro-metadata/migration"
     }
   ],
   "icons": {
@@ -235,7 +593,16 @@
     ]
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "seo": {
     "metatags": {

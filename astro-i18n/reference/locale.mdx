@@ -1,142 +1,183 @@
 ---
 title: "Locale"
-description: "The Locale namespace: the current locale, the locale codes, URLs, hreflang links, formatters and the client entry."
+description: "The locale functions give the language, the translated text and the URLs of a page, on the server and in the browser. This page lists each function."
 ---
 
-Import `Locale` from the runtime in the frontmatter of pages and components:
+import { Option } from "/snippets/option.jsx"
 
-```typescript
+```typescript Import
 import { Locale } from "@mannisto/astro-i18n/runtime"
 ```
-
-In browser scripts, import `Locale` from the smaller client entry. See `@mannisto/astro-i18n/client` at the end of this page.
-
-| Member | Returns |
-|---|---|
-| `Locale.use(Astro)` | The current locale of the page |
-| `Locale.supported` | All locale codes |
-| `Locale.defaultLocale` | The default locale code |
-| `Locale.get()` | All locale configs, or the config of one locale |
-| `Locale.fromURL(url)` | The locale code of a URL |
-| `Locale.url(locale, path)` | The URL path of a page in a locale |
-| `Locale.switch(locale, path)` | Stores the locale and opens the page in that locale (browser only) |
-| `Locale.hreflang(url, site, locales)` | The hreflang links of a page and `x-default` |
 
 ## `Locale.use()`
 
-`Locale.use(Astro)` returns the current locale of the page: `{ code, name, endonym, phrase, direction, hreflang, t, format }`. You can destructure all values.
-
-```astro
+```astro Layout.astro
 ---
 import { Locale } from "@mannisto/astro-i18n/runtime"
 
-const { hreflang, direction, t, format } = Locale.use(Astro)
+const { lang, direction } = Locale.use(Astro)
 ---
 
-<html lang={hreflang} dir={direction}>
-  <h1>{t("nav.home")}</h1>
-  <p>{format.number(1234.5)}</p>
+<html lang={lang} dir={direction}>
+  <slot />
 </html>
 ```
 
-<ResponseField name="code" type="LocaleCode">
-  The locale code, for example `"fi"`.
-</ResponseField>
+Destructure only the members that a file needs. The language comes from the language code in a URL. Without a code, the result is the default language.
 
-<ResponseField name="name" type="string | undefined">
-  The `name` of the locale.
-</ResponseField>
+| Request | URL |
+|---|---|
+| A page | The URL of the page |
+| The 404 page | The URL before the rewrite to the 404 page |
+| A server island, or an Action that a script calls | The URL of the page, from the `Referer` header |
 
-<ResponseField name="endonym" type="string | undefined">
-  The `endonym` of the locale.
-</ResponseField>
+<Note>
+  A strict `Referrer-Policy`, for example `no-referrer` or `origin`, removes the path from the `Referer` header. Then a server island or an Action gets the default locale. See [Server islands](/astro-i18n/hosting#server-islands).
+</Note>
 
-<ResponseField name="phrase" type="string | undefined">
-  The `phrase` of the locale.
-</ResponseField>
+<Option name="code" type="LocaleCode">
 
-<ResponseField name="direction" type={'"ltr" | "rtl"'}>
-  The direction of the text. The default is `"ltr"`.
-</ResponseField>
+The locale code, for example `"fi"`.
 
-<ResponseField name="hreflang" type="string">
-  Added in 3.1. The language tag of the locale: the `hreflang` field of the config, or the code. Use it in the `lang` attribute.
-</ResponseField>
+</Option>
 
-<ResponseField name="t" type="(key: TranslationKey, values?: TranslationValues) => string">
-  Returns the translated text of a key. With a `count` value, it also reads the plural forms of the key. See [Translate the text](/astro-i18n/setup/translate-text).
-</ResponseField>
+<Option name="name" type="string | undefined">
 
-<ResponseField name="format" type="LocaleFormat">
-  Added in 3.1. Two thin wrappers of `Intl`. The language is the `hreflang` of the locale. See [Format numbers and dates](/astro-i18n/guides/format-numbers-and-dates).
+The `name` of the locale.
 
-  <Expandable title="members">
-    <ResponseField name="number" type="(value: number | bigint, options?: Intl.NumberFormatOptions) => string">
-      Formats a number with `Intl.NumberFormat`.
-    </ResponseField>
-    <ResponseField name="date" type="(value: Date | number, options?: Intl.DateTimeFormatOptions) => string">
-      Formats a date with `Intl.DateTimeFormat`. A number is a timestamp in milliseconds.
-    </ResponseField>
-  </Expandable>
-</ResponseField>
+</Option>
 
-## `Locale.supported`
+<Option name="endonym" type="string | undefined">
 
-Returns all locale codes, as `LocaleCode[]`, in the order of the config.
+The `endonym` of the locale.
 
-## `Locale.defaultLocale`
+</Option>
 
-Returns the code of the default locale, as a `LocaleCode`.
+<Option name="phrase" type="string | undefined">
 
-## `Locale.get()`
+The `phrase` of the locale.
 
-`Locale.get()` returns the configs of all locales, as `LocaleConfig[]`. `Locale.get("fi")` returns the config of one locale, as `LocaleConfig`. It gives an error when the locale is not in the config.
+</Option>
 
-## `Locale.fromURL()`
+<Option name="direction" type={'"ltr" | "rtl"'}>
 
-`Locale.fromURL(url)` returns the locale code of a URL. It returns the default locale when the URL has no locale prefix.
+The direction of the text. The default is `"ltr"`.
 
-## `Locale.url()`
+</Option>
 
-`Locale.url(locale, path)` returns the URL path of a page in a locale, for example `Locale.url("fi", "/about")`. It removes the locale prefix of `path`, and adds the prefix of `locale`. The result has the Astro `base`, and follows the `trailingSlash` option. The default `path` is `/`.
+<Option name="lang" type="string" since="4.0">
 
-## `Locale.switch()`
+The [`lang`](/astro-i18n/reference/configuration#lang) of the locale, or the code. Use it in the `lang` attribute.
 
-`Locale.switch(locale, path)` stores the locale in the locale cookie, and opens `path` in the locale. Without `path`, it opens the current page. It works only in the browser. The `cookieName` option sets the name of the cookie.
+</Option>
 
-## `Locale.hreflang()`
+<Option name="path" type="string" since="4.0">
 
-`Locale.hreflang(url, site, locales)` returns the hreflang links of a page, as `{ href, hreflang }[]`. It returns one link for each locale of the page, and an `x-default` link.
+The public path of the page, with the Astro `base`. An English page has no `/en` in it when `prefixDefaultLocale` is off. It is the same in dev and in the build. For the [canonical URL](/astro-i18n/seo#canonical-url), use `new URL(path, Astro.site)`. `Locale.url(code, path)` also accepts it.
 
-<ResponseField name="url" type="URL" required>
-  The URL of the page, for example `Astro.url`.
-</ResponseField>
+</Option>
 
-<ResponseField name="site" type="URL | string" required>
-  The origin of the links, for example `Astro.site ?? Astro.url.origin`.
-</ResponseField>
+| `trailingSlash` | Prerendered page | Page on demand |
+|---|---|---|
+| `"always"` | Slash | Slash |
+| `"never"` | No slash | No slash |
+| `"ignore"` | The form of the build output. See the next table. | The form of the request |
 
-<ResponseField name="locales" type="string[]" default="All locales">
-  Added in 3.1. The locales that have the page. Only these locales get a link, in the order of the config. Without the default locale in the list, there is no `x-default` link. An unknown code gives an error.
-</ResponseField>
+With `trailingSlash: "ignore"`, the Astro `build.format` gives the form of a prerendered page:
 
-The `hreflang` value of each link is the `hreflang` field of the locale, or the code. See [SEO and redirects](/astro-i18n/concepts/seo-and-redirects#x-default).
+| `build.format` | Example |
+|---|---|
+| `"directory"` | Slash: `/about/` |
+| `"file"` | No slash: `/about` |
+| `"preserve"` | Slash only for an index page: `/about` for `about.astro`, and `/team/` for `team/index.astro` |
 
-## `@mannisto/astro-i18n/client`
+<Option name="t" type="(key: TranslationKey, values?: TranslationValues) => string">
 
-Added in 3.1. A small entry for browser scripts. It has only the browser members of `Locale`:
+Returns the text of a key. The values fill the [placeholders](/astro-i18n/translations#placeholders), and a `count` value selects a [plural form](/astro-i18n/translations#plural-forms). For a key that the file does not have, it returns the key name and logs an error. When the site has no translations, it throws an error.
 
-```typescript
+Each value is a string or a number. With `strict` keys, the values are typed for each key. See [Typed values](/astro-i18n/translations#typed-values).
+
+</Option>
+
+<Option name="format" type="LocaleFormat" since="3.1">
+
+Formatters that use `Intl` with the `lang` of the locale. See [Formatting](/astro-i18n/formatting).
+
+</Option>
+
+| Member | Uses |
+|---|---|
+| `format.number(value, options)` | `Intl.NumberFormat` |
+| `format.date(value, options)` | `Intl.DateTimeFormat`. A number value is a timestamp in milliseconds. |
+
+## Members
+
+<Option name="Locale.supported" type="LocaleCode[]">
+
+All locale codes, in the order of the configuration.
+
+</Option>
+
+<Option name="Locale.defaultLocale" type="LocaleCode">
+
+The code of the default locale.
+
+</Option>
+
+<Option name="Locale.all" type="LocaleConfig[]" since="4.0">
+
+The configurations of all locales, in the order of the configuration.
+
+</Option>
+
+<Option name="Locale.has()" type="(code: string) => code is LocaleCode" since="4.0">
+
+Returns `true` when the code is a locale code of the configuration. After `true`, TypeScript treats the code as a `LocaleCode`.
+
+</Option>
+
+<Option name="Locale.get()" type="(code: string) => LocaleConfig">
+
+Returns the configuration of one locale. Throws an error for an unknown code.
+
+</Option>
+
+<Option name="Locale.fromURL()" type="(url: URL) => LocaleCode">
+
+Returns the locale code of a URL. A URL without a locale prefix gives the default locale.
+
+</Option>
+
+<Option name="Locale.url()" type="(code: string, path?: string) => string">
+
+Returns the path of a page in a locale, for example `Locale.url("fi", "/about")`. A language code in `path` changes to the new code. The default `path` is `/`. The result has the Astro `base` and follows `trailingSlash`. A file endpoint, for example `/rss.xml`, never gets the slash at the end. A page with a dot, for example `/blog/v4.0`, follows `trailingSlash`. The query and the hash stay. Throws an error for an unknown code. See [Links](/astro-i18n/routing#links).
+
+</Option>
+
+<Option name="Locale.switch()" type="(code: string, path?: string) => void">
+
+Opens `path` in the locale. Without `path`, it opens the current page with its query and hash. When the integration uses the [cookie](/astro-i18n/redirects#cookie), it first stores the locale in it. Throws an error for an unknown code. Only for the browser: on the server, it logs a warning and does nothing.
+
+</Option>
+
+<Option name="Locale.hreflang()" type="(url: URL, site?: string | URL, locales?: readonly string[]) => HreflangLink[]">
+
+Returns the data of [`<LocaleHreflang>`](/astro-i18n/reference/components#localehreflang): one link for each locale in `locales`, and `x-default` when `locales` has the default locale. The default `locales` is all locales. The default `site` is the Astro `site` option. Without a site, it throws an error on a page that has links.
+
+The links of a prerendered page have the form of the build output, also in `astro dev`. A page on demand keeps the form of the request.
+
+</Option>
+
+It returns no links for the 404 page and for pages outside `[locale]`. Each link is a `HreflangLink`: `{ href: string, hreflang: string }`.
+
+## Client entry
+
+```typescript Import
 import { Locale } from "@mannisto/astro-i18n/client"
 ```
 
-| Member | Type |
-|---|---|
-| `Locale.supported` | `LocaleCode[]` |
-| `Locale.defaultLocale` | `LocaleCode` |
-| `Locale.fromURL(url)` | `LocaleCode` |
-| `Locale.url(locale, path)` | `string` |
-| `Locale.switch(locale, path)` | `void` |
-| `Locale.get(code)` | `LocaleConfig` or `LocaleConfig[]` |
+<Option name="@mannisto/astro-i18n/client" type="entry" since="3.1">
 
-The members work the same as in the runtime. The client entry has no `use()`, no `hreflang()` and no translations. Use the runtime in the frontmatter, and the client entry in `<script>` tags. See [Add a language switcher](/astro-i18n/guides/language-switcher).
+A smaller `Locale` for `<script>` tags, with `supported`, `defaultLocale`, `all`, `has()`, `get()`, `fromURL()`, `url()` and `switch()`. It has no `use()`, `hreflang()` or translations. See [Language switcher](/astro-i18n/language-switcher).
+
+</Option>

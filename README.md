@@ -18,7 +18,7 @@ The documentation site for the open source packages of Ere Männistö, built wit
 
 ## Add a package
 
-1. Make the folder `<package>/` with at least `overview.mdx`, `installation.mdx` and `contributing.mdx`.
+1. Make the folder `<package>/` with at least `overview.mdx`, `quick-start.mdx` and `contributing.mdx`.
 2. Put the images in `images/<package>/`.
 3. Add a product to `navigation.products` in `docs.json`, with the GitHub and npm anchors.
 4. Add a card to the correct group in `index.mdx`. If the group does not exist, add a new heading for it.
@@ -34,7 +34,7 @@ Run this command in the root of the repository, where `docs.json` is:
 npx mint@latest dev
 ```
 
-Open http://localhost:3000. To use another port, add `--port 3333`.
+Open the URL that the command shows. Mint uses port 3000, or the next free port when 3000 is in use.
 
 ## Check the site
 

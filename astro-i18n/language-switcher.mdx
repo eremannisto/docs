@@ -1,0 +1,64 @@
+---
+title: "Language switcher"
+description: "A language switcher lets a visitor read the same page in another language. The package gives you the languages and the link to the current page in each one."
+---
+
+## Buttons
+
+[`Locale.all`](/astro-i18n/reference/locale#locale-all) has the configuration of each language. The header shows one button for each language, and a script opens the page:
+
+```astro Header.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+---
+
+<header>
+  {
+    Locale.all.map((locale) => {
+      return (
+        <button data-locale={locale.code}>
+          {locale.endonym} <!-- English, Suomi -->
+        </button>
+      )
+    })
+  }
+</header>
+
+<script>
+  import { Locale } from "@mannisto/astro-i18n/client"
+
+  for (const button of document.querySelectorAll("button[data-locale]")) {
+    button.addEventListener("click", () => {
+      const code = button.getAttribute("data-locale")
+      if (code && Locale.has(code)) Locale.switch(code)
+    })
+  }
+</script>
+```
+
+[`Locale.switch()`](/astro-i18n/reference/locale#locale-switch) opens the current page in the selected language. The query and the hash stay, so `/about?page=2` becomes `/fi/about?page=2`. When the site uses the [cookie](/astro-i18n/redirects#cookie), `Locale.switch()` also stores the language in it.
+
+`Locale.switch()` throws an error for an unknown code, so the script checks the code with [`Locale.has()`](/astro-i18n/reference/locale#locale-has) first.
+
+<Note>
+  In a `<script>`, import `Locale` from `@mannisto/astro-i18n/client`. This version has no translations, so the browser loads less code.
+</Note>
+
+## Names
+
+Each button shows the [`endonym`](/astro-i18n/reference/configuration#endonym) of its language: the name of the language in that language, for example "Suomi". Set it in the configuration of each language:
+
+```typescript astro.config.ts
+locales: [
+  {
+    code: "en",
+    endonym: "English",
+  },
+  {
+    code: "fi",
+    endonym: "Suomi",
+  },
+],
+```
+
+For a longer label, for example "Suomeksi", use the [`phrase`](/astro-i18n/reference/configuration#phrase) of the language.

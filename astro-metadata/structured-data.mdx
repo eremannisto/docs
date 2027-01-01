@@ -1,0 +1,138 @@
+---
+title: "Structured data"
+description: "Structured data tells search engines what a page is, for example an article or a product. The package adds this data to each page from the values you give."
+---
+
+## Publisher
+
+Each page gets a `WebSite`, an `Organization` with the `siteName`, and a [`WebPage`](#web-page). Give the logo of the studio in [`publisher`](/astro-metadata/reference/configuration#publisher):
+
+```typescript astro.config.ts
+metadata({
+  siteName: "Acme Studio",
+  publisher: {
+    logo: "/logo.png",
+  },
+})
+```
+
+```json Output
+{
+  "@type": "Organization",
+  "@id": "https://example.com/#publisher",
+  "name": "Acme Studio",
+  "url": "https://example.com/",
+  "logo": "https://example.com/logo.png"
+}
+```
+
+| Value | Result |
+|---|---|
+| `type: "Person"` | A `Person` in place of the `Organization`, for the site of one person. A `Person` has no logo. |
+| `sameAs` | The profiles of the publisher on other sites, for example a GitHub page |
+| `publisher: false` | No `WebSite`, no publisher and no `WebPage` |
+
+## Web page
+
+Each page gets a `WebPage` in the `WebSite`. Its `@id` is the URL of the page:
+
+```json Output
+{
+  "@type": "WebPage",
+  "@id": "https://example.com/fi/about",
+  "url": "https://example.com/fi/about",
+  "name": "Meistä",
+  "description": "Acme Studion tarina.",
+  "inLanguage": "fi",
+  "isPartOf": {
+    "@id": "https://example.com/#website"
+  }
+}
+```
+
+`inLanguage` comes from the [`locale`](/astro-metadata/reference/components#locale) of the page. A page with [breadcrumbs](#breadcrumbs) also gets a `breadcrumb` link. The 404 and 500 pages get no `WebPage`.
+
+## Articles
+
+`type="article"` adds an `Article` with the title, the description, the image, the dates and the author:
+
+```astro [id].astro
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  published={post.data.date}
+  author={post.data.author}
+>
+  <Content />
+</Layout>
+```
+
+```json Output
+{
+  "@type": "Article",
+  "@id": "https://example.com/blog/designing-for-small-screens#article",
+  "headline": "Designing for small screens",
+  "description": "Five rules for layouts that work on a phone.",
+  "image": ["https://example.com/og.jpg"],
+  "datePublished": "2026-03-12T00:00:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Anna"
+    }
+  ],
+  "publisher": {
+    "@id": "https://example.com/#publisher"
+  },
+  "mainEntityOfPage": {
+    "@id": "https://example.com/blog/designing-for-small-screens"
+  }
+}
+```
+
+## Breadcrumbs
+
+Breadcrumbs show the path from the home page to the post. Search engines can show this path in the results:
+
+```astro [id].astro
+<Layout
+  title={post.data.title}
+  breadcrumbs={[
+    {
+      name: "Home",
+      url: "/",
+    },
+    {
+      name: "Blog",
+      url: "/blog",
+    },
+    {
+      name: post.data.title,
+      url: `/blog/${post.id}`,
+    },
+  ]}
+>
+  <Content />
+</Layout>
+```
+
+`breadcrumbs` adds a `BreadcrumbList` with an absolute URL for each step.
+
+## Other items
+
+For other content, give a schema.org type in [`schema`](/astro-metadata/reference/components#schema):
+
+```astro about.astro
+<Layout
+  title="About us"
+  schema={{
+    "@type": "AboutPage",
+    name: "About us",
+  }}
+>
+  <h1>About us</h1>
+</Layout>
+```
+
+The types come from [`schema-dts`](https://github.com/google/schema-dts), so the editor completes the schema.org fields. An item does not need `@context`, because the JSON-LD of the page already has it.

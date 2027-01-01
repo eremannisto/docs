@@ -1,0 +1,95 @@
+---
+title: "Layout"
+description: "The layout sets how many columns the grid has and how the items fill them. You can change the columns, the space between items and the order at each screen width."
+---
+
+## Columns
+
+Give the number of columns in [`columns`](/astro-masonry/reference/props#columns). The default is one column:
+
+```astro src/pages/blog/index.astro
+<Masonry columns={3}>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+## Breakpoints
+
+A phone has space for one column, and a desktop for three. Give the number of columns for each window width in [`breakpoints`](/astro-masonry/reference/props#breakpoints):
+
+```astro index.astro
+<Masonry
+  columns={1}
+  breakpoints={{
+    640: 2,
+    1024: 3,
+  }}
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+<Note>
+  The keys of `breakpoints` are window widths, not grid widths.
+</Note>
+
+## Minimum width
+
+When an item needs a minimum width, let the grid count the columns. [`autoColumns`](/astro-masonry/reference/props#autocolumns) sets the minimum width in px, or in any CSS length, for example `"18rem"`. `columns` sets the maximum number:
+
+```astro index.astro
+<Masonry
+  autoColumns={280}
+  columns={4}
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+The grid shows as many columns of 280 px or more as fit, and 4 at most.
+
+<Note>
+  `autoColumns` uses the width of the grid, not of the window. Without `columns` or `breakpoints`, the grid shows 12 columns at most.
+</Note>
+
+## Gap
+
+```astro index.astro
+<Masonry
+  columns={3}
+  gap="2rem"
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+The default [`gap`](/astro-masonry/reference/props#gap) is `1rem`. A number without a unit is in px.
+
+## Order
+
+By default, each item goes into the shortest column, so the order of the items can change across the rows.
+
+<Frame caption="Item 4 goes under item 3, because that column is the shortest.">
+  <img className="block dark:hidden" src="/images/astro-masonry/diagrams/shortest-column-light.svg" alt="Seven numbered items in three columns. Item 4 goes under item 3, because that column is the shortest." />
+  <img className="hidden dark:block" src="/images/astro-masonry/diagrams/shortest-column-dark.svg" alt="Seven numbered items in three columns. Item 4 goes under item 3, because that column is the shortest." />
+</Frame>
+
+When the order is important, for example for posts from new to old, add [`sequential`](/astro-masonry/reference/props#sequential):
+
+```astro index.astro
+<Masonry
+  columns={3}
+  sequential
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+<Frame caption="With sequential, item 4 starts the second row.">
+  <img className="block dark:hidden" src="/images/astro-masonry/diagrams/sequential-light.svg" alt="Seven numbered items in three columns. The items go from left to right in rows, so item 4 starts the second row." />
+  <img className="hidden dark:block" src="/images/astro-masonry/diagrams/sequential-dark.svg" alt="Seven numbered items in three columns. The items go from left to right in rows, so item 4 starts the second row." />
+</Frame>
+
+<Note>
+  With `sequential`, the columns can end at different heights.
+</Note>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 620 456" width="620" height="456" fill="none">
+  <style>
+    .focus { opacity: 0; animation: 6.3s step-end infinite; }
+    @keyframes focus-1 { 0% { opacity: 1; } 14.29% { opacity: 0; } 28.57% { opacity: 0; } 42.86% { opacity: 0; } 57.14% { opacity: 0; } 71.43% { opacity: 0; } 85.71% { opacity: 0; } 100% { opacity: 1; } }
+    .focus-1 { animation-name: focus-1; }
+    @keyframes focus-2 { 0% { opacity: 0; } 14.29% { opacity: 0; } 28.57% { opacity: 1; } 42.86% { opacity: 0; } 57.14% { opacity: 0; } 71.43% { opacity: 0; } 85.71% { opacity: 1; } 100% { opacity: 0; } }
+    .focus-2 { animation-name: focus-2; }
+    @keyframes focus-3 { 0% { opacity: 0; } 14.29% { opacity: 0; } 28.57% { opacity: 0; } 42.86% { opacity: 0; } 57.14% { opacity: 0; } 71.43% { opacity: 1; } 85.71% { opacity: 0; } 100% { opacity: 0; } }
+    .focus-3 { animation-name: focus-3; }
+    @keyframes focus-4 { 0% { opacity: 0; } 14.29% { opacity: 0; } 28.57% { opacity: 0; } 42.86% { opacity: 0; } 57.14% { opacity: 1; } 71.43% { opacity: 0; } 85.71% { opacity: 0; } 100% { opacity: 0; } }
+    .focus-4 { animation-name: focus-4; }
+    @keyframes focus-5 { 0% { opacity: 0; } 14.29% { opacity: 1; } 28.57% { opacity: 0; } 42.86% { opacity: 0; } 57.14% { opacity: 0; } 71.43% { opacity: 0; } 85.71% { opacity: 0; } 100% { opacity: 0; } }
+    .focus-5 { animation-name: focus-5; }
+    @keyframes focus-6 { 0% { opacity: 0; } 14.29% { opacity: 0; } 28.57% { opacity: 0; } 42.86% { opacity: 1; } 57.14% { opacity: 0; } 71.43% { opacity: 0; } 85.71% { opacity: 0; } 100% { opacity: 0; } }
+    .focus-6 { animation-name: focus-6; }
+    @media (prefers-reduced-motion: reduce) { .focus { animation: none; } .focus-1 { opacity: 1; } }
+  </style>
+  <rect x="0.5" y="0.5" width="187" height="135" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="94.0" y="68.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">1</text>
+  <rect x="200.5" y="0.5" width="187" height="215" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="294.0" y="108.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">2</text>
+  <rect x="400.5" y="0.5" width="187" height="117" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="494.0" y="59.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">3</text>
+  <rect x="400.5" y="130.5" width="187" height="175" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="494.0" y="218.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">4</text>
+  <rect x="0.5" y="148.5" width="187" height="97" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="94.0" y="197.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">5</text>
+  <rect x="200.5" y="228.5" width="187" height="195" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="294.0" y="326.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">6</text>
+  <rect x="0.5" y="258.5" width="187" height="123" rx="10" fill="#FFFFFF" stroke="#D4D4D8"/>
+  <text x="94.0" y="320.0" fill="#18181B" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">7</text>
+  <g class="focus focus-1">
+    <rect x="0.75" y="0.75" width="186.5" height="134.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="94.0" y="68.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">1</text>
+  </g>
+  <g class="focus focus-2">
+    <rect x="200.75" y="0.75" width="186.5" height="214.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="294.0" y="108.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">2</text>
+  </g>
+  <g class="focus focus-3">
+    <rect x="400.75" y="0.75" width="186.5" height="116.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="494.0" y="59.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">3</text>
+  </g>
+  <g class="focus focus-4">
+    <rect x="400.75" y="130.75" width="186.5" height="174.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="494.0" y="218.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">4</text>
+  </g>
+  <g class="focus focus-5">
+    <rect x="0.75" y="148.75" width="186.5" height="96.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="94.0" y="197.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">5</text>
+  </g>
+  <g class="focus focus-6">
+    <rect x="200.75" y="228.75" width="186.5" height="194.5" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="294.0" y="326.0" fill="#DC2626" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" text-anchor="middle" dominant-baseline="central">6</text>
+  </g>
+</svg>

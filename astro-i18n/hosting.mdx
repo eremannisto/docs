@@ -1,0 +1,71 @@
+---
+title: "Hosting"
+description: "Hosting decides if your site uses static files or a server. The package works in both modes, and this page shows what changes in each one."
+---
+
+## Static and server sites
+
+The URLs are the same on both sites. The pages and the redirects are different, because a static site has no server:
+
+| | Static | Server |
+|---|---|---|
+| Pages | All pages are HTML files, and no code runs on the host. | Each page is an HTML file, or renders on demand with `prerender = false`. |
+| A URL without a language code, when `prefixDefaultLocale` is on | The host shows the 404 page, and a script sends the visitor to a language. | The server sends a `302` redirect. |
+| Search engines | Get the 404 page, and must run the script. | Get a real `302` redirect. |
+| [404 page](/astro-i18n/redirects#404-page) | Does the redirects when `prefixDefaultLocale` is on. The build adds the script. | Renders on demand, in the language of the URL. The build has no `404.html`, and `prerender` in `404.astro` has no effect. |
+| `getStaticPaths()` | Necessary in each page in `[locale]`. | Necessary only in the pages that become HTML files. |
+
+<Note>
+  A page with `prerender = false` needs an adapter. Without one, the build stops.
+</Note>
+
+<Warning>
+  Astro 6 has a bug with `trailingSlash: "always"`. An on-demand file endpoint, for example `/fi/ere.pdf`, gives a 404 in dev and on a server. Astro 6 serves the file only at `/fi/ere.pdf/`. Use Astro 7 for file endpoints on a server.
+</Warning>
+
+## Cache
+
+On a server site, each language redirect depends on the visitor. The integration adds two headers to each redirect, so that a cache does not keep it:
+
+| Header | Value |
+|---|---|
+| `Cache-Control` | `private, no-store` |
+| `Vary` | `Cookie`, `Accept-Language` or both, in the order of [`detection`](/astro-i18n/reference/configuration#detection) |
+
+A cache can still keep the pages of each language, because they do not depend on the visitor. A CDN that obeys `Cache-Control` needs no change.
+
+<Warning>
+  Do not add a CDN rule that ignores the cache headers on paths without a language code, for example `/`. Then the CDN can give one language to all visitors.
+</Warning>
+
+<Note>
+  By default, Cloudflare ignores `Vary`, except `Accept-Encoding`. It obeys `Cache-Control`, so it does not keep the redirects.
+</Note>
+
+A static site has no redirects on the server. A script on the root page and on the 404 page selects the language in the browser, so a CDN can keep all files.
+
+### Server islands
+
+A [server island](https://docs.astro.build/en/guides/server-islands/) gets the language from the `Referer` header of its page. Astro makes a new island URL for each render of the page, so a cache cannot give the island of one language to a page of another language.
+
+The island needs the `Referer` header. A strict `Referrer-Policy`, for example `no-referrer` or `origin`, removes the path from the header. A privacy tool can also remove it. Then the island gets the default locale.
+
+<Warning>
+  Do not add a shared cache header to an island that reads the language when some visitors send no `Referer`. Then the first request without a `Referer` fills the cache with the default locale.
+</Warning>
+
+For a site without the `Referer`, give the locale code to the island as a prop:
+
+```astro Page.astro
+<LocaleIsland server:defer locale={code} />
+```
+
+Then make the locale URL in the island:
+
+```astro LocaleIsland.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t } = Locale.use({ url: new URL(Locale.url(Astro.props.locale), Astro.url) })
+---
+```

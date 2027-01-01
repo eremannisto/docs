@@ -1,0 +1,45 @@
+---
+title: "Formatting"
+description: "Formatting shows dates, numbers and currencies in the local style of a language. The format of each value follows the language of the page."
+---
+
+## Dates and numbers
+
+The page of a blog post shows the date of the post:
+
+```astro src/pages/[locale]/blog/[id].astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { post } = Astro.props
+const { format } = Locale.use(Astro)
+---
+
+<time datetime={post.data.date.toISOString()}>
+  {format.date(post.data.date, { dateStyle: "long" })} <!-- March 12, 2026; 12. maaliskuuta 2026 -->
+</time>
+```
+
+[`format.date()`](/astro-i18n/reference/locale#format) takes a `Date` or a timestamp, and the options of `Intl.DateTimeFormat`. `format.number()` takes a number or a `bigint`, and the options of `Intl.NumberFormat`.
+
+## Region
+
+A language can have more than one format, for example American and British English. To use the British format, add the region to the [`lang`](/astro-i18n/reference/configuration#lang) of the language:
+
+```typescript astro.config.ts
+locales: [
+  {
+    code: "en",
+    lang: "en-GB",
+  },
+  {
+    code: "fi",
+  },
+],
+```
+
+Now the English date is `12 March 2026`. The URLs still use the code `en`.
+
+<Note>
+  The `lang` tag also sets the plural forms, the `lang` attribute, the hreflang links and the language detection.
+</Note>

@@ -1,0 +1,173 @@
+---
+title: "SEO"
+description: "Search engines must know the language of each page to show visitors the correct version. The package adds the language links, canonical URLs and sitemap data."
+---
+
+## Hreflang
+
+<Warning>
+  Set the Astro `site` option first. Hreflang links must be absolute URLs, so without `site` Astro stops with an error.
+</Warning>
+
+Add [`<LocaleHreflang />`](/astro-i18n/reference/components#localehreflang) to the `<head>` of your layout:
+
+```astro Layout.astro
+---
+import { LocaleHreflang } from "@mannisto/astro-i18n/components"
+---
+
+<head>
+  <LocaleHreflang />
+</head>
+```
+
+On `/fi/about`:
+
+```html Output
+<link rel="alternate" href="https://example.com/about" hreflang="en" />
+<link rel="alternate" href="https://example.com/fi/about" hreflang="fi" />
+<link rel="alternate" href="https://example.com/about" hreflang="x-default" />
+```
+
+<Note>
+  The output shows URLs without the slash at the end, as with `trailingSlash: "never"`. With the default `trailingSlash` and `build.format`, a prerendered page gets the slash, for example `https://example.com/fi/about/`. The links of a prerendered page have the form of the build output, also in `astro dev`.
+</Note>
+
+The `x-default` link goes to the page in the default language. On the home page, it goes to `/` when `prefixDefaultLocale` is on, [`detection`](/astro-i18n/redirects#language-detection) has `"header"`, and the site has no own root page. Then `/` detects the language of the visitor.
+
+A site that also uses Astro Metadata (`astro-metadata`) does not use `<LocaleHreflang>`. See [With Astro Metadata](#with-astro-metadata).
+
+### Link only some languages
+
+Some pages exist in only some of the languages, for example a blog post in English only. Such a page must link only to its own versions. Give the layout the languages of the page:
+
+```astro Layout.astro
+---
+import { LocaleHreflang } from "@mannisto/astro-i18n/components"
+
+const { locales } = Astro.props
+---
+
+<head>
+  <LocaleHreflang locales={locales} />
+</head>
+```
+
+The English post then uses `<Layout locales={["en"]}>`, and gets only the `en` link and the `x-default` link.
+
+<Note>
+  Without the default language in `locales`, the page has no `x-default` link.
+</Note>
+
+## Page language
+
+Search engines and screen readers read the language of the page from the `<html>` element. Give it the language and the text direction of the page:
+
+```astro Layout.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { lang, direction } = Locale.use(Astro)
+---
+
+<html lang={lang} dir={direction}> <!-- lang="en" dir="ltr" -->
+  <slot />
+</html>
+```
+
+## Canonical URL
+
+Google does not require a canonical URL, but it [recommends](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) a canonical link to the page itself.
+
+<Warning>
+  Do not make the canonical URL from `Astro.url`. When `prefixDefaultLocale` is off, a static build renders `/about` at `/en/about`.
+</Warning>
+
+Use [`path`](/astro-i18n/reference/locale#path) of `Locale.use()`, the public path of the page:
+
+```astro Layout.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { path } = Locale.use(Astro)
+---
+
+<head>
+  <link rel="canonical" href={new URL(path, Astro.site)} /> <!-- https://example.com/about, https://example.com/fi/about -->
+</head>
+```
+
+`path` is the same in dev and in the build. The [`path`](/astro-i18n/reference/locale#path) reference shows the slash for each `trailingSlash` and `build.format`.
+
+## With Astro Metadata
+
+Astro Internationalization (`astro-i18n`) knows the languages and the URLs. [Astro Metadata](/astro-metadata/overview) (`astro-metadata`) writes the tags in the `<head>`. The two packages are independent, so the layout gives the values of this integration to `<Metadata>` as props.
+
+<Warning>
+  Do not also add `<LocaleHreflang>` to this layout. Then the page gets each hreflang link two times.
+</Warning>
+
+```astro Layout.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+import { Metadata, type MetadataProps } from "@mannisto/astro-metadata/components"
+
+type Props = MetadataProps
+const { lang, path } = Locale.use(Astro)
+---
+
+<Metadata
+  locale={lang}
+  canonical={path}
+  hreflang={Locale.hreflang(Astro.url)}
+  {...Astro.props}
+/>
+```
+
+`{...Astro.props}` comes last, so a page can still give its own `canonical` or `hreflang`.
+
+| Prop | Why |
+|---|---|
+| `locale={lang}` | The hreflang links use `lang`, so `og:locale` agrees with them, for example `en_GB` for `lang: "en-GB"`. |
+| `canonical={path}` | Without it, Astro Metadata (`astro-metadata`) takes the canonical URL from `Astro.url`. When `prefixDefaultLocale` is off, a static build gives `/en/about` there. |
+| `hreflang={Locale.hreflang(Astro.url)}` | The links to the language versions of the page. |
+
+## Sitemap
+
+The `@astrojs/sitemap` integration lists the pages as they are in the `[locale]` folder. When `prefixDefaultLocale` is off, it lists the English pages with `/en`, for example `/en/about`, and these URLs give a 404. The [`Sitemap.serialize`](/astro-i18n/reference/configuration#sitemap-serialize) function corrects the URLs.
+
+<Warning>
+  Add `i18n()` to the same configuration. Without it, `Sitemap.serialize` throws an error, and the build stops.
+</Warning>
+
+```typescript astro.config.ts
+import sitemap from "@astrojs/sitemap"
+import i18n from "@mannisto/astro-i18n"
+import { Sitemap } from "@mannisto/astro-i18n/sitemap"
+import { defineConfig } from "astro/config"
+
+export default defineConfig({
+  site: "https://example.com",
+  integrations: [
+    i18n({
+      locales: [
+        {
+          code: "en",
+        },
+        {
+          code: "fi",
+        },
+      ],
+    }),
+    sitemap({
+      serialize: Sitemap.serialize,
+    }),
+  ],
+})
+```
+
+Now the sitemap has `/about`, not `/en/about`.
+
+<Note>
+  When `prefixDefaultLocale` is on, the sitemap URLs are already correct, so the sitemap needs no `serialize` function.
+</Note>

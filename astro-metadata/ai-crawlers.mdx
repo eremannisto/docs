@@ -1,0 +1,124 @@
+---
+title: "AI crawlers"
+description: "AI crawlers read your pages to train models or to answer questions. The package can write rules that ask these crawlers to stay away from your site."
+---
+
+The integration puts each AI crawler into one of four kinds. An option blocks the training kind or the agents kind:
+
+| Kind | Use | Examples | Blocked by |
+|---|---|---|---|
+| Training | Collects pages to train AI models | `GPTBot`, `ClaudeBot`, `Google-Extended` | `training: false` |
+| Agents | Loads a page for a user: AI assistants, AI agents and coding agents | `ChatGPT-User`, `Claude-User`, `Perplexity-User` | `agents: false` |
+| Search | Makes a search index or AI search results | `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot` | No option |
+| Other | Link previews, data providers, SEO tools, or an unclear use | `facebookexternalhit`, `GoogleOther` | No option |
+
+The names come from the [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list, and each name has a reviewed kind.
+
+<Note>
+  Crawlers read `robots.txt` only at the root of the domain. With a `base`, the file is not at the root, and the integration shows a warning.
+</Note>
+
+## Default file
+
+`robotsTxt: true` allows all crawlers:
+
+```typescript astro.config.ts
+metadata({
+  robotsTxt: true,
+})
+```
+
+```text Output
+User-agent: *
+Allow: /
+```
+
+## Training
+
+```typescript astro.config.ts
+metadata({
+  robotsTxt: {
+    training: false,
+  },
+})
+```
+
+```text Output
+User-agent: __usage_ai-training
+User-agent: Amazonbot
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: *
+Allow: /
+```
+
+`__usage_ai-training` is one name for all training crawlers. Only Bing [said](https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/) that it will read this name, from 1 February 2027.
+
+## Agents
+
+```typescript astro.config.ts
+metadata({
+  robotsTxt: {
+    agents: false,
+  },
+})
+```
+
+The file then blocks the AI assistants and agents, for example `ChatGPT-User` and `Claude-User`.
+
+<Note>
+  `agents: false` is a request, not a block. Many AI fetchers that load a page for a user ignore `robots.txt`, and their operators say so, for example [OpenAI](https://developers.openai.com/api/docs/bots), [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) and [Meta](https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers).
+</Note>
+
+## Search crawlers
+
+No option blocks a search crawler, so your pages stay in the search results and in the AI search answers. To block one search crawler, add a group for it in `rules`:
+
+```typescript astro.config.ts
+metadata({
+  robotsTxt: {
+    rules: [
+      {
+        userAgent: "PerplexityBot",
+        disallow: "/",
+      },
+    ],
+  },
+})
+```
+
+```text Output
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: *
+Allow: /
+```
+
+Each group has a `userAgent`, and `allow` or `disallow` paths. Without a group for `*`, the file adds a group that allows all other crawlers.
+
+## Sitemap
+
+With `@astrojs/sitemap`, the file links to its sitemap index. To link to your own sitemap, give its path or URL:
+
+```typescript astro.config.ts
+metadata({
+  robotsTxt: {
+    sitemap: "/sitemap.xml",
+  },
+})
+```
+
+```text Output
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+`sitemap: false` removes the link.
+
+## Your own file
+
+A `public/robots.txt` file or a `src/pages/robots.txt.ts` endpoint replaces the generated file. When `robotsTxt` is also set, the integration shows a warning.

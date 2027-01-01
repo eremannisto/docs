@@ -1,0 +1,355 @@
+---
+title: "Rules"
+description: "The rules are the checks that find problems in the metadata of a page. This page lists each built-in rule, what it checks and how serious it is."
+---
+
+import { Option } from "/snippets/option.jsx"
+
+| Level | Description |
+|---|---|
+| `error` | The metadata is broken. `checks: { build: "error" }` stops the build. |
+| `warning` | The metadata works, but search engines or social sites can show the page badly. |
+| `info` | A note. The build log does not show it. |
+
+To turn off a rule, give its id in [`checks.ignoreRules`](/astro-metadata/reference/configuration#checks).
+
+<Note>
+  The search, social and language rules, `json-ld-article`, `title-not-unique`, `description-not-unique` and `canonical-not-page` do not run on a `noindex` page.
+</Note>
+
+## Page
+
+<Option name="title-missing" type="error">
+
+The page has no title.
+
+</Option>
+
+<Option name="title-duplicate" type="error">
+
+The page has more than one title tag.
+
+</Option>
+
+<Option name="title-long" type="warning">
+
+The title has more than 60 characters.
+
+</Option>
+
+<Option name="placeholder-title" type="error">
+
+The title, `og:title` or `twitter:title` contains placeholder text, for example `undefined` or `%s`.
+
+</Option>
+
+<Option name="placeholder-description" type="error">
+
+The description, `og:description` or `twitter:description` contains placeholder text.
+
+</Option>
+
+<Option name="charset-missing" type="warning">
+
+The page has no `<meta charset>`.
+
+</Option>
+
+<Option name="viewport-missing" type="warning">
+
+The page has no `viewport` meta tag.
+
+</Option>
+
+<Option name="lang-missing" type="warning">
+
+The `<html>` tag has no `lang` attribute.
+
+</Option>
+
+<Option name="lang-invalid" type="warning">
+
+The `lang` value is not a valid language code, for example `en` or `en-US`.
+
+</Option>
+
+<Option name="favicon-missing" type="warning">
+
+The page has no favicon link.
+
+</Option>
+
+<Option name="apple-touch-icon-missing" type="info">
+
+The page has a favicon link, but no `apple-touch-icon`.
+
+</Option>
+
+<Option name="noindex" type="info">
+
+The robots tag contains `noindex`.
+
+</Option>
+
+## Search
+
+<Option name="description-missing" type="warning">
+
+The page has no description.
+
+</Option>
+
+<Option name="description-long" type="warning">
+
+The description has more than 160 characters.
+
+</Option>
+
+<Option name="description-short" type="info">
+
+The description has fewer than 50 characters.
+
+</Option>
+
+<Option name="description-duplicate" type="warning">
+
+The page has more than one description tag.
+
+</Option>
+
+<Option name="canonical-missing" type="warning">
+
+The page has no canonical link.
+
+</Option>
+
+<Option name="canonical-duplicate" type="error">
+
+The page has more than one canonical link.
+
+</Option>
+
+<Option name="canonical-relative" type="warning">
+
+The canonical URL is not absolute.
+
+</Option>
+
+## Social
+
+<Option name="og-title-missing" type="warning">
+
+The page has no `og:title`.
+
+</Option>
+
+<Option name="og-description-missing" type="warning">
+
+The page has no `og:description`.
+
+</Option>
+
+<Option name="og-url-mismatch" type="warning">
+
+The `og:url` is not the canonical URL.
+
+</Option>
+
+<Option name="og-locale-mismatch" type="warning">
+
+The `og:locale` is not the language of the `lang` attribute.
+
+</Option>
+
+<Option name="og-image-missing" type="warning">
+
+The page has no `og:image`.
+
+</Option>
+
+<Option name="og-image-relative" type="warning">
+
+The `og:image` URL is not absolute.
+
+</Option>
+
+<Option name="og-image-http" type="warning">
+
+The `og:image` URL uses `http`.
+
+</Option>
+
+<Option name="og-image-size-missing" type="warning">
+
+The `og:image` has no width and height.
+
+</Option>
+
+<Option name="og-image-too-small" type="error">
+
+The `og:image` is smaller than 200 × 200 px.
+
+</Option>
+
+<Option name="og-image-small" type="warning">
+
+The `og:image` is smaller than 600 × 315 px.
+
+</Option>
+
+<Option name="og-image-ratio" type="warning">
+
+The `og:image` ratio is not between 1.6:1 and 2.1:1. The rule does not run with `twitter:card` `summary`.
+
+</Option>
+
+<Option name="og-image-alt-missing" type="info">
+
+The `og:image` has no `og:image:alt`.
+
+</Option>
+
+<Option name="twitter-card-missing" type="warning">
+
+The page has no `twitter:card`.
+
+</Option>
+
+<Option name="twitter-card-invalid" type="error">
+
+The `twitter:card` value is not `summary`, `summary_large_image`, `app` or `player`.
+
+</Option>
+
+## Language versions
+
+<Option name="hreflang-x-default" type="warning">
+
+The hreflang links have no `x-default`.
+
+</Option>
+
+<Option name="hreflang-self" type="warning">
+
+The hreflang links do not include the page.
+
+</Option>
+
+<Option name="hreflang-relative" type="warning">
+
+An hreflang URL is not absolute.
+
+</Option>
+
+<Option name="hreflang-duplicate" type="warning">
+
+One hreflang is on more than one link.
+
+</Option>
+
+## Structured data
+
+<Option name="json-ld-invalid" type="error">
+
+A JSON-LD script does not contain valid JSON.
+
+</Option>
+
+<Option name="json-ld-context" type="warning">
+
+A JSON-LD script has an item without `@context`.
+
+</Option>
+
+<Option name="json-ld-required" type="error">
+
+An item has no field that Google needs for a rich result.
+
+</Option>
+
+| Type | Fields |
+|---|---|
+| `BreadcrumbList` | `itemListElement` |
+| `Event` | `name`, `startDate`, `location` |
+| `JobPosting` | `title`, `datePosted`, `description`, `hiringOrganization` |
+| `Product` | `name`, and one of `offers`, `review` or `aggregateRating` |
+| `Recipe` | `name`, `image` |
+| `Review` | `itemReviewed`, `author` |
+
+<Option name="json-ld-breadcrumb" type="error">
+
+An item of the `BreadcrumbList` has no `position` or `name`.
+
+</Option>
+
+<Option name="json-ld-article" type="warning">
+
+An `Article`, `NewsArticle` or `BlogPosting` has no `headline`, `image`, `datePublished` or `author`. Google recommends these fields.
+
+</Option>
+
+## Files
+
+<Option name="og-image-not-found" type="error">
+
+The `og:image` does not load.
+
+</Option>
+
+<Option name="og-image-svg" type="error">
+
+The `og:image` is an SVG file.
+
+</Option>
+
+<Option name="og-image-format" type="warning">
+
+The `og:image` is not a JPEG, PNG or WebP file.
+
+</Option>
+
+<Option name="og-image-file-large" type="warning">
+
+The `og:image` file is larger than 600 KB.
+
+</Option>
+
+<Option name="og-image-size-mismatch" type="warning">
+
+The `og:image` size is not the size in `og:image:width` and `og:image:height`.
+
+</Option>
+
+<Option name="favicon-not-found" type="error">
+
+A favicon does not load.
+
+</Option>
+
+## Site
+
+These rules need the built pages, so only the build runs them.
+
+<Option name="title-not-unique" type="warning">
+
+Another page has the same title.
+
+</Option>
+
+<Option name="description-not-unique" type="warning">
+
+Another page has the same description.
+
+</Option>
+
+<Option name="canonical-not-page" type="warning" since="2.2">
+
+The canonical URL is not the URL of the page.
+
+</Option>
+
+<Option name="hreflang-no-return" type="warning">
+
+A language version does not link back to the page.
+
+</Option>

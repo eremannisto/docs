@@ -1,9 +1,9 @@
 ---
 title: "Configuration"
-description: "All options of the metadata() integration."
+description: "The configuration sets the site values, the generated files and the checks of your site. This page lists each option with its type and default value."
 ---
 
-Give the options to `metadata()` in the Astro config. The props of `<Metadata>` override the site values.
+import { Option } from "/snippets/option.jsx"
 
 ```typescript astro.config.ts
 import metadata from "@mannisto/astro-metadata"
@@ -15,112 +15,223 @@ export default defineConfig({
     metadata({
       siteName: "Acme Studio",
       titleTemplate: "%s | Acme Studio",
-      description: "Tools for small teams.",
+      description: "We design websites for small companies.",
     }),
   ],
 })
 ```
 
-The `Localized` text values can be one string, or an object with one string for each locale. See [Add metadata for each language](/astro-metadata/guides/multiple-languages).
+A `Localized` value is a string, or an object with one string for each locale. See [Languages](/astro-metadata/languages).
 
 ## Site values
 
-<ResponseField name="siteName" type="Localized">
-  The name of the site: the title of a page without a title, and `og:site_name`.
-</ResponseField>
+<Option name="siteName" type="Localized">
 
-<ResponseField name="titleTemplate" type="Localized">
-  The title template, for example `"%s | My Site"`. `%s` is the page title.
-</ResponseField>
+The name of the site: the title of a page without a title, and `og:site_name`.
 
-<ResponseField name="description" type="Localized">
-  The description of a page without a description.
-</ResponseField>
+</Option>
 
-<ResponseField name="image" type="object">
-  The social image of a page without an image: `url`, `alt`, `width` and `height`. The `url` and the `alt` can have a value for each locale. Use an image of 1200 × 630 px.
-</ResponseField>
+<Option name="titleTemplate" type="Localized">
 
-<ResponseField name="twitter" type="object">
-  The Twitter (X) values of the site.
+The title template, for example `"%s | Acme Studio"`. `%s` is the page title. A template without `%s` gives a warning at start-up.
 
-  <Expandable title="properties">
-    <ResponseField name="site" type="string">
-      The Twitter (X) handle of the site, for example `"@mysite"`.
-    </ResponseField>
-    <ResponseField name="card" type={'"summary" | "summary_large_image"'} default={'"summary_large_image"'}>
-      The card type for pages with an image.
-    </ResponseField>
-  </Expandable>
-</ResponseField>
+</Option>
 
-<ResponseField name="themeColor" type="string | { light: string, dark: string }">
-  The color of the browser interface. Give one color, or `{ light, dark }`.
-</ResponseField>
+<Option name="description" type="Localized">
 
-<ResponseField name="feeds" type="Feed[]">
-  The RSS, Atom or JSON feeds of the site.
+The description of a page without a description.
 
-  <Expandable title="properties">
-    <ResponseField name="href" type="string" required>
-      The path of the feed, for example `"/rss.xml"`.
-    </ResponseField>
-    <ResponseField name="title" type="Localized">
-      The title of the feed.
-    </ResponseField>
-    <ResponseField name="type" type={'"rss" | "atom" | "json"'} default={'"rss"'}>
-      The format of the feed.
-    </ResponseField>
-  </Expandable>
-</ResponseField>
+</Option>
 
-<ResponseField name="robots" type="object">
-  The robots values for all pages.
+<Option name="image" type="object">
 
-  <Expandable title="properties">
-    <ResponseField name="index" type="boolean" default="true">
-      `false` keeps all pages out of search results, for example on a staging site.
-    </ResponseField>
-    <ResponseField name="follow" type="boolean" default="true">
-      `false` tells search engines not to follow the links.
-    </ResponseField>
-    <ResponseField name="extra" type="string">
-      Other directives of the robots meta tag, for example `"max-image-preview:large"`. They do not go into `robots.txt`.
-    </ResponseField>
-    <ResponseField name="ai" type="{ search?: boolean, training?: boolean }">
-      Generates `robots.txt` for the AI crawlers. See [Control the AI crawlers](/astro-metadata/guides/ai-crawlers).
-    </ResponseField>
-  </Expandable>
-</ResponseField>
+The social image of a page without an image. Use 1200 × 630 px.
 
-<ResponseField name="schema" type="{ publisher?: SchemaPublisher } | false">
-  The structured data of the site. `publisher` is the organization or the person behind the site. `false` turns it off. See [Add structured data](/astro-metadata/guides/structured-data).
-</ResponseField>
+</Option>
 
-## Build features
+| Property | Type | Description |
+|---|---|---|
+| `url` | `Localized` | Required. The path or URL, for example `"/og.jpg"`. A `Localized` value since 2.1. |
+| `alt` | `Localized` | The description of the image. |
+| `width` | `number` | The width in px. |
+| `height` | `number` | The height in px. |
+| `type` | `string` | The MIME type, for example `"image/jpeg"`. It gives `og:image:type`. |
 
-<ResponseField name="favicon" type="FaviconOptions">
-  Generates the favicons from one image. See [Generate the favicons](/astro-metadata/guides/favicons).
-</ResponseField>
+This option takes a path or a URL only. The Astro config is not a Vite module, so it cannot import an image. A page can give an [imported image](/astro-metadata/metadata#cover-image).
 
-<ResponseField name="manifest" type="ManifestConfig | string">
-  Generates the web app manifest, or links your own. See [Add a web app manifest](/astro-metadata/guides/web-app-manifest).
-</ResponseField>
+<Option name="twitter" type="object">
+
+The Twitter (X) values of the site.
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `site` | `string` | The handle of the site, for example `"@acmestudio"`. |
+| `card` | `"summary" \| "summary_large_image"` | The card type of a page with an image. A page without an image gets `"summary"`. Default: `"summary_large_image"`. |
+
+<Option name="themeColor" type="string | { light: string, dark: string }">
+
+The color of the browser interface. `{ light, dark }` gives one tag for each color scheme.
+
+</Option>
+
+<Option name="feeds" type="Feed[]">
+
+The feeds of the site.
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `href` | `string` | Required. The path of the feed, for example `"/rss.xml"`. |
+| `title` | `Localized` | The title of the feed. |
+| `type` | `"rss" \| "atom" \| "json"` | The format of the feed. Default: `"rss"`. |
+
+<Option name="robots" type="object">
+
+The robots meta tag of all pages. For the `robots.txt` file, see [`robotsTxt`](#robotstxt).
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `index` | `boolean` | `false` keeps all pages out of search results, for example on a staging site. Default: `true`. |
+| `follow` | `boolean` | `false` tells search engines not to follow the links. Default: `true`. |
+| `extra` | `string` | Other directives of the robots meta tag, for example `"max-image-preview:large"`. They do not go into `robots.txt`. |
+
+<Option name="publisher" type="SchemaPublisher | false" since="3.0">
+
+The organization or the person behind the site, in the structured data of each page. The `WebSite` gets its name from the `siteName`. `false` removes the `WebSite` and the publisher. See [Structured data](/astro-metadata/structured-data#publisher).
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `type` | `"Organization" \| "Person"` | The type of the publisher. Default: `"Organization"`. |
+| `name` | `Localized` | The name of the publisher. Default: the `siteName`. |
+| `logo` | `string` | The path or URL of the logo of an organization. |
+| `sameAs` | `string[]` | The profiles on other sites, for example the GitHub page. |
+
+<Option name="verification" type="VerificationOptions" since="3.0">
+
+The codes that verify the site in the tools of search engines. Each page gets the meta tags, so the tools find them on the home page.
+
+</Option>
+
+```typescript astro.config.ts
+metadata({
+  verification: {
+    google: "1a2b3c",
+    bing: "4d5e6f",
+  },
+})
+```
+
+| Property | Type | Meta tag |
+|---|---|---|
+| `google` | `string \| string[]` | `google-site-verification` |
+| `bing` | `string \| string[]` | `msvalidate.01` |
+| `yandex` | `string \| string[]` | `yandex-verification` |
+| `other` | `Record<string, string \| string[]>` | The key is the tag name, for example `{ "p:domain_verify": "1a2b3c" }`. |
+
+A list gives one tag for each code, for a site with more than one owner. The integration stops at start-up for an unknown key, and for a code that is empty or not a string.
+
+## Generated files
+
+<Option name="favicon" type="FaviconOptions">
+
+The source image and the files of the favicons. See [Favicons and manifest](/astro-metadata/favicons).
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `source` | `string` | Required. The path of the source image from the project root, for example `"./src/assets/logo.svg"`. |
+| `background` | `string` | The background color of the Apple icon. iOS shows transparent pixels as black. Default: `"#ffffff"`. |
+| `files` | `FaviconFile[]` | The files to generate. This list replaces the default files. Each file has a `path`, and a `size` for a PNG or `sizes` for an ICO. See [Choose other files](/astro-metadata/favicons#choose-other-files) for the tag of each file. |
+
+<Option name="manifest" type="ManifestConfig | string">
+
+An object generates the web app manifest. A string is the path of your own manifest. See [App manifest](/astro-metadata/favicons#app-manifest).
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `name` | `Localized` | Required. The name of the app. |
+| `shortName` | `Localized` | The name on the home screen. |
+| `description` | `Localized` | The description of the app. |
+| `startUrl` | `Localized` | The page that the installed app opens. Default: `"/"`. |
+| `display` | `"standalone" \| "fullscreen" \| "minimal-ui" \| "browser"` | How the installed app opens. Default: `"standalone"`. |
+| `themeColor` | `string` | The color of the app interface. The default is the site `themeColor`, or its light color. |
+| `backgroundColor` | `string` | The color of the start screen. |
+| `extra` | `Record<string, unknown>` | Other manifest fields, for example `shortcuts`. The file gets them with no change. An `id` in `extra` replaces the `id`. |
+
+<Option name="robotsTxt" type="boolean | RobotsTxtOptions" since="3.0">
+
+`true` generates a `robots.txt` file that allows all crawlers. An object can also block AI crawlers and add your own rules. See [AI crawlers](/astro-metadata/ai-crawlers).
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `training` | `boolean` | `false` blocks the crawlers that collect pages to train AI models, and the name `__usage_ai-training`. Default: `true`. |
+| `agents` | `boolean` | `false` blocks the AI assistants and agents that load a page for a user. Default: `true`. |
+| `rules` | `RobotsTxtRule[]` | Your own groups: `userAgent`, and `allow` or `disallow` paths. Each value is a string or a list. Without a group for `*`, the file allows all other crawlers. |
+| `sitemap` | `boolean \| string` | `true` links the sitemap index of `@astrojs/sitemap`. A string is the path or the URL of your own sitemap. `false` gives no link. Default: `true`. |
 
 ## Checks
 
-<ResponseField name="debug" type="boolean | { client?: boolean, build?: boolean }" default="true">
-  The dev toolbar app (`client`) and the build log (`build`). `false` turns off both. See [Rules](/astro-metadata/checks/rules).
-</ResponseField>
+<Option name="checks" type="boolean | CheckOptions" default="true" since="3.0">
 
-<ResponseField name="rules" type="{ ignore?: string[], custom?: MetadataRule[] }">
-  `ignore`: the ids of the check rules to turn off. `custom`: your own rules. See [Rules](/astro-metadata/checks/rules) and [Add your own rules](/astro-metadata/checks/custom-rules).
-</ResponseField>
+The Metadata app of the dev toolbar, and the checks of the built pages. `false` turns off both. See [Checks](/astro-metadata/checks).
 
-<ResponseField name="pages" type="{ ignore?: string[] }">
-  `ignore`: the pages without checks, as path patterns, for example `["/404", "/drafts/**"]`. See [Rules](/astro-metadata/checks/rules#ignore-pages).
-</ResponseField>
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `toolbar` | `boolean` | `false` turns off the Metadata app of the dev toolbar. Default: `true`. |
+| `build` | `boolean \| "error"` | `true` shows the problems in the build log. `"error"` also stops the build when a page has an error. `false` turns off the build checks. Default: `true`. |
+| `ignorePages` | `string[]` | The pages without checks, as path patterns without the `base`. `*` matches one part of the path, and `**` matches any number of parts. |
+| `ignoreRules` | `string[]` | The ids of the [rules](/astro-metadata/reference/rules) to turn off. |
+| `rules` | `MetadataRule[]` | Your [own rules](/astro-metadata/checks#custom-rules). |
+
+`rules` properties:
+
+| Property | Type | Description |
+|---|---|---|
+| `id` | `string` | Required. A unique id. `checks.ignoreRules` turns off the rule with this id. |
+| `level` | `"error" \| "warning" \| "info"` | Required. The level of the problem. |
+| `message` | `string \| (head: HeadData) => string` | Required. The message of the problem. |
+| `check` | `(head: HeadData) => boolean \| undefined` | Required. Returns `true` when the page has the problem. It must not return a promise. |
+| `field` | `string` | The tag of the problem, for example `"og:title"`. The Metadata app opens its row. |
+| `indexed` | `boolean` | `true` skips the rule on a `noindex` page. |
 
 ## Types
 
-The package exports the `MetadataOptions`, `MetadataConfig`, `FaviconOptions`, `FaviconFile`, `MetadataRule` and `HeadData` types. Import the other types from `@mannisto/astro-metadata/runtime`.
+```typescript Import
+import type { FaviconOptions, MetadataOptions, MetadataRule } from "@mannisto/astro-metadata"
+```
+
+| Entry | Types |
+|---|---|
+| `@mannisto/astro-metadata` | `MetadataOptions`, `MetadataConfig`, `CheckOptions`, `MetadataRule`, `FaviconOptions`, `FaviconFile`, `HeadData` |
+| `@mannisto/astro-metadata/runtime` | `Feed`, `Localized`, `MetadataConfig`, `MetadataImage`, `ThemeColor`, `VerificationOptions`, `FaviconFile`, `ManifestIcon`, `ManifestConfig`, `RobotsTxtOptions`, `RobotsTxtRule`, `SchemaAuthor`, `SchemaBreadcrumb`, `SchemaData`, `SchemaPublisher`, `SiteOptions` |
+| `@mannisto/astro-metadata/components` | `MetadataProps`, `HreflangLink` |
+
+<Option name="HeadData" type="type">
+
+The tags of a page, for the `check` and `message` functions of a custom rule.
+
+</Option>
+
+| Property | Type | Description |
+|---|---|---|
+| `titles` | `string[]` | The texts of all title tags. |
+| `meta` | `Record<string, string>` | The first `content` of each meta tag, by its name in lowercase, for example `head.meta["og:image"]`. |
+| `metaCount` | `Record<string, number>` | The number of meta tags of each name. |
+| `links` | `Record<string, string>[]` | The attributes of each link tag, for example `{ rel: "canonical", href: "https://example.com/about" }`. |
+| `schemas` | `string[]` | The texts of the JSON-LD scripts. |
+| `lang` | `string` | The `lang` attribute of the `html` tag. |
+| `charset` | `string` | The value of `<meta charset>`. |

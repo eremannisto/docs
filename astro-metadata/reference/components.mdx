@@ -1,34 +1,202 @@
 ---
 title: "Components"
-description: "The Metadata component and the single components for some of the tags."
+description: "The components write the metadata tags in the head of each page. This page lists the main component, the smaller components and the options of each one."
 ---
 
-`<Metadata>` renders all tags. To render only some of them, use the single components. They take the same props as `<Metadata>`, and they use the same site values.
+import { Option } from "/snippets/option.jsx"
 
-```astro
----
-import { Canonical, OpenGraph, Title } from "@mannisto/astro-metadata/components"
----
-
-<Title title="About" />
-<Canonical />
-<OpenGraph title="About" />
+```typescript Import
+import { Metadata, type MetadataProps } from "@mannisto/astro-metadata/components"
 ```
 
-| Component | Tags |
-|---|---|
-| `<Metadata>` | All tags |
-| `<Title>` | `title` |
-| `<Description>` | `description` |
-| `<Canonical>` | The canonical link |
-| `<Robots>` | `robots` |
-| `<ThemeColor>` | `theme-color` |
-| `<OpenGraph>` | `og:*` and `article:*` |
-| `<Twitter>` | `twitter:*` |
-| `<Favicon>` | The favicon links |
-| `<Manifest>` | The manifest link |
-| `<Feeds>` | The feed links |
-| `<LanguageAlternates>` | The hreflang links |
-| `<Schema>` | The structured data |
+## `Metadata`
 
-The props are in [Metadata props](/astro-metadata/reference/metadata-props).
+The props replace the site values of the [configuration](/astro-metadata/reference/configuration). `<Metadata>` also writes the `charset` and `viewport` tags.
+
+<Option name="title" type="string" default="siteName">
+
+The page title. The title template adds the site name.
+
+</Option>
+
+<Option name="titleTemplate" type="false" since="3.0">
+
+`false` shows the title without the title template of the config. `og:title` never has the template.
+
+</Option>
+
+<Option name="description" type="string" default="description">
+
+The page description.
+
+</Option>
+
+<Option name="image" type="MetadataImage | ImageMetadata" default="image">
+
+The social image: `{ url, alt, width, height, type }`, or an imported image. `url` is a path, a URL or an imported image. An imported image gives the width, the height and the MIME type, and the values of the prop win.
+
+</Option>
+
+<Option name="type" type="string" default={'"website"'}>
+
+The Open Graph type. `"article"` also adds the `Article` structured data.
+
+</Option>
+
+<Option name="author" type="SchemaAuthor | SchemaAuthor[]">
+
+The author of an article: a name, or `{ name, url, twitter }`. `twitter` gives `twitter:creator`.
+
+</Option>
+
+<Option name="published" type="Date | string">
+
+The publication date of an article.
+
+</Option>
+
+<Option name="modified" type="Date | string">
+
+The date of the last change of an article.
+
+</Option>
+
+<Option name="canonical" type="string | false" default="The current page">
+
+The canonical path or URL. A path can start with the `base` of Astro, and the component does not add the `base` two times. The URL follows the `trailingSlash` and `build.format` options of Astro. The 404 and 500 pages get no canonical link.
+
+`false` removes the canonical link and `og:url`. The hreflang links stay. See [Canonical link](/astro-metadata/metadata#canonical-link).
+
+</Option>
+
+<Option name="index" type="boolean" default="true">
+
+`false` keeps the page out of search results. The 404 and 500 pages get `false` as the default.
+
+</Option>
+
+<Option name="follow" type="boolean" default="true">
+
+`false` tells search engines not to follow the links.
+
+</Option>
+
+<Option name="hreflang" type="readonly HreflangLink[]" default="From the i18n option of Astro">
+
+The page in each locale, and `x-default`. Each link is `{ hreflang: string, href: string }`, and each `href` is a path or a URL. `[]` turns off the links. The 404 and 500 pages get no links. See [i18n libraries](/astro-metadata/languages#i18n-libraries).
+
+</Option>
+
+<Option name="breadcrumbs" type="{ name: string, url: string }[]">
+
+The path from the home page to the page.
+
+</Option>
+
+<Option name="schema" type="SchemaData | SchemaData[]">
+
+Structured data items of your own, for example an `AboutPage`. See [Structured data](/astro-metadata/structured-data).
+
+</Option>
+
+<Option name="locale" type="string" default="Astro.currentLocale">
+
+The locale of the page: a code, for example `"fi"`, or a BCP 47 language tag, for example `"fi-FI"`. It selects the [translation](/astro-metadata/languages#translated-values) of each site value and the manifest link, and sets `og:locale` and the `inLanguage` of the `WebPage` and the `Article`.
+
+</Option>
+
+## Single components
+
+Each component writes one group of the tags, and takes only the props of these tags. See [Single components](/astro-metadata/metadata#single-components).
+
+<Option name="Title" type={'Pick<MetadataProps, "title" | "titleTemplate" | "locale">'}>
+
+Writes the `title` tag.
+
+</Option>
+
+<Option name="Description" type={'Pick<MetadataProps, "description" | "locale">'}>
+
+Writes the `description` meta tag.
+
+</Option>
+
+<Option name="Canonical" type={'Pick<MetadataProps, "canonical">'}>
+
+Writes the canonical link.
+
+</Option>
+
+<Option name="Robots" type={'Pick<MetadataProps, "index" | "follow">'}>
+
+Writes the `robots` meta tag for `noindex`, `nofollow` and `robots.extra`.
+
+</Option>
+
+<Option name="Verification" since="3.0">
+
+Writes the meta tags of the [`verification`](/astro-metadata/reference/configuration#verification) option. It has no props.
+
+</Option>
+
+<Option name="ThemeColor">
+
+Writes the `theme-color` meta tags. It has no props.
+
+</Option>
+
+<Option name="OpenGraph" type={'Pick<MetadataProps, "title" | "description" | "image" | "type" | "published" | "modified" | "canonical" | "hreflang" | "locale">'}>
+
+Writes the `og:*` and `article:*` meta tags.
+
+</Option>
+
+<Option name="Twitter" type={'Pick<MetadataProps, "image" | "author">'}>
+
+Writes the `twitter:*` meta tags.
+
+</Option>
+
+<Option name="Favicon">
+
+Writes the favicon links. It has no props.
+
+</Option>
+
+<Option name="Manifest" type={'Pick<MetadataProps, "locale">'}>
+
+Writes the manifest link.
+
+</Option>
+
+<Option name="Feeds" type={'Pick<MetadataProps, "locale">'}>
+
+Writes the feed links.
+
+</Option>
+
+<Option name="Hreflang" type={'Pick<MetadataProps, "hreflang">'} since="3.0">
+
+Writes the hreflang links.
+
+</Option>
+
+<Option name="Schema" type={'Pick<MetadataProps, "title" | "description" | "image" | "type" | "published" | "modified" | "author" | "canonical" | "breadcrumbs" | "schema" | "locale">'}>
+
+Writes the structured data as JSON-LD.
+
+</Option>
+
+## Types
+
+<Option name="MetadataProps" type="type" since="2.0">
+
+The props of `<Metadata>`. Use it for a layout that passes the props on.
+
+</Option>
+
+<Option name="HreflangLink" type="type" since="2.0">
+
+One link of the `hreflang` prop: `{ hreflang: string, href: string }`.
+
+</Option>
