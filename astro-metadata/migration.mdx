@@ -1,0 +1,226 @@
+---
+title: "Migration"
+description: "A migration updates your site to a new major version of astro-metadata. This page shows the changes of each version and the steps to update."
+icon: "/images/icons/circle-arrow-up-02.svg"
+---
+
+## From v2 to v3
+
+These steps update a site to version 3.0.0. The [changelog](https://github.com/eremannisto/astro-metadata/blob/main/CHANGELOG.md) has the full list of changes. Version 3 stops at start-up when the config has an option of version 2. The error gives the new form of each old option.
+
+Version 3 also adds these features:
+
+| Feature | Page |
+|---|---|
+| Imported images in `image`, and `og:image:type` | [Cover image](/astro-metadata/metadata#cover-image) |
+| `titleTemplate={false}` and `canonical={false}` | [Page metadata](/astro-metadata/metadata#canonical-link) |
+| `verification` and `<Verification />` | [Configuration](/astro-metadata/reference/configuration#verification) |
+| A `WebPage` in the structured data | [Web page](/astro-metadata/structured-data#web-page) |
+
+<Steps>
+  <Step title="Update the package">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install @mannisto/astro-metadata@latest
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add @mannisto/astro-metadata@latest
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add @mannisto/astro-metadata@latest
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add @mannisto/astro-metadata@latest
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Move the check options into checks">
+    ```diff astro.config.ts
+    metadata({
+    - debug: {
+    -   build: false,
+    - },
+    - pages: {
+    -   ignore: ["/privacy"],
+    - },
+    - rules: {
+    -   ignore: ["description-short"],
+    - },
+    + checks: {
+    +   build: false,
+    +   ignorePages: ["/privacy"],
+    +   ignoreRules: ["description-short"],
+    + },
+    })
+    ```
+
+    | Version 2 | Version 3 |
+    |---|---|
+    | `debug: false` | `checks: false` |
+    | `debug: { client: false }` | `checks: { toolbar: false }` |
+    | `debug: { build: false }` | `checks: { build: false }` |
+    | `pages.ignore` | `checks.ignorePages` |
+    | `rules.ignore` | `checks.ignoreRules` |
+    | `rules.custom` | `checks.rules` |
+  </Step>
+
+  <Step title="Rename schema to publisher">
+    ```diff astro.config.ts
+    metadata({
+    - schema: {
+    -   publisher: {
+    -     logo: "/logo.png",
+    -   },
+    - },
+    + publisher: {
+    +   logo: "/logo.png",
+    + },
+    })
+    ```
+
+    `schema: false` is now `publisher: false`.
+  </Step>
+
+  <Step title="Move robots.ai to robotsTxt">
+    ```diff astro.config.ts
+    metadata({
+    - robots: {
+    -   ai: {
+    -     training: false,
+    -   },
+    - },
+    + robotsTxt: {
+    +   training: false,
+    + },
+    })
+    ```
+
+    `training: false` now blocks only the training crawlers. To also block the AI assistants and agents, add `agents: false`. Version 3 removes the `search` option. To block one search crawler, add it to [`robotsTxt.rules`](/astro-metadata/ai-crawlers#search-crawlers).
+  </Step>
+
+  <Step title="Rename LanguageAlternates to Hreflang">
+    ```diff Layout.astro
+    - import { LanguageAlternates } from "@mannisto/astro-metadata/components"
+    + import { Hreflang } from "@mannisto/astro-metadata/components"
+
+    - <LanguageAlternates hreflang={links} />
+    + <Hreflang hreflang={links} />
+    ```
+  </Step>
+
+  <Step title="Give the language values as props">
+    Version 3 does not read Astro Internationalization (`astro-i18n`). On a site with it, give the values to `<Metadata>` in the layout:
+
+    ```diff Layout.astro
+      ---
+    + import { Locale } from "@mannisto/astro-i18n/runtime"
+      import { Metadata, type MetadataProps } from "@mannisto/astro-metadata/components"
+
+      type Props = MetadataProps
+    + const { lang, path } = Locale.use(Astro)
+      ---
+
+    - <Metadata {...Astro.props} />
+    + <Metadata
+    +   locale={lang}
+    +   canonical={path}
+    +   hreflang={Locale.hreflang(Astro.url)}
+    +   {...Astro.props}
+    + />
+    ```
+
+    This layout needs version 4 of Astro Internationalization (`astro-i18n`). See [i18n libraries](/astro-metadata/languages#i18n-libraries).
+  </Step>
+
+  <Step title="Check the types">
+    | Version 2 | Version 3 |
+    |---|---|
+    | `BuildContext` from `@mannisto/astro-metadata` | Removed. A custom rule gets `HeadData`. |
+    | `SchemaConfig` from `@mannisto/astro-metadata/runtime` | Removed. Use `SchemaPublisher`. |
+    | `ResolvedFaviconFile`, `FaviconConfig`, `FaviconLink`, `ManifestPath` and `SchemaPage` from `@mannisto/astro-metadata/runtime` | Removed. Use `FaviconFile`, `ManifestIcon`, `ManifestConfig` or `MetadataProps`. |
+  </Step>
+</Steps>
+
+### Other changes
+
+| Change | Version 2 | Version 3 |
+|---|---|---|
+| The 404 and 500 pages | A canonical link, `og:url`, hreflang links, and in search results | No canonical link, no `og:url`, no hreflang links, and `noindex`. `index={true}` puts the page in search results again. |
+| The `WebSite` name with a `Person` publisher | The name of the person | The `siteName` |
+| A canonical URL with a query, with `trailingSlash: "always"` | `/blog?page=2` | `/blog/?page=2` |
+| `og:locale:alternate` | Could list the page itself | Never lists the page |
+| [`json-ld-required`](/astro-metadata/reference/rules#json-ld-required) | Errors for `FAQPage`. A `Product` with only `name` passes. | No `FAQPage` errors. A `Product` also needs `offers`, `review` or `aggregateRating`. |
+| `robots.txt` with `training: false` | Blocks most names of the list, also search crawlers and agents | Blocks the training crawlers and `__usage_ai-training` |
+| The default favicons | With `favicon-16.png` and `favicon-32.png` | Without these two files. To keep them, add them to [`favicon.files`](/astro-metadata/favicons#choose-other-files). |
+| The web app manifest | No `id` | The `id` is the start URL of the first locale. `manifest.extra.id` replaces it. |
+| A site with Astro Internationalization (`astro-i18n`) and no props | Hreflang links and the locale from the URL | No hreflang links. `og:locale` comes from `Astro.currentLocale`. |
+| `inLanguage` in the structured data | On the `WebSite` and the `Article` | On the `WebPage` and the `Article` |
+| `mainEntityOfPage` of an `Article` | The URL as text | A link to the `WebPage`: `{ "@id": "<page URL>" }` |
+
+## From v1 to v2
+
+Version 2 keeps the site values in the integration, and each page gives only its own values.
+
+<Steps>
+  <Step title="Move the site values">
+    Remove the site values from `<Head>` in the layout:
+
+    ```diff Layout.astro
+    - <Head title="About us" titleTemplate="%s | Acme Studio" description="We design websites for small companies." />
+    ```
+
+    Add them to the integration:
+
+    ```typescript astro.config.ts
+    metadata({
+      titleTemplate: "%s | Acme Studio",
+      description: "We design websites for small companies.",
+    })
+    ```
+
+    Give the page values as props to the layout, in place of `Metadata.set()` and `Metadata.resolve()`.
+  </Step>
+
+  <Step title="Replace Head with Metadata">
+    ```diff Layout.astro
+    - import { Head } from "@mannisto/astro-metadata"
+    + import { Metadata } from "@mannisto/astro-metadata/components"
+
+    - <Head title="About us" robots={{ index: false }} twitter={false} />
+    + <head>
+    +   <Metadata title="About us" index={false} />
+    + </head>
+
+    - <LanguageAlternates alternates={links} />
+    + <LanguageAlternates hreflang={links} />
+    ```
+
+    `<Metadata>` writes only the tags, not the `<head>` element. It writes only the tags that have a value, and has no prop such as `twitter={false}` that turns off a group of tags.
+
+    <Note>
+      Version 2 has no `Keywords` component, because search engines do not use the tag.
+    </Note>
+  </Step>
+
+  <Step title="Generate the favicons">
+    Remove the `favicon` prop from `<Head>`:
+
+    ```diff Layout.astro
+    - <Head favicon={{ icons: [{ path: "/favicon.ico" }] }} />
+    ```
+
+    Give the source image to the integration:
+
+    ```typescript astro.config.ts
+    metadata({
+      favicon: {
+        source: "./src/assets/logo.svg",
+      },
+    })
+    ```
+  </Step>
+</Steps>

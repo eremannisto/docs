@@ -1,0 +1,367 @@
+---
+title: "Translations"
+description: "Translations show the text of a page in the language of the visitor. Each language keeps its text in its own file, and each page gets the text of its language."
+---
+
+## Translation files
+
+<Steps>
+  <Step title="Add a file for each language">
+    Put one JSON file for each locale code in `src/translations`. Use the same keys in each file:
+
+    <CodeGroup>
+    ```json en.json
+    {
+      "nav.home": "Home",
+      "nav.about": "About",
+      "nav.blog": "Blog"
+    }
+    ```
+
+    ```json fi.json
+    {
+      "nav.home": "Etusivu",
+      "nav.about": "Meistä",
+      "nav.blog": "Blogi"
+    }
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Show the text">
+    ```astro Header.astro
+    ---
+    import { Locale } from "@mannisto/astro-i18n/runtime"
+
+    const { code, t } = Locale.use(Astro)
+    ---
+
+    <nav>
+      <a href={Locale.url(code, "/")}>{t("nav.home")}</a>
+      <a href={Locale.url(code, "/about")}>{t("nav.about")}</a>
+      <a href={Locale.url(code, "/blog")}>{t("nav.blog")}</a>
+    </nav>
+    ```
+  </Step>
+</Steps>
+
+### Use another folder
+
+To keep the files outside `src`, set the [`translations`](/astro-i18n/reference/configuration#translations) option. The path starts at the project root:
+
+<Frame>
+  <Tree>
+    <Tree.Folder name="acme-studio" defaultOpen>
+      <Tree.Folder name="src">
+        <Tree.Folder name="pages" />
+      </Tree.Folder>
+      <Tree.Folder name="translations" defaultOpen>
+        <Tree.File name="en.json" />
+        <Tree.File name="fi.json" />
+      </Tree.Folder>
+      <Tree.File name="astro.config.ts" />
+    </Tree.Folder>
+  </Tree>
+</Frame>
+
+```typescript astro.config.ts
+i18n({
+  translations: "./translations",
+})
+```
+
+### Fix the errors
+
+The build checks the translation files:
+
+| Problem | Result |
+|---|---|
+| A language has no file, or the file has JSON that is not valid | The build stops |
+| A value is not a string, for example a nested object | The build stops, and names the file and the key |
+| A file does not have a key of the default language | The build shows a warning, and `t()` shows the key name |
+| The site has no `src/translations` folder | `t()` throws an error, and the page does not render |
+| The folder in the `translations` option does not exist | The build stops |
+
+## Placeholders
+
+A placeholder is a name in double braces, for example `{{name}}`. `t()` puts a value in its place.
+
+Add the placeholder to the text in each language:
+
+<CodeGroup>
+```json en.json
+{
+  "post.author": "Written by {{name}}"
+}
+```
+
+```json fi.json
+{
+  "post.author": "Kirjoittanut {{name}}"
+}
+```
+</CodeGroup>
+
+<Warning>
+  `t()` does not escape the values. Do not show a value from a visitor with `set:html`, because it can add HTML to your page.
+</Warning>
+
+Then give [`t()`](/astro-i18n/reference/locale#t) a value for each placeholder:
+
+```astro src/pages/[locale]/blog/[id].astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { post } = Astro.props
+const { t } = Locale.use(Astro)
+---
+
+<p>{t("post.author", { name: post.data.author })}</p> <!-- Written by Anna -->
+```
+
+<Note>
+  A placeholder without a value stays in the text, for example `Written by {{name}}`, and `t()` logs an error. With strict keys, TypeScript also shows the missing value. See [Typed values](#typed-values).
+</Note>
+
+## Plural forms
+
+Plural forms give the correct word for each number, for example 1 post and 12 posts.
+
+Give the key one form for each case, with `.one` and `.other` at the end of the key:
+
+<CodeGroup>
+```json en.json
+{
+  "blog.posts.one": "{{count}} post",
+  "blog.posts.other": "{{count}} posts"
+}
+```
+
+```json fi.json
+{
+  "blog.posts.one": "{{count}} kirjoitus",
+  "blog.posts.other": "{{count}} kirjoitusta"
+}
+```
+</CodeGroup>
+
+Then give `t()` the key without the end, and the number as `count`:
+
+```astro src/pages/[locale]/blog/index.astro
+---
+import { getCollection } from "astro:content"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const posts = await getCollection("blog")
+const { t } = Locale.use(Astro)
+---
+
+<p>{t("blog.posts", { count: posts.length })}</p> <!-- 12 posts -->
+```
+
+`t()` selects the form from `count`, and `{{count}}` shows the number.
+
+### Fix the warnings
+
+English and Finnish use only `one` and `other`. Other languages can also use `zero`, `two`, `few` and `many`, as in `Intl.PluralRules`. The build checks the forms:
+
+| Problem | Result |
+|---|---|
+| Another language file has no `other` form | The build shows a warning, and `t()` shows the key name |
+| A file has no form that its language uses | The build shows a warning, and `t()` uses the `other` form |
+| `count` is not a number | `t()` shows the key name, and logs an error |
+
+## TypeScript
+
+With TypeScript, a wrong translation key or locale code is a type error before the site goes live.
+
+`t()` accepts only the keys of the default language file. A plural key also works without `.one` or `.other`, for example `blog.posts`:
+
+```astro Header.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code, t } = Locale.use(Astro)
+---
+
+<a href={Locale.url(code, "/about")}>{t("nav.about")}</a> <!-- About -->
+<a href={Locale.url(code, "/about")}>{t("nav.abuot")}</a> <!-- Type error: not a key of en.json -->
+```
+
+In the same way, the type `LocaleCode` accepts only your codes, for example `"en" | "fi"`.
+
+<Note>
+  `astro build` does not check types. Run `astro check` to find the errors.
+</Note>
+
+### Typed values
+
+With [`strict`](/astro-i18n/reference/configuration#translations) keys (the default), `t()` needs a value for each `{{name}}` placeholder of the key. A value with another name is a type error:
+
+```astro Author.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { t } = Locale.use(Astro)
+---
+
+<p>{t("post.author", { name: "Anna" })}</p> <!-- Written by Anna -->
+<p>{t("post.author", { author: "Anna" })}</p> <!-- Type error: the key needs name -->
+```
+
+| Key | Values |
+|---|---|
+| A key without placeholders | No values |
+| A key with placeholders | Each placeholder, as a string or a number |
+| A plural group, for example `blog.posts` | `count` as a number, and the placeholders of all forms |
+
+### Use a variable
+
+A key in an object or an array is a plain `string`, and `t()` does not accept it. Give the keys the type `TranslationKey`:
+
+```astro Header.astro
+---
+import type { TranslationKey } from "@mannisto/astro-i18n"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code, t } = Locale.use(Astro)
+
+const links: {
+  path: string
+  label: TranslationKey
+}[] = [
+  {
+    path: "/",
+    label: "nav.home",
+  },
+  {
+    path: "/about",
+    label: "nav.about",
+  },
+  {
+    path: "/blog",
+    label: "nav.blog",
+  },
+]
+---
+
+<nav>
+  {links.map((link) => <a href={Locale.url(code, link.path)}>{t(link.label)}</a>)}
+</nav>
+```
+
+### Check a locale code
+
+A code from a URL parameter or a form is a plain `string`. After [`Locale.has()`](/astro-i18n/reference/locale#locale-has) returns `true`, TypeScript treats the code as a `LocaleCode`:
+
+```typescript language.ts
+import type { LocaleCode } from "@mannisto/astro-i18n"
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+export function toLocaleCode(value: string): LocaleCode {
+  return Locale.has(value) ? value : Locale.defaultLocale
+}
+```
+
+### Run astro sync
+
+The types come from the configuration and from the default language file. After you add a key, update them:
+
+<CodeGroup>
+```bash npm icon="/images/icons/npm.svg"
+npx astro sync
+```
+
+```bash pnpm icon="/images/icons/pnpm.svg"
+pnpm astro sync
+```
+
+```bash yarn icon="/images/icons/yarn.svg"
+yarn astro sync
+```
+
+```bash bun icon="/images/icons/bun.svg"
+bunx astro sync
+```
+</CodeGroup>
+
+<Note>
+  In `astro dev`, a change to a translation file updates the text, but not the types. Run `astro sync` or restart `astro dev`.
+</Note>
+
+### Allow any string
+
+By default, `t()` accepts only the known keys and their values. To accept any string as a key, for example a key from a CMS, set `strict` to `false`. Then `t()` also accepts any values:
+
+```typescript astro.config.ts
+i18n({
+  translations: {
+    strict: false,
+  },
+})
+```
+
+## React and Vue
+
+`t()` does not run in the browser. A React or Vue component gets its text from the Astro file as props:
+
+```astro Footer.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+import Newsletter from "./Newsletter.tsx" // Or Newsletter.vue
+
+const { t } = Locale.use(Astro)
+---
+
+<footer>
+  <Newsletter
+    label={t("newsletter.label")}
+    submit={t("newsletter.submit")}
+    client:visible
+  />
+</footer>
+```
+
+### Read the props
+
+The component shows the props as normal text:
+
+<CodeGroup>
+```tsx Newsletter.tsx
+type Props = {
+  label: string
+  submit: string
+}
+
+export default function Newsletter({ label, submit }: Props) {
+  return (
+    <form>
+      <label>
+        {label}
+        <input type="email" name="email" />
+      </label>
+      <button type="submit">{submit}</button>
+    </form>
+  )
+}
+```
+
+```vue Newsletter.vue
+<script setup lang="ts">
+defineProps<{
+  label: string
+  submit: string
+}>()
+</script>
+
+<template>
+  <form>
+    <label>
+      {{ label }}
+      <input type="email" name="email" />
+    </label>
+    <button type="submit">{{ submit }}</button>
+  </form>
+</template>
+```
+</CodeGroup>

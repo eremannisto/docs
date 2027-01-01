@@ -1,32 +1,62 @@
 ---
 title: "Site"
-description: "The Site namespace: the values that you set in the integration."
+description: "The site functions give the site values from your configuration to your own code, for example an endpoint. This page lists each function."
 ---
 
-`Site` returns the values that you set in the integration, for example for a footer, a feed or your own manifest:
+import { Option } from "/snippets/option.jsx"
 
-```typescript
+```typescript Import
 import { Site } from "@mannisto/astro-metadata/runtime"
 
-Site.description({ locale: "fi" })
+Site.name() // "Acme Studio"
 ```
 
-| Method | Returns |
-|---|---|
-| `Site.name()` | `siteName` |
-| `Site.template()` | `titleTemplate` |
-| `Site.description()` | `description` |
-| `Site.image()` | `image`, with an absolute URL |
-| `Site.twitter()` | `twitter`, with the default card |
-| `Site.themeColor()` | `themeColor` |
-| `Site.icons()` | The generated favicons, for the `icons` of a web app manifest |
+Each method returns `undefined` for an option that is not set, except `Site.icons()`.
 
-`Site.name()`, `Site.template()`, `Site.description()` and `Site.image()` take `{ locale }`. A translated text returns the text of `locale`, or the first text without `locale`. An option that is not set returns `undefined`.
+<Note>
+  A method without `locale` returns the first [translation](/astro-metadata/languages#translated-values) of a value.
+</Note>
 
-## Types
+## Methods
 
-Import the types from `@mannisto/astro-metadata/runtime`:
+<Option name="Site.name()" type="(options?: { locale?: string }) => string | undefined">
 
-```typescript
-import type { MetadataImage } from "@mannisto/astro-metadata/runtime"
-```
+The `siteName` of the locale.
+
+</Option>
+
+<Option name="Site.template()" type="(options?: { locale?: string }) => string | undefined">
+
+The `titleTemplate` of the locale.
+
+</Option>
+
+<Option name="Site.description()" type="(options?: { locale?: string }) => string | undefined">
+
+The `description` of the locale.
+
+</Option>
+
+<Option name="Site.image()" type="(options?: { locale?: string }) => MetadataImage | undefined">
+
+The `image` of the locale: an absolute URL, the `alt` of the locale, and the `width`, `height` and `type` of the config.
+
+</Option>
+
+<Option name="Site.twitter()" type={'() => { site?: string, card: "summary" | "summary_large_image" } | undefined'}>
+
+The `twitter` values. The `card` is `"summary_large_image"` when the config has no card.
+
+</Option>
+
+<Option name="Site.themeColor()" type="() => ThemeColor | undefined">
+
+The `themeColor`.
+
+</Option>
+
+<Option name="Site.icons()" type="() => ManifestIcon[]">
+
+The generated favicons, for the `icons` field of your own [web app manifest](/astro-metadata/favicons#write-your-own-file). The list is empty without the `favicon` option.
+
+</Option>

@@ -1,0 +1,226 @@
+---
+title: "Migration"
+description: "A migration updates your site to a new major version of astro-i18n. This page shows each breaking change, with the old code, the new code and the steps to update."
+icon: "/images/icons/circle-arrow-up-02.svg"
+---
+
+## From v3 to v4
+
+These steps update a site to version 4.0.0. The [changelog](https://github.com/eremannisto/astro-i18n/blob/main/CHANGELOG.md) has the full list of changes.
+
+<Steps>
+  <Step title="Update the package">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install @mannisto/astro-i18n@latest
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add @mannisto/astro-i18n@latest
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add @mannisto/astro-i18n@latest
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add @mannisto/astro-i18n@latest
+    ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Rename hreflang to lang">
+    ```diff astro.config.ts
+    locales: [
+      {
+        code: "en",
+    -   hreflang: "en-GB",
+    +   lang: "en-GB",
+      },
+    ],
+    ```
+
+    ```diff Layout.astro
+    - const { hreflang } = Locale.use(Astro)
+    + const { lang } = Locale.use(Astro)
+
+    - <html lang={hreflang}>
+    + <html lang={lang}>
+    ```
+
+    `Locale.hreflang()` and `<LocaleHreflang>` keep their names.
+  </Step>
+
+  <Step title="Import Sitemap from the sitemap entry">
+    ```diff astro.config.ts
+    - import i18n, { Sitemap } from "@mannisto/astro-i18n"
+    + import i18n from "@mannisto/astro-i18n"
+    + import { Sitemap } from "@mannisto/astro-i18n/sitemap"
+    ```
+
+    Keep `serialize: Sitemap.serialize` in `sitemap()`. The `SitemapItem` type also moved to `@mannisto/astro-i18n/sitemap`.
+  </Step>
+
+  <Step title="Use Locale.all for all locales">
+    ```diff Header.astro
+    - Locale.get().map((locale) => {
+    + Locale.all.map((locale) => {
+    ```
+
+    `Locale.get()` now needs a code, for example `Locale.get("fi")`.
+  </Step>
+
+  <Step title="Remove LocaleCookie">
+    ```diff Layout.astro
+    - import { LocaleCookie } from "@mannisto/astro-i18n/components"
+
+    - <LocaleCookie locale={code} />
+    ```
+
+    The integration now adds the cookie script. See [Cookie](/astro-i18n/redirects#cookie).
+  </Step>
+
+  <Step title="Remove LocaleRedirect">
+    ```diff src/pages/404.astro
+    - import { LocaleRedirect } from "@mannisto/astro-i18n/components"
+
+    - <LocaleRedirect />
+    ```
+
+    The build now adds the redirect script to the [404 page](/astro-i18n/redirects#404-page). Keep the `<head>` element in the page.
+  </Step>
+
+  <Step title="Move the cookie options">
+    ```diff astro.config.ts
+    i18n({
+    - cookieName: "language",
+    + cookie: {
+    +   name: "language",
+    +   maxAge: 2592000,
+    + },
+    })
+    ```
+
+    The `age` prop of `<LocaleCookie>` is now `cookie.maxAge`. The build stops when the configuration has `cookieName`.
+  </Step>
+
+  <Step title="Check the code before Locale.switch()">
+    ```diff Header.astro
+    - if (code) Locale.switch(code)
+    + if (code && Locale.has(code)) Locale.switch(code)
+    ```
+
+    `Locale.switch()` and `Locale.url()` now throw an error for an unknown code.
+  </Step>
+
+  <Step title="Check the types">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npx astro check
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm astro check
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn astro check
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bunx astro check
+    ```
+    </CodeGroup>
+
+    Strict keys are now on by default, so an unknown translation key gives a type error. Strict keys also check the [values](/astro-i18n/translations#typed-values) of `t()`: each placeholder needs a value, and a plural group needs `count` as a number. Fix the type errors, or set `translations: { strict: false }`.
+  </Step>
+</Steps>
+
+### Other changes
+
+| Change | Version 3 | Version 4 |
+|---|---|---|
+| `translations` | No default | The `translations` folder in `srcDir`, usually `src/translations`. You can remove the option if you use this folder. |
+| `strictTypes` | An option | Removed. Use `translations: { strict: false }`. The build stops when the configuration has `strictTypes`. |
+| `LocaleCode` | `string` with `strictTypes: false` | Always a union of the codes, for example `"en" \| "fi"` |
+| A locale code that is not a valid language tag | A warning | The build stops. Add a valid `lang`. |
+| `Locale.url()` with an unknown code | A path | An error |
+| `Locale.switch()` with an unknown code | An error in the console, and no redirect | An error |
+| `Locale.switch()` without a path | The current path | The current path with its query and hash |
+| The cookie | `<LocaleCookie>` set it on each page that had the component | The integration sets it only when `prefixDefaultLocale` is on and `detection` has `"cookie"`. On HTTPS, the cookie is `Secure`. |
+| A static site without a 404 page, when `prefixDefaultLocale` is on | No 404 page | A minimal 404 page with the redirect script |
+| `astro dev` on a static site, when `prefixDefaultLocale` is on | A script on the page does the redirects | The server does the redirects |
+| A redirect of a request other than `GET` and `HEAD`, on a server site | `302` | `307` |
+| `404.astro` with an adapter | Prerendered, unless the page has `prerender = false` | Always renders on demand, in the language of the URL |
+| `<LocaleHreflang>` | `url` and `site` are necessary. Links on all pages | `url` and `site` are optional. No links on the 404 page and on pages outside `[locale]`. Without the Astro `site` option, the build stops. |
+| `Locale.hreflang()` | `site` is necessary. Links on all pages | `site` is optional, and the default is the Astro `site` option. No links on the 404 page and on pages outside `[locale]`. |
+| A server island, or an Action that a script calls | The default locale | The locale of the page, from the `Referer` header |
+| A page with a dot in its URL, for example `/blog/v4.0` | No trailing slash from `Locale.url()` | Follows `trailingSlash` |
+| `/fi/blog/v4.0` with `trailingSlash: "always"` on a server | A `404` | A `301` redirect to `/fi/blog/v4.0/`, or a `308` for other methods than `GET` |
+| The hreflang links of a prerendered page in `astro dev` | The form of the request | The form of the build output |
+| The entry points `@mannisto/astro-i18n/middleware`, `/routes/detect` and `/routes/fallback` | Public | Internal, in `@mannisto/astro-i18n/internal/*`. Do not import them. |
+
+## From v2 to v3
+
+<Steps>
+  <Step title="Update the packages">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install astro@latest @mannisto/astro-i18n@latest
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add astro@latest @mannisto/astro-i18n@latest
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add astro@latest @mannisto/astro-i18n@latest
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add astro@latest @mannisto/astro-i18n@latest
+    ```
+    </CodeGroup>
+
+    Version 3 needs Astro 6.4.6 or later, or Astro 7.
+  </Step>
+
+  <Step title="Keep the v2 URLs">
+    ```diff astro.config.ts
+    i18n({
+    + prefixDefaultLocale: true,
+    })
+    ```
+
+    <Note>
+      In version 3, the default locale has no prefix by default: `/about` in place of `/en/about`.
+    </Note>
+  </Step>
+
+  <Step title="Remove response() from the 404 page">
+    ```diff src/pages/404.astro
+    ---
+    - export const prerender = false
+    -
+    import { Locale } from "@mannisto/astro-i18n/runtime"
+
+    - const { code, response } = Locale.use(Astro)
+    - const redirect = response()
+    - if (redirect) return redirect
+    + const { code } = Locale.use(Astro)
+    ---
+    ```
+
+    The middleware does the redirects now.
+  </Step>
+
+  <Step title="Remove the ignore option">
+    ```diff astro.config.ts
+    i18n({
+    - ignore: ["/api"],
+    })
+    ```
+
+    The middleware skips all pages outside the `[locale]` folder now, for example API routes.
+  </Step>
+</Steps>

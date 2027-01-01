@@ -1,0 +1,177 @@
+---
+title: "Page metadata"
+description: "Page metadata sets the title, the description and the image that search results and social cards show. Each page can set its own values."
+---
+
+## Basic tags
+
+The layout of the [quick start](/astro-metadata/quick-start) gives the props of the page to [`<Metadata>`](/astro-metadata/reference/components#metadata):
+
+```astro about.astro
+---
+import Layout from "../layouts/Layout.astro"
+---
+
+<Layout title="About us" description="The story of Acme Studio.">
+  <h1>About us</h1>
+</Layout>
+```
+
+```html Output
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us | Acme Studio</title>
+<meta name="description" content="The story of Acme Studio.">
+<link rel="canonical" href="https://example.com/about">
+<meta property="og:title" content="About us">
+<meta property="og:description" content="The story of Acme Studio.">
+<meta property="og:url" content="https://example.com/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Acme Studio">
+<meta property="og:image" content="https://example.com/og.jpg">
+```
+
+The about page has no `image` prop, so it gets the [`image`](/astro-metadata/reference/configuration#image) of the config.
+
+To show the title without the template, give `titleTemplate={false}`:
+
+```astro index.astro
+<Layout title="Acme Studio: websites for small companies" titleTemplate={false}>
+```
+
+```html Output
+<title>Acme Studio: websites for small companies</title>
+```
+
+## Canonical link
+
+Each page gets a canonical link to its own URL. Google [recommends](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) this link also on the canonical page itself. To give another URL, use the [`canonical`](/astro-metadata/reference/components#canonical) prop.
+
+<Note>
+  The URL follows the `trailingSlash` and `build.format` options of Astro. The examples use `trailingSlash: "never"`, so the about page gets `/about`, not `/about/`.
+</Note>
+
+To remove the canonical link, give `canonical={false}`. This also removes `og:url`, because `og:url` is a canonical URL for social sites. The hreflang links stay.
+
+```astro privacy.astro
+<Layout title="Privacy" canonical={false}>
+```
+
+<Warning>
+  The build check [`canonical-missing`](/astro-metadata/reference/rules#canonical-missing) warns for an indexed page without a canonical link. Add the page to `checks.ignorePages`, or give it `index={false}`.
+</Warning>
+
+## Articles
+
+A blog post gives the values of its content entry, with `type="article"` and the date:
+
+```astro src/pages/blog/[id].astro
+---
+import { getCollection, render } from "astro:content"
+import Layout from "../../layouts/Layout.astro"
+
+export const getStaticPaths = async () => {
+  const posts = await getCollection("blog")
+  return posts.map((post) => {
+    return {
+      params: { id: post.id },
+      props: { post },
+    }
+  })
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  published={post.data.date}
+>
+  <Content />
+</Layout>
+```
+
+```html Output
+<title>Designing for small screens | Acme Studio</title>
+<link rel="canonical" href="https://example.com/blog/designing-for-small-screens">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-03-12T00:00:00.000Z">
+```
+
+`modified` adds `article:modified_time`. The [structured data](/astro-metadata/structured-data#articles) of the page also gets an `Article`.
+
+## Cover image
+
+The cover of the post can replace the site image on the social cards. Give the imported image, and its alt text:
+
+```astro [id].astro
+<Layout
+  title={post.data.title}
+  image={{
+    url: post.data.cover,
+    alt: post.data.coverAlt,
+  }}
+>
+  <Content />
+</Layout>
+```
+
+The width, the height and the type come from the image. `og:image` is the URL of the built file, for example `https://example.com/_astro/cover.CsG7Jb6h.jpg`. Without alt text, give the image only: `image={post.data.cover}`.
+
+<Note>
+  Use a JPEG, PNG or WebP file. Social sites do not show an SVG file.
+</Note>
+
+## Error pages
+
+The 404 and 500 pages get `noindex`. They get no canonical link, no `og:url` and no hreflang links:
+
+```astro src/pages/404.astro
+---
+import Layout from "../layouts/Layout.astro"
+---
+
+<Layout title="Page not found">
+  <h1>Page not found</h1>
+</Layout>
+```
+
+```html Output
+<title>Page not found | Acme Studio</title>
+<meta name="description" content="We design websites for small companies.">
+<meta name="robots" content="noindex">
+```
+
+To show an error page in search results, give it `index={true}`. It still gets no canonical link and no hreflang links.
+
+## Single components
+
+Another tool can already write some of the tags, for example the title. Then use only the [single components](/astro-metadata/reference/components#single-components) that you need:
+
+```astro Layout.astro
+---
+import {
+  Canonical,
+  OpenGraph,
+  Title,
+  type MetadataProps,
+} from "@mannisto/astro-metadata/components"
+
+type Props = MetadataProps
+---
+
+<head>
+  <Title {...Astro.props} />
+  <Canonical {...Astro.props} />
+  <OpenGraph {...Astro.props} />
+</head>
+```
+
+Each single component uses the site values, and takes only the props of its tags.
+
+<Note>
+  Only `<Metadata>` writes the `charset` and `viewport` tags. Add them yourself when you use only the single components.
+</Note>

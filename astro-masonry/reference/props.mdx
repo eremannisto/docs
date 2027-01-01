@@ -1,51 +1,97 @@
 ---
 title: "Props"
-description: "All props of the Masonry component."
+description: "The grid component has options for the columns, the space between items and the order. This page lists each option with its type and default value."
 ---
 
-Import the component from `@mannisto/astro-masonry/components`, and the types from `@mannisto/astro-masonry`:
+import { Option } from "/snippets/option.jsx"
 
-```typescript
+```typescript Import
 import { Masonry } from "@mannisto/astro-masonry/components"
 import type { Breakpoints, MasonryProps } from "@mannisto/astro-masonry"
 ```
 
-<ResponseField name="columns" type="number" default="1">
-  The number of columns. With `autoColumns`, the maximum number of columns. With `autoColumns` and without `columns` or `breakpoints`, the grid renders 12 columns at most.
-</ResponseField>
+## `Masonry`
 
-<ResponseField name="gap" type="number | string" default={'"1rem"'}>
-  The space between the items. A number is in `px`.
-</ResponseField>
+<Option name="columns" type="number" default="1, or 12 with autoColumns">
 
-<ResponseField name="breakpoints" type="Record<number, number>">
-  The number of columns from a screen width, for example `{ 640: 2, 1024: 3 }`. With `autoColumns`, the maximum number of columns from a screen width.
-</ResponseField>
+The number of columns. With `autoColumns`, the maximum number of columns.
 
-<ResponseField name="autoColumns" type="number | string">
-  The minimum width of a column. The grid shows as many columns as fit. A number is in `px`.
-</ResponseField>
+</Option>
 
-<ResponseField name="sequential" type="boolean" default="false">
-  Puts the items in order, from left to right, in place of the shortest column.
-</ResponseField>
+<Option name="breakpoints" type="Breakpoints">
 
-<ResponseField name="aria-label" type="string">
-  The `aria-label` of the grid.
-</ResponseField>
+The number of columns from a minimum window width in px, for example `{ 640: 2, 1024: 3 }`. With `autoColumns`, the maximum.
 
-<ResponseField name="role" type="string">
-  The `role` of the grid.
-</ResponseField>
+</Option>
 
-<ResponseField name="class" type="string">
-  The classes of the grid.
-</ResponseField>
+<Option name="autoColumns" type="number | string">
 
-## Types
+The minimum width of a column. A number is in px, and a string is any CSS length, for example `"18rem"`. The grid shows as many columns as fit in the width of the grid.
 
-The package exports the `MasonryProps` and `Breakpoints` types from `@mannisto/astro-masonry`.
+</Option>
+
+<Option name="gap" type="number | string" default={'"1rem"'}>
+
+The space between the items. A number is in px.
+
+</Option>
+
+<Option name="sequential" type="boolean" default="false">
+
+Puts the items in order from left to right, in place of the shortest column.
+
+</Option>
+
+<Option name="aria-label" type="string">
+
+The `aria-label` of the grid.
+
+</Option>
+
+<Option name="role" type={'HTMLAttributes<"div">["role"]'}>
+
+The ARIA `role` of the grid.
+
+</Option>
+
+<Option name="class" type="string">
+
+The classes of the grid.
+
+</Option>
 
 ## Events
 
-Send a `masonry:refresh` event to the grid to place the items again. See [Add and remove items](/astro-masonry/guides/dynamic-items).
+<Option name="masonry:refresh" type="CustomEvent<{ items?: HTMLElement[] }>">
+
+Places the items again. Send it to the `[data-masonry]` element. With `detail.items`, the items get that order, and the grid removes the other items. Without `detail.items`, the grid removes the items that left the page, and adds the new items in the columns.
+
+</Option>
+
+## Elements
+
+<Option name="[data-masonry]" type="HTMLElement">
+
+The root element of the grid. It gets the `class`, `role` and `aria-label`.
+
+</Option>
+
+<Option name="[data-masonry-column]" type="HTMLElement">
+
+A column. Append a new item to a column, then send `masonry:refresh`.
+
+</Option>
+
+## Types
+
+<Option name="MasonryProps" type="type">
+
+The props of the component.
+
+</Option>
+
+<Option name="Breakpoints" type="Record<number, number>">
+
+The type of `breakpoints`.
+
+</Option>

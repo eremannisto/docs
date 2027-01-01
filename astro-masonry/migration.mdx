@@ -1,0 +1,37 @@
+---
+title: "Migration"
+description: "A migration updates your site to a new major version of astro-masonry. This page shows the breaking changes of each version and the steps to update."
+icon: "/images/icons/circle-arrow-up-02.svg"
+---
+
+## From v1 to v2
+
+These steps update a site to version 2.0.0. The [changelog](https://github.com/eremannisto/astro-masonry/blob/main/CHANGELOG.md) has the full list of changes.
+
+<Steps>
+  <Step title="Check the Astro version">
+    Version 2 needs Astro 5, 6 or 7. Version 1 supported Astro 3 or later.
+  </Step>
+
+  <Step title="Update the package">
+    <CodeGroup>
+    ```bash npm icon="/images/icons/npm.svg"
+    npm install @mannisto/astro-masonry@latest
+    ```
+
+    ```bash pnpm icon="/images/icons/pnpm.svg"
+    pnpm add @mannisto/astro-masonry@latest
+    ```
+
+    ```bash yarn icon="/images/icons/yarn.svg"
+    yarn add @mannisto/astro-masonry@latest
+    ```
+
+    ```bash bun icon="/images/icons/bun.svg"
+    bun add @mannisto/astro-masonry@latest
+    ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+The props, the `masonry:refresh` event and the import paths did not change.

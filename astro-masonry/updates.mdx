@@ -1,0 +1,156 @@
+---
+title: "Updates"
+description: "The grid must place its items again when its width or its content changes. It does this by itself when its width changes, and after an event from your code when the items change."
+---
+
+| Change | Result |
+|---|---|
+| The width of the grid changes | The grid places the items again |
+| A hidden grid becomes visible | The grid places the items again |
+| An image in the first items loads | The first layout waits for the image |
+| You add, remove, sort or resize the items | Send [`masonry:refresh`](/astro-masonry/reference/props#masonry-refresh) |
+
+## New items
+
+Append the new items to a column of the grid. Then send `masonry:refresh`, and the grid puts the items in the correct place. In this example, a "Load more" button adds the next 6 posts:
+
+```astro src/pages/blog/index.astro
+---
+const posts = await getCollection("blog")
+const firstPosts = posts.slice(0, 6)
+const nextPosts = posts.slice(6)
+---
+
+<Masonry columns={3}>
+  {
+    firstPosts.map((post) => {
+      return <PostCard post={post} />
+    })
+  }
+</Masonry>
+
+<template id="next-posts">
+  {
+    nextPosts.map((post) => {
+      return <PostCard post={post} />
+    })
+  }
+</template>
+
+<button id="load-more">Load more</button>
+
+<script>
+  const grid = document.querySelector("[data-masonry]")
+  const column = grid?.querySelector("[data-masonry-column]")
+  const template = document.querySelector<HTMLTemplateElement>("#next-posts")
+  const button = document.querySelector<HTMLButtonElement>("#load-more")
+
+  if (grid && column && template && button) {
+    button.addEventListener("click", () => {
+      const posts = Array.from(template.content.children).slice(0, 6)
+
+      column.append(...posts)
+      grid.dispatchEvent(new CustomEvent("masonry:refresh"))
+      button.hidden = template.content.children.length === 0
+    })
+  }
+</script>
+```
+
+## Filters
+
+A filter removes some items from the page. In this example, a "Posts by Anna" button removes the posts of the other authors. First, give each card its author in a `data-author` attribute:
+
+```astro PostCard.astro
+---
+import type { CollectionEntry } from "astro:content"
+
+interface Props {
+  post: CollectionEntry<"blog">
+}
+
+const { post } = Astro.props
+---
+
+<article data-author={post.data.author}>
+  <h2>{post.data.title}</h2>
+</article>
+```
+
+Then remove the other cards, and send `masonry:refresh`:
+
+```astro index.astro
+<button id="posts-by-anna">Posts by Anna</button>
+
+<script>
+  const grid = document.querySelector("[data-masonry]")
+  const button = document.querySelector("#posts-by-anna")
+
+  if (grid && button) {
+    button.addEventListener("click", () => {
+      grid.querySelectorAll("[data-author]:not([data-author='Anna'])").forEach((post) => {
+        post.remove()
+      })
+
+      grid.dispatchEvent(new CustomEvent("masonry:refresh"))
+    })
+  }
+</script>
+```
+
+The grid then closes the empty spaces.
+
+## Sort order
+
+`masonry:refresh` can give the grid its items in a new order, in `detail.items`. In this example, a "Sort by title" button sorts the posts. First, give each card its title in a `data-title` attribute:
+
+```astro PostCard.astro
+<article data-title={post.data.title}>
+  <h2>{post.data.title}</h2>
+</article>
+```
+
+<Warning>
+  Give all items in `detail.items`. The grid removes each item that is not in the list.
+</Warning>
+
+```astro index.astro
+<button id="sort-by-title">Sort by title</button>
+
+<script>
+  const grid = document.querySelector("[data-masonry]")
+  const button = document.querySelector("#sort-by-title")
+
+  if (grid && button) {
+    button.addEventListener("click", () => {
+      const posts = Array.from(grid.querySelectorAll<HTMLElement>("[data-title]"))
+
+      posts.sort((first, second) => {
+        return (first.dataset.title ?? "").localeCompare(second.dataset.title ?? "")
+      })
+
+      grid.dispatchEvent(
+        new CustomEvent("masonry:refresh", {
+          detail: {
+            items: posts,
+          },
+        })
+      )
+    })
+  }
+</script>
+```
+
+## Web fonts
+
+A web font can load after the first layout and make the text of the items taller. The grid does not see a change of height, so send `masonry:refresh` when the fonts are ready:
+
+```astro index.astro
+<script>
+  const grid = document.querySelector("[data-masonry]")
+
+  document.fonts.ready.then(() => {
+    grid?.dispatchEvent(new CustomEvent("masonry:refresh"))
+  })
+</script>
+```

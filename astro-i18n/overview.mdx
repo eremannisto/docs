@@ -1,55 +1,52 @@
 ---
 title: "Overview"
-description: "Locale routing, locale detection and translations for Astro."
-icon: "house"
+description: "Internationalization makes one site work in many languages. Astro Internationalization (astro-i18n) gives each language its own URLs, translated text and local formats."
+icon: "/images/icons/home-05.svg"
 ---
 
-<img src="/images/astro-i18n/banner.png" alt="The banner of astro-i18n" />
+import { FeatureList } from "/snippets/feature-list.jsx"
 
-`@mannisto/astro-i18n` adds locale routing, language detection and translations to Astro. It works on static, hybrid and server sites.
+<img src="/images/astro-i18n/banner.png" alt="The banner of Astro Internationalization" />
 
-```astro src/pages/[locale]/index.astro
----
-import { Locale } from "@mannisto/astro-i18n/runtime"
+## What it does
 
-const { t, format } = Locale.use(Astro)
----
+You write each page one time, in the `[locale]` folder. The integration makes one URL for each language from it:
 
-<h1>{t("home.title")}</h1>
-<p>{t("items", { count: 3 })}</p>
-<p>{format.date(new Date(), { dateStyle: "long" })}</p>
-```
+| Page | English | Finnish |
+|---|---|---|
+| `[locale]/index.astro` | `/` | `/fi` |
+| `[locale]/about.astro` | `/about` | `/fi/about` |
 
-## Features
+The integration also has these parts:
 
-<Columns cols={3}>
-  <Card title="Locale routing" icon="route" href="/astro-i18n/concepts/routing">
-    `/en/about` and `/fi/about`, or no prefix for the default locale.
-  </Card>
-  <Card title="Language detection" icon="globe" href="/astro-i18n/guides/detect-language">
-    Send each visitor to their language.
-  </Card>
-  <Card title="Translations" icon="languages" href="/astro-i18n/setup/translate-text">
-    One JSON file for each locale, with plural forms.
-  </Card>
-  <Card title="Numbers and dates" icon="calendar" href="/astro-i18n/guides/format-numbers-and-dates">
-    Formats for the language of each locale.
-  </Card>
-  <Card title="Typed keys" icon="braces" href="/astro-i18n/guides/type-translation-keys">
-    Autocomplete and type checks for each key.
-  </Card>
-  <Card title="SEO" icon="search" href="/astro-i18n/concepts/seo-and-redirects">
-    hreflang links and correct sitemap URLs.
-  </Card>
-</Columns>
+<FeatureList
+  items={[
+    { src: "/images/icons/route-01.svg", title: "Routing", href: "/astro-i18n/routing", text: "A language code in the URL, and links in the language of the page." },
+    { src: "/images/icons/languages.svg", title: "Translations", href: "/astro-i18n/translations", text: "One JSON file for each language, with placeholders and plural forms." },
+    { src: "/images/icons/calendar-01.svg", title: "Formatting", href: "/astro-i18n/formatting", text: "Dates and numbers in the format of each language." },
+    { src: "/images/icons/3rd-bracket-square.svg", title: "TypeScript", href: "/astro-i18n/translations#typescript", text: "Type errors for unknown translation keys and locale codes." },
+    { icon: "search", title: "SEO", href: "/astro-i18n/seo", text: "Hreflang links, the canonical URL and a correct sitemap." },
+    { src: "/images/icons/globe-02.svg", title: "Language detection", href: "/astro-i18n/redirects#language-detection", text: "The language of the visitor, from a cookie or from the browser." },
+    { src: "/images/icons/toggle-left.svg", title: "Language switcher", href: "/astro-i18n/language-switcher", text: "The name of each language, and the URL of the current page in it." },
+    { src: "/images/icons/checkmark-badge-02.svg", title: "Build checks", href: "/astro-i18n/translations#fix-the-errors", text: "A build error for a wrong configuration or a broken translation file, and a warning for a missing key." },
+  ]}
+/>
 
-## Next steps
+## Where it works
 
-<Columns cols={2}>
-  <Card title="Installation" icon="download" href="/astro-i18n/installation">
-    Install the package and add the integration.
-  </Card>
-  <Card title="Locale" icon="code" href="/astro-i18n/reference/locale">
-    Read about `Locale.use()`, `Locale.url()` and the other methods.
-  </Card>
-</Columns>
+It works with Astro 6.4.6 or later, and with Astro 7. The URLs are the same on all sites. Only the redirects change:
+
+| Site | Pages | Redirects |
+|---|---|---|
+| No adapter | All pages are HTML files. | A script in the browser does them. |
+| An adapter | Each page is an HTML file, or renders on demand with `prerender = false`. | The server does them. |
+
+See [Hosting](/astro-i18n/hosting).
+
+<Warning>
+  Do not use the built-in i18n of Astro with this integration. Remove the `i18n` key from the Astro configuration.
+</Warning>
+
+<Card title="Quick start" icon="/images/icons/rocket-01.svg" href="/astro-i18n/quick-start">
+  Five steps from the install to a site with English and Finnish pages.
+</Card>

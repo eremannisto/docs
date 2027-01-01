@@ -1,0 +1,166 @@
+---
+title: "Favicons and manifest"
+description: "Favicons are the site icons in browser tabs and on phone home screens. The package makes all the sizes and the app manifest from one image."
+---
+
+## Icon files
+
+<Warning>
+  The favicons need `sharp`. Without it, Astro stops with an error. Install `sharp` when you install Astro without its optional dependencies.
+</Warning>
+
+```typescript astro.config.ts
+metadata({
+  favicon: {
+    source: "./src/assets/logo.svg",
+  },
+})
+```
+
+Use an SVG file, or a square PNG, WebP or JPEG file of 512 px or more. The integration generates these files:
+
+| File | Use |
+|---|---|
+| `/favicon.ico` | 16 and 32 px, for old browsers |
+| `/favicon.svg` | Modern browsers, only for an SVG source |
+| `/apple-touch-icon.png` | 180 px, for the iOS home screen |
+| `/favicon-192.png`, `/favicon-512.png` | The web app manifest |
+
+Each page gets the links to these files:
+
+```html Output
+<link rel="icon" type="image/x-icon" href="/favicon.ico?v=3f2a1c9e" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3f2a1c9e">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3f2a1c9e" sizes="180x180">
+```
+
+The `v` value changes when the source image changes, so browsers load the new icons. A file in `public/` with the same path replaces the generated file, and the integration shows a warning.
+
+### Choose other files
+
+Give the files in [`files`](/astro-metadata/reference/configuration#favicon). This list replaces the default files, so give all the files that you need. For example, add a 96 px PNG file to the default files:
+
+```typescript astro.config.ts
+metadata({
+  favicon: {
+    source: "./src/assets/logo.svg",
+    files: [
+      {
+        path: "/favicon.ico",
+        sizes: [16, 32],
+      },
+      {
+        path: "/favicon.svg",
+      },
+      {
+        path: "/apple-touch-icon.png",
+        size: 180,
+      },
+      {
+        path: "/favicon-96.png",
+        size: 96,
+      },
+      {
+        path: "/favicon-192.png",
+        size: 192,
+      },
+      {
+        path: "/favicon-512.png",
+        size: 512,
+      },
+    ],
+  },
+})
+```
+
+The extension gives the format. The name and the size give the tag:
+
+| File | Tag |
+|---|---|
+| `.ico`, `.svg` | An icon link |
+| `apple-touch-icon.png` | The Apple link |
+| Other PNG files under 192 px | An icon link |
+| Other PNG files of 192 px or more | An icon in the manifest |
+
+## App manifest
+
+A web app manifest gives the name, the colors and the icons of the site to a phone. The phone uses them when a visitor adds the site to the home screen:
+
+```typescript astro.config.ts
+metadata({
+  manifest: {
+    name: "Acme Studio",
+    shortName: "Acme",
+    backgroundColor: "#ffffff",
+  },
+})
+```
+
+```json Output
+{
+  "id": "/",
+  "name": "Acme Studio",
+  "short_name": "Acme",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon-192.png?v=3f2a1c9e",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512.png?v=3f2a1c9e",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+```
+
+The integration serves this file at `/manifest.webmanifest`, and each page links to it. The icons are the favicons of 192 px or more. The `id` is the start URL.
+
+### Add other fields
+
+[`extra`](/astro-metadata/reference/configuration#manifest) adds other fields to the file, for example `shortcuts`:
+
+```typescript astro.config.ts
+metadata({
+  manifest: {
+    name: "Acme Studio",
+    extra: {
+      shortcuts: [
+        {
+          name: "Blog",
+          url: "/blog",
+        },
+      ],
+    },
+  },
+})
+```
+
+### Write your own file
+
+Give the path of your own manifest in `manifest`. The integration then links to this path, and does not generate a manifest:
+
+```typescript astro.config.ts
+metadata({
+  manifest: "/site.webmanifest",
+})
+```
+
+```typescript src/pages/site.webmanifest.ts
+import { Site } from "@mannisto/astro-metadata/runtime"
+
+export const GET = () => {
+  return Response.json({
+    name: Site.name(),
+    icons: Site.icons(),
+  })
+}
+```
+
+[`Site.icons()`](/astro-metadata/reference/site#site-icons) returns the generated favicons for the `icons` field.

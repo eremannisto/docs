@@ -1,0 +1,167 @@
+---
+title: "Routing"
+description: "Routing gives each language version of a page its own URL. The package makes one URL for each language from one page file in the locale folder."
+---
+
+## URLs
+
+<Frame>
+  <Tree>
+    <Tree.Folder name="src/pages" defaultOpen>
+      <Tree.Folder name="[locale]" defaultOpen>
+        <Tree.File name="index.astro" />
+        <Tree.File name="about.astro" />
+      </Tree.Folder>
+    </Tree.Folder>
+  </Tree>
+</Frame>
+
+A page that becomes an HTML file needs `getStaticPaths()`, with one entry for each language. [`Locale.supported`](/astro-i18n/reference/locale#locale-supported) has all locale codes:
+
+```astro about.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+export const getStaticPaths = () => {
+  return Locale.supported.map((locale) => {
+    return {
+      params: { locale },
+    }
+  })
+}
+---
+
+<h1>About us</h1> <!-- /about, /fi/about -->
+```
+
+<Note>
+  A page that renders on demand does not need `getStaticPaths()`. See [Hosting](/astro-i18n/hosting).
+</Note>
+
+### Add a code to all URLs
+
+By default, the URLs of the default language have no language code, for example `/about`. To give all languages a code, set [`prefixDefaultLocale`](/astro-i18n/reference/configuration#prefixdefaultlocale) to `true`:
+
+```typescript astro.config.ts
+i18n({
+  locales: [
+    {
+      code: "en",
+    },
+    {
+      code: "fi",
+    },
+  ],
+  defaultLocale: "en",
+  prefixDefaultLocale: true,
+})
+```
+
+This is what each URL shows:
+
+| URL | Off (`false`, the default) | On (`true`) |
+|---|---|---|
+| `/` | The English home page | A redirect to the home page of the detected language, or of English. See [Redirects](/astro-i18n/redirects) |
+| `/about` | The English page | A redirect to `/en/about`, or to the page in the detected language, for example `/fi/about` |
+| `/en/about` | The 404 page | The English page |
+| `/fi/about` | The Finnish page | The Finnish page |
+
+## Links
+
+A plain link such as `href="/about"` has no language code. [`Locale.url()`](/astro-i18n/reference/locale#locale-url) adds the code of the page language:
+
+```astro Header.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+
+const { code } = Locale.use(Astro)
+---
+
+<a href={Locale.url(code, "/about")}>About</a> <!-- /about, /fi/about -->
+```
+
+`Locale.url()` also adds the Astro `base`, and the slash at the end from the Astro `trailingSlash` option.
+
+<Note>
+  Do not make links from `Astro.url`. When `prefixDefaultLocale` is off, a static build renders the English pages at `/en`, so `Astro.url` has `/en` in it.
+</Note>
+
+### Link to another language
+
+Give `Locale.url()` a fixed code to link to a page in one language:
+
+```astro Header.astro
+<a href={Locale.url("fi", "/about")}>Suomeksi</a> <!-- /fi/about -->
+```
+
+For links to the current page in all languages, see [Language switcher](/astro-i18n/language-switcher).
+
+### Pages with a dot
+
+A page with a dot, for example `/blog/v4.0`, follows `trailingSlash`. A file endpoint, for example `rss.xml.ts`, never gets the slash at the end.
+
+Astro does not redirect a path with a dot to the path with the slash. With `trailingSlash: "always"` on a server, the middleware does it:
+
+| Request | Result |
+|---|---|
+| `GET /fi/blog/v4.0` | A `301` redirect to `/fi/blog/v4.0/` |
+| `POST /fi/blog/v4.0` | A `308` redirect to `/fi/blog/v4.0/` |
+| `GET /fi/ere.pdf`, from the file endpoint `ere.pdf.ts` | The file, with no redirect |
+
+## Shared pages
+
+A page outside the `[locale]` folder has one URL for all languages, for example `/privacy`:
+
+<Frame>
+  <Tree>
+    <Tree.Folder name="src/pages" defaultOpen>
+      <Tree.Folder name="[locale]">
+        <Tree.File name="about.astro" />
+      </Tree.Folder>
+      <Tree.File name="privacy.astro" />
+    </Tree.Folder>
+  </Tree>
+</Frame>
+
+<Note>
+  On a shared page, [`Locale.use()`](/astro-i18n/reference/locale) gives the default language, and the page gets no hreflang links.
+</Note>
+
+### Add your own root page
+
+When `prefixDefaultLocale` is on, the URL `/` sends the visitor to a language.
+
+<Warning>
+  Do not add this page when `prefixDefaultLocale` is off. Then `/` is already the English home page, and Astro stops with an error.
+</Warning>
+
+To show your own page at `/`, for example a language menu, add `index.astro` outside `[locale]`:
+
+<Frame>
+  <Tree>
+    <Tree.Folder name="src/pages" defaultOpen>
+      <Tree.Folder name="[locale]">
+        <Tree.File name="index.astro" />
+      </Tree.Folder>
+      <Tree.File name="index.astro" />
+    </Tree.Folder>
+  </Tree>
+</Frame>
+
+## Middleware
+
+Your own `src/middleware.ts` runs after the middleware of the integration. It needs no change:
+
+```typescript src/middleware.ts
+import { defineMiddleware } from "astro:middleware"
+
+export const onRequest = defineMiddleware(async (context, next) => {
+  const response = await next()
+  response.headers.set("X-Frame-Options", "DENY")
+  return response
+})
+```
+
+<Note>
+  A header from middleware gets only to pages that render on demand. For static pages, set the headers on your host.
+</Note>

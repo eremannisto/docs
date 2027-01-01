@@ -1,0 +1,107 @@
+---
+title: "Redirects"
+description: "A redirect sends a visitor from a URL without a language to the correct language version. The language comes from an earlier choice of the visitor or from the browser."
+---
+
+When the detected language is Finnish:
+
+| URL | Server site | Static site |
+|---|---|---|
+| `/about` | A `302` redirect to `/fi/about` | The 404 page, then a script opens `/fi/about` |
+| `/fi/about` | The Finnish page | The Finnish page |
+
+The redirect is temporary (`302`), because the target depends on the visitor. Search engines find the other languages through the [hreflang links](/astro-i18n/seo#hreflang). On a server site, a request other than `GET` and `HEAD` gets a `307` redirect, so the browser keeps the method and the form data.
+
+With `trailingSlash: "always"` on a server, a page with a dot also gets a permanent redirect to the path with the slash: a `301` for `GET`, and a `308` for other methods. See [Pages with a dot](/astro-i18n/routing#pages-with-a-dot).
+
+<Note>
+  In `astro dev`, a static site also does the redirects on the server, the same as a server site.
+</Note>
+
+## Language detection
+
+The [`detection`](/astro-i18n/reference/configuration#detection) option sets the methods that select the language, and their order:
+
+```typescript astro.config.ts
+i18n({
+  locales: [
+    {
+      code: "en",
+    },
+    {
+      code: "fi",
+    },
+  ],
+  prefixDefaultLocale: true,
+  detection: ["cookie", "header"],
+})
+```
+
+| Method | Source of the language |
+|---|---|
+| `"cookie"` (the default) | The language that the visitor used last time. See [Cookie](#cookie). |
+| `"header"` | The languages of the browser. |
+
+The first method that finds a language wins. When no method finds a language, the visitor gets the default language.
+
+### Match the browser language
+
+A browser often sends a language with a region, for example `fi-FI`. The integration also accepts a near match:
+
+| Browser language | Locale | Match |
+|---|---|---|
+| `fi` | `fi` | The same language |
+| `fi-FI` | `fi` | The locale has no region |
+| `en-US` | `en`, with `lang: "en-GB"` | The same language, another region |
+
+On a server site, the integration reads the `Accept-Language` header. On a static site, a script reads the languages of the browser.
+
+## Cookie
+
+Each page with a language code stores that code in a cookie. A script from the integration does this, so your layout needs no code for it.
+
+The integration adds the script only when the cookie has an effect: `prefixDefaultLocale` is on, and `detection` has `"cookie"`. [`Locale.switch()`](/astro-i18n/reference/locale#locale-switch) also stores the language in the cookie. On HTTPS, the cookie is `Secure`.
+
+### Change the cookie
+
+The cookie has the name `locale` and a lifetime of 1 year. To change them, set the [`cookie`](/astro-i18n/reference/configuration#cookie) option:
+
+```typescript astro.config.ts
+i18n({
+  cookie: {
+    name: "language",
+    maxAge: 60 * 60 * 24 * 30,
+  },
+})
+```
+
+## 404 page
+
+On a static site, the 404 page does the redirects. The build adds the redirect script to the `<head>` of `404.html`.
+
+<Warning>
+  Give your 404 page a `<head>` element. Without it, the build cannot add the script: the build shows a warning, and the redirects do not work.
+</Warning>
+
+```astro src/pages/404.astro
+<html>
+  <head>
+    <title>Page not found</title>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+  </body>
+</html>
+```
+
+When the page does not exist in the detected language, the visitor stays on the 404 page. When the detected language is Finnish:
+
+| URL | Result |
+|---|---|
+| `/about` | The script opens `/fi/about`, and the page shows. |
+| `/old-page` | The script opens `/fi/old-page`. That page does not exist, so the visitor sees "Page not found". |
+| `/fi/old-page` | The URL has a language code, so there is no redirect. The visitor sees "Page not found". |
+
+<Note>
+  A static site without a 404 page gets a minimal 404 page with the script. On a server site, the server does the redirects, and the build adds no script.
+</Note>

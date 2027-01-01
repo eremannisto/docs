@@ -1,0 +1,176 @@
+---
+title: "Checks"
+description: "Checks find missing or incorrect metadata in your pages. The problems show in the development toolbar and in the build log."
+---
+
+## Build log
+
+After `astro build`, the log lists the problems of each page:
+
+```text Build log
+[WARN] [@mannisto/astro-metadata] /blog/index.html
+  - The title is the same as on /privacy/index.html.
+  - The description is the same as on /privacy/index.html.
+[WARN] [@mannisto/astro-metadata] /privacy/index.html
+  - The title is the same as on /blog/index.html.
+  - The description is the same as on /blog/index.html.
+[WARN] [@mannisto/astro-metadata] 2 pages have metadata problems. Turn off a rule with `checks.ignoreRules`, or the build checks with `checks: { build: false }`.
+```
+
+In this log, the blog page and the privacy page have no `title` and `description` props, so both get the site values. The log shows the errors and the warnings, but not the `info` problems.
+
+### Stop the build
+
+To stop the build when a page has an error, for example in CI, set `build` to `"error"` in [`checks`](/astro-metadata/reference/configuration#checks):
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    build: "error",
+  },
+})
+```
+
+The log shows all problems first. A warning does not stop the build.
+
+### Use only the dev toolbar
+
+To keep the build log clean, turn off the build checks:
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    build: false,
+  },
+})
+```
+
+`checks: false` also turns off the Metadata app.
+
+## Dev toolbar
+
+In dev, the Metadata app of the Astro dev toolbar shows the problems and the tags of the current page. To open it, click the Metadata icon in the dev toolbar of `astro dev`. Click a problem to open the row of its tag.
+
+<Columns cols={3}>
+  <Frame caption="The Overview tab shows no problems.">
+    <img src="/images/astro-metadata/screenshots/01.png" alt="The Overview tab with no problems" />
+  </Frame>
+  <Frame caption="The Overview tab shows the problems of the page.">
+    <img src="/images/astro-metadata/screenshots/02.png" alt="The Overview tab with an error, two warnings and two notes" />
+  </Frame>
+  <Frame caption="The Social section shows the Open Graph tags.">
+    <img src="/images/astro-metadata/screenshots/03.png" alt="The Social section with the Open Graph tags" />
+  </Frame>
+  <Frame caption="The Structured data section shows the JSON-LD.">
+    <img src="/images/astro-metadata/screenshots/04.png" alt="The Structured data section with the JSON-LD of the page" />
+  </Frame>
+  <Frame caption="The Previews tab shows the Google and X previews.">
+    <img src="/images/astro-metadata/screenshots/05.png" alt="The Previews tab with the Google and Twitter (X) previews" />
+  </Frame>
+  <Frame caption="The Raw tab shows the tags of the head.">
+    <img src="/images/astro-metadata/screenshots/06.png" alt="The Raw tab with the tags of the head" />
+  </Frame>
+</Columns>
+
+## Ignored pages
+
+Some pages do not need the checks, for example the privacy page. Give their paths in [`ignorePages`](/astro-metadata/reference/configuration#checks):
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    ignorePages: ["/privacy"],
+  },
+})
+```
+
+`*` matches one part of the path, and `**` matches any number of parts. Give the paths without the `base`.
+
+## Rules
+
+To turn off a [rule](/astro-metadata/reference/rules) that does not fit your site, give its id in `ignoreRules`:
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    ignoreRules: ["description-short"],
+  },
+})
+```
+
+## Custom rules
+
+A custom rule adds a check of your own. This rule checks that each title contains the name of the studio:
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    rules: [
+      {
+        id: "title-brand",
+        level: "warning",
+        field: "title",
+        message: "The title must contain `Acme Studio`.",
+        check(head) {
+          return !head.titles[0]?.includes("Acme Studio")
+        },
+      },
+    ],
+  },
+})
+```
+
+`check` gets the tags of the page in [`head`](/astro-metadata/reference/configuration#headdata), and returns `true` when the page has the problem. The rule runs in the Metadata app and in the build.
+
+<Note>
+  `check` must return `true` or `false`, not a promise. For an `async` function, the rule shows a problem about the promise.
+</Note>
+
+### Show the value
+
+`message` can also be a function. It gets the `head`, so the message can show the value of the tag:
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    rules: [
+      {
+        id: "title-brand",
+        level: "warning",
+        field: "title",
+        message(head) {
+          return `The title \`${head.titles[0]}\` does not contain \`Acme Studio\`.`
+        },
+        check(head) {
+          return !head.titles[0]?.includes("Acme Studio")
+        },
+      },
+    ],
+  },
+})
+```
+
+The Metadata app shows text between backticks as code.
+
+### Skip noindex pages
+
+Some rules are only for the pages in search results. `indexed: true` skips the rule on a `noindex` page:
+
+```typescript astro.config.ts
+metadata({
+  checks: {
+    rules: [
+      {
+        id: "title-brand",
+        level: "warning",
+        field: "title",
+        indexed: true,
+        message: "The title must contain `Acme Studio`.",
+        check(head) {
+          return !head.titles[0]?.includes("Acme Studio")
+        },
+      },
+    ],
+  },
+})
+```

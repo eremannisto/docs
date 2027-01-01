@@ -1,0 +1,56 @@
+---
+title: "Accessibility"
+description: "Accessibility makes the grid work with a keyboard and a screen reader. The keyboard order of the grid is the same as the visual order of the items."
+---
+
+## Keyboard
+
+| Key | Moves to |
+|---|---|
+| `ArrowUp` | The previous item in the same column |
+| `ArrowDown` | The next item in the same column |
+| `ArrowLeft` | The item at the same height in the previous column |
+| `ArrowRight` | The item at the same height in the next column |
+
+<Frame caption="The focus moves to the item that is next to it on the screen.">
+  <img className="block dark:hidden" src="/images/astro-masonry/diagrams/keyboard-focus-light.svg" alt="The focus moves with the arrow keys from item 1 down to 5, right to 2, down to 6, right to 4, up to 3, left to 2 and left to 1." />
+  <img className="hidden dark:block" src="/images/astro-masonry/diagrams/keyboard-focus-dark.svg" alt="The focus moves with the arrow keys from item 1 down to 5, right to 2, down to 6, right to 4, up to 3, left to 2 and left to 1." />
+</Frame>
+
+## Focus target
+
+The grid gives the focus to the item itself, or to the first element in it that can get the focus:
+
+| Item | Gets the focus |
+|---|---|
+| Has a `tabindex` | The item, also with `tabindex="-1"` |
+| Is a link, a button or a field | The item |
+| Has a link, a button, a field or a `tabindex` element in it | The first of these elements |
+| Has no element that can get the focus | Nothing. Add `tabindex="-1"` to the item |
+
+In a post card, the title link gets the focus.
+
+## Keys in an item
+
+Some items need the arrow keys themselves, for example a slider in a card. To keep the arrow keys in the item, call `event.preventDefault()` in the `keydown` listener of the item.
+
+The grid also ignores the arrow keys in a form field or in editable text.
+
+## Screen readers
+
+Give the grid a name in [`aria-label`](/astro-masonry/reference/props#aria-label):
+
+```astro src/pages/blog/index.astro
+<Masonry
+  columns={3}
+  aria-label="Blog posts"
+>
+  {posts.map((post) => <PostCard post={post} />)}
+</Masonry>
+```
+
+The [`role`](/astro-masonry/reference/props#role) prop sets the ARIA role of the grid.
+
+<Note>
+  Screen readers read the items column by column.
+</Note>

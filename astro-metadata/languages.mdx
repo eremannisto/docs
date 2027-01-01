@@ -1,0 +1,123 @@
+---
+title: "Languages"
+description: "A site in many languages needs correct metadata in each language. The site values accept a translation for each language, and the language versions link to each other."
+---
+
+## Translated values
+
+A site value can be an object with a translation for each locale:
+
+```typescript astro.config.ts
+metadata({
+  siteName: "Acme Studio",
+  description: {
+    en: "We design websites for small companies.",
+    fi: "Suunnittelemme verkkosivuja pienille yrityksille.",
+  },
+})
+```
+
+`<Metadata>` uses the translation of the page locale: the [`locale`](/astro-metadata/reference/components#locale) prop, or `Astro.currentLocale`. A tag such as `fi-FI` uses the `fi` translation when there is no `fi-FI` translation. A locale without a translation gets the first translation.
+
+## Hreflang links
+
+With the [`i18n` option of Astro](https://docs.astro.build/en/guides/internationalization/), `<Metadata>` writes the hreflang links itself. The site needs no other code:
+
+```typescript astro.config.ts
+import metadata from "@mannisto/astro-metadata"
+import { defineConfig } from "astro/config"
+
+export default defineConfig({
+  site: "https://example.com",
+  trailingSlash: "never",
+  i18n: {
+    locales: ["en", "fi"],
+    defaultLocale: "en",
+  },
+  integrations: [metadata()],
+})
+```
+
+```html Output
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fi_FI">
+<link rel="alternate" hreflang="en" href="https://example.com/about">
+<link rel="alternate" hreflang="fi" href="https://example.com/fi/about">
+<link rel="alternate" hreflang="x-default" href="https://example.com/about">
+```
+
+<Note>
+  The 404 and 500 pages get no hreflang links. See [Error pages](/astro-metadata/metadata#error-pages).
+</Note>
+
+## i18n libraries
+
+Astro Metadata (`astro-metadata`) does not read other i18n libraries, and it does not need Astro Internationalization (`astro-i18n`). Give the values of the library as props in the layout. For example, with [Astro Internationalization](/astro-i18n/overview) (`astro-i18n`):
+
+```astro Layout.astro
+---
+import { Locale } from "@mannisto/astro-i18n/runtime"
+import { Metadata, type MetadataProps } from "@mannisto/astro-metadata/components"
+
+type Props = MetadataProps
+const { lang, path } = Locale.use(Astro)
+---
+
+<Metadata
+  locale={lang}
+  canonical={path}
+  hreflang={Locale.hreflang(Astro.url)}
+  {...Astro.props}
+/>
+```
+
+`{...Astro.props}` comes last, so a page can still give its own values. Do not also add `<LocaleHreflang>`, because then the page gets each link two times. [SEO](/astro-i18n/seo#with-astro-metadata) in the Astro Internationalization (`astro-i18n`) docs has the details.
+
+## No i18n library
+
+A site without an i18n library can give the [`hreflang`](/astro-metadata/reference/components#hreflang) links on each page:
+
+```astro src/pages/fi/about.astro
+---
+import Layout from "../../layouts/Layout.astro"
+---
+
+<Layout
+  title="Meistä"
+  locale="fi"
+  hreflang={[
+    {
+      hreflang: "en",
+      href: "/about",
+    },
+    {
+      hreflang: "fi",
+      href: "/fi/about",
+    },
+    {
+      hreflang: "x-default",
+      href: "/about",
+    },
+  ]}
+>
+  <h1>Meistä</h1>
+</Layout>
+```
+
+## Manifest
+
+The name, the description and the start URL of the [web app manifest](/astro-metadata/favicons#app-manifest) can also have a translation for each locale:
+
+```typescript astro.config.ts
+metadata({
+  manifest: {
+    name: "Acme Studio",
+    description: {
+      en: "We design websites for small companies.",
+      fi: "Suunnittelemme verkkosivuja pienille yrityksille.",
+    },
+  },
+})
+```
+
+The first locale gets `/manifest.webmanifest`, and each other locale gets its own file, for example `/fi/manifest.webmanifest`. Each page links to the file of its locale. All files have the same `id`, so the browser installs one app.
