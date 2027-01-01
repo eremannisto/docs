@@ -19,6 +19,10 @@ The URLs are the same on both sites. The pages and the redirects are different, 
   A page with `prerender = false` needs an adapter. Without one, the build stops.
 </Note>
 
+<Warning>
+  Astro 6 has a bug with `trailingSlash: "always"`. An on-demand file endpoint, for example `/fi/ere.pdf`, gives a 404 in dev and on a server. Astro 6 serves the file only at `/fi/ere.pdf/`. Use Astro 7 for file endpoints on a server.
+</Warning>
+
 ## Cache
 
 On a server site, each language redirect depends on the visitor. The integration adds two headers to each redirect, so that a cache does not keep it:
