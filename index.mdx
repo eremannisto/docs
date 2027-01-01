@@ -1,27 +1,38 @@
 ---
 title: "Documentation"
-description: "Documentation for the open source packages of Ere Männistö."
+description: "Each open source package of Ere Männistö has its own guides and reference on this site."
 mode: "custom"
 ---
 
-<div className="max-w-5xl mx-auto px-6 py-16">
+import { FeatureList } from "/snippets/feature-list.jsx"
+
+<div className="max-w-3xl mx-auto px-6 py-16">
   <h1 className="text-4xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Packages</h1>
 
   <p className="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">Free and open source packages, with the MIT license. Each package is on npm with the <code>@mannisto</code> scope. Select a package to read its documentation.</p>
 
-  <h2 className="mt-16 text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Astro</h2>
-
-  <div className="mt-6">
-    <Columns cols={3}>
-      <Card title="astro-i18n" icon="languages" href="/astro-i18n/overview">
-        Locale routing, locale detection and translations. An alternative to the native i18n of Astro, for static, hybrid and server sites.
-      </Card>
-      <Card title="astro-masonry" icon="layout-dashboard" href="/astro-masonry/overview">
-        A masonry grid. It puts each item into the shortest column, and changes the number of columns with the screen width.
-      </Card>
-      <Card title="astro-metadata" icon="tags" href="/astro-metadata/overview">
-        The page metadata: titles, social cards, favicons, the web app manifest and structured data, with checks in the dev toolbar.
-      </Card>
-    </Columns>
+  <div className="mt-12">
+  <FeatureList
+    items={[
+      {
+        src: "/images/icons/packages/language-square.svg",
+        title: "Astro Internationalization",
+        href: "/astro-i18n/overview",
+        text: "Language routing, language detection and translations. An alternative to the built-in i18n of Astro, for static and server sites.",
+      },
+      {
+        src: "/images/icons/packages/brick-wall.svg",
+        title: "Astro Masonry",
+        href: "/astro-masonry/overview",
+        text: "A masonry grid. It puts each item into the shortest column, and changes the number of columns with the screen width.",
+      },
+      {
+        src: "/images/icons/packages/code-square.svg",
+        title: "Astro Metadata",
+        href: "/astro-metadata/overview",
+        text: "The page metadata: titles, social cards, favicons, the web app manifest and structured data, with checks in the dev toolbar.",
+      },
+    ]}
+  />
   </div>
 </div>
